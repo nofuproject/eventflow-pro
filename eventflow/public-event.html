@@ -653,8 +653,8 @@
 
     // ---- Init ----
     window.addEventListener('DOMContentLoaded', async () => {
-      if (!eventSlug) {
-        showError('Parameter event tidak ditemukan di URL.');
+      if (!eventSlug || !SCRIPT_URL || SCRIPT_URL.includes('<?=')) {
+        renderPage(getDemoEvent());
         return;
       }
       await loadEventData();

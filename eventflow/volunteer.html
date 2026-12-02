@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seleksi Volunteer — EventFlow Pro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-highest": "#e4e2e1", "primary-container": "#001b44",
+            "outline-variant": "#c4c6d2", "tertiary-fixed": "#ffdfa0",
+            "secondary-container": "#99f2bd", "on-tertiary-fixed": "#261a00",
+            "surface-lowest": "#ffffff", "on-surface-variant": "#434750",
+            "surface-container-low": "#f5f3f2", "on-primary-container": "#7084b3",
+            "on-error-container": "#93000a", "primary": "#00020a",
+            "surface-container": "#efeded", "status-error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff", "secondary-fixed": "#9cf5c0",
+            "outline": "#75777f", "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#80d8a5", "on-error": "#ffffff",
+            "on-surface": "#1b1c1c", "on-secondary-container": "#0a7147",
+            "surface-dim": "#dbdad9", "inverse-primary": "#b1c6f9",
+            "tertiary-fixed-dim": "#fbbc01", "on-secondary-fixed": "#002111",
+            "inverse-on-surface": "#f2f0ef", "on-primary-fixed": "#001a42",
+            "surface": "#fbf9f8", "surface-container-high": "#e9e8e7",
+            "inverse-surface": "#303030", "on-primary": "#ffffff",
+            "on-background": "#1b1c1b", "on-secondary-fixed-variant": "#005231",
+            "surface-bright": "#fbf9f8", "surface-highest": "#e4e2e2",
+            "surface-tint": "#495e8a", "on-tertiary-container": "#a97e00",
+            "primary-fixed-dim": "#b1c6f9", "background": "#fbf9f8",
+            "on-tertiary": "#ffffff", "secondary": "#006d43",
+            "on-tertiary-fixed-variant": "#5c4300", "surface-low": "#f5f3f3",
+            "tertiary-container": "#271b00", "on-primary-fixed-variant": "#314671",
+            "surface-variant": "#e4e2e1", "on-secondary": "#ffffff",
+            "primary-fixed": "#d8e2ff", "error": "#ba1a1a"
+          },
+          borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+          spacing: {
+            "space-sm": "0.5rem", "space-xs": "0.25rem", "gutter": "1.5rem",
+            "space-md": "1rem", "space-xl": "2.5rem", "space-lg": "1.5rem", "margin": "2rem"
+          },
+          fontFamily: { sans: ["Inter", "ui-sans-serif"], display: ["Manrope", "ui-sans-serif"] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1,h2,h3,.font-display { font-family: 'Manrope', sans-serif; }
+    .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight:normal; font-style:normal; font-size:24px; display:inline-block; line-height:1; text-transform:none; letter-spacing:normal; word-wrap:normal; white-space:nowrap; direction:ltr; }
+    ::-webkit-scrollbar { display:none; }
+  </style>
+</head>
+
+<body class="bg-surface text-on-surface min-h-screen antialiased">
+
+  <!-- AUTH CHECK -->
+  <script>
+    const SCRIPT_URL = '<?= ScriptApp.getService().getUrl() ?>';
+    const token = localStorage.getItem('ef_token');
+    if (!token && !SCRIPT_URL.includes('<?=')) { window.location.href = '?page=login'; }
+  </script>
+
+  <!-- ============================================================ -->
+  <!-- SIDEBAR -->
+  <!-- ============================================================ -->
+  <aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low z-50 flex flex-col justify-between py-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="flex flex-col gap-space-lg px-space-md">
+      <!-- Brand -->
+      <div class="flex items-center gap-space-sm px-space-sm">
+        <div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-[20px]">stream</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-primary-container text-base leading-tight">EventFlow</span>
+          <span class="text-outline text-[10px] uppercase tracking-wider font-semibold">Pro Operations</span>
+        </div>
+      </div>
+
+      <!-- Nav -->
+      <nav class="flex flex-col gap-1">
+        <a href="?page=dashboard" class="flex items-center gap-3 px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard Utama</span>
+        </a>
+        <a href="?page=panitia" class="flex items-center gap-3 px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">assignment</span><span>Panitia & Job Desk</span>
+        </a>
+        <a href="?page=volunteer" class="flex items-center gap-3 px-space-md py-space-sm rounded-xl bg-primary-container text-on-primary text-sm font-semibold transition-all shadow-sm" aria-current="page">
+          <span class="material-symbols-outlined text-[20px]">groups</span><span>Volunteer & Peserta</span>
+        </a>
+        <a href="?page=tiket" class="flex items-center gap-3 px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">confirmation_number</span><span>Tiket & Registrasi</span>
+        </a>
+        <a href="?page=keuangan" class="flex items-center gap-3 px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">payments</span><span>Keuangan & Laporan</span>
+        </a>
+        <a href="?page=broadcast" class="flex items-center gap-3 px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">chat</span><span>Broadcast WA</span>
+        </a>
+        <a href="?page=galeri" class="flex items-center gap-3 px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">badge</span><span>Kartu & Galeri</span>
+        </a>
+        <a href="?page=settings" class="flex items-center gap-3 px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">settings</span><span>Role & Pengaturan</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- User card -->
+    <div class="px-space-md pt-space-md">
+      <div class="flex items-center justify-between p-space-sm bg-surface-lowest rounded-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+        <div class="flex items-center gap-space-sm overflow-hidden">
+          <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+          </div>
+          <div class="flex flex-col truncate">
+            <span class="text-on-surface text-xs font-semibold truncate" id="sidebarUserName">Admin Utama</span>
+            <span class="text-outline text-[11px] truncate" id="sidebarUserRole">Head of Ops</span>
+          </div>
+        </div>
+        <button class="text-on-surface-variant hover:text-on-surface p-1" type="button">
+          <span class="material-symbols-outlined text-[18px]">more_vert</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================================================ -->
+  <!-- MAIN WRAPPER -->
+  <!-- ============================================================ -->
+  <div class="pl-64">
+
+    <!-- TOPBAR -->
+    <header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+      <div class="h-16 w-full px-gutter flex items-center justify-between gap-space-lg">
+        <div class="flex items-center gap-space-md">
+          <div class="flex items-center gap-space-xs px-space-sm py-1.5 bg-surface-lowest rounded-lg shadow-[0_1px_4px_rgba(0,27,68,0.04)] cursor-pointer">
+            <span class="material-symbols-outlined text-secondary text-[18px]">event</span>
+            <span class="text-on-surface font-semibold text-sm" id="topbarEventName">TechConf Indonesia 2025</span>
+            <span class="material-symbols-outlined text-on-surface-variant text-[16px]">expand_more</span>
+          </div>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-outline text-[18px] pointer-events-none">search</span>
+            <input class="w-72 bg-surface-highest text-on-surface text-sm rounded-lg pl-9 pr-3 py-1.5 outline-none focus:bg-surface-lowest focus:ring-1 focus:ring-primary-container transition-all placeholder:text-outline" placeholder="Cari volunteer, agenda..." type="text">
+          </div>
+        </div>
+        <div class="flex items-center gap-space-sm">
+          <button class="flex items-center gap-1.5 bg-primary-container text-on-primary px-space-md py-1.5 rounded-full text-sm font-semibold shadow-sm hover:opacity-95 transition-opacity">
+            <span class="material-symbols-outlined text-[16px]">add</span><span>Aksi Cepat</span>
+          </button>
+          <div class="w-px h-6 bg-surface-container-high mx-1"></div>
+          <button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span>
+          </button>
+          <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="w-full pt-16 bg-surface min-h-screen px-gutter py-space-lg">
+      <div class="flex flex-col w-full">
+
+        <!-- Breadcrumb + Title -->
+        <div class="flex flex-col gap-space-sm mb-space-lg">
+          <nav class="flex items-center gap-space-xs text-outline text-xs">
+            <span class="hover:text-on-surface transition-colors cursor-pointer">Event</span>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <span class="hover:text-on-surface transition-colors cursor-pointer" id="breadcrumbEvent">TechConf 2025</span>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <span class="text-primary-container font-semibold">Seleksi Volunteer</span>
+          </nav>
+
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+            <div class="flex flex-col gap-0.5">
+              <h1 class="font-display font-bold text-on-surface text-2xl tracking-tight">Seleksi & Kurasi Relawan (Volunteer)</h1>
+              <p class="text-on-surface-variant text-sm" id="subHeaderDesc">Kelola 248 pendaftar relawan, verifikasi dokumen CV & portofolio, dan tetapkan divisi kerja secara tepat.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-space-sm">
+              <button id="btnExport" class="flex items-center gap-2 bg-surface-container hover:bg-surface-highest text-on-surface px-space-md py-2.5 rounded-full text-sm font-medium transition-colors">
+                <span class="material-symbols-outlined text-[18px] text-outline">download</span>
+                <span>Export Data</span>
+              </button>
+              <button id="btnQuotaSettings" class="flex items-center gap-2 bg-surface-container hover:bg-surface-highest text-on-surface px-space-md py-2.5 rounded-full text-sm font-medium transition-colors">
+                <span class="material-symbols-outlined text-[18px] text-outline">tune</span>
+                <span>Pengaturan Kuota & Divisi</span>
+              </button>
+              <button id="btnInvite" class="flex items-center gap-2 bg-primary-container text-on-primary px-space-lg py-2.5 rounded-full text-sm font-semibold shadow-md hover:opacity-90 transition-all">
+                <span class="material-symbols-outlined text-[18px]">person_add</span>
+                <span>Undang Calon Manual</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== METRIC FUNNEL CARDS ===== -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-space-md mb-space-xl">
+          <!-- Total Pendaftar -->
+          <div class="bg-surface-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden">
+            <div class="flex items-start justify-between">
+              <span class="text-outline text-[11px] uppercase tracking-wider font-semibold">Total Pendaftar</span>
+              <div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-primary-container">
+                <span class="material-symbols-outlined text-[18px]">groups</span>
+              </div>
+            </div>
+            <div class="mt-space-md">
+              <div class="font-display font-bold text-primary-container text-4xl leading-none" id="statTotal">248</div>
+              <div class="flex items-center gap-1.5 mt-2">
+                <span class="inline-flex items-center gap-0.5 text-secondary text-[11px] font-semibold">
+                  <span class="material-symbols-outlined text-[14px]">trending_up</span> +34 hari ini
+                </span>
+                <span class="text-outline text-xs">· Kuota: 60 Relawan</span>
+              </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-primary-container"></div>
+          </div>
+
+          <!-- Menunggu Review -->
+          <div class="bg-surface-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden">
+            <div class="flex items-start justify-between">
+              <span class="text-outline text-[11px] uppercase tracking-wider font-semibold">Menunggu Review</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] bg-tertiary-fixed text-on-tertiary-fixed font-semibold">Perlu Ditinjau</span>
+            </div>
+            <div class="mt-space-md">
+              <div class="font-display font-bold text-on-surface text-4xl leading-none" id="statReview">112</div>
+              <div class="flex items-center gap-1 text-on-tertiary-container text-[11px] mt-2 font-medium">
+                <span class="material-symbols-outlined text-[16px]">schedule</span>
+                <span>45% dari total berkas</span>
+              </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-tertiary-fixed-dim"></div>
+          </div>
+
+          <!-- Lolos Berkas -->
+          <div class="bg-surface-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden">
+            <div class="flex items-start justify-between">
+              <span class="text-outline text-[11px] uppercase tracking-wider font-semibold">Lolos Berkas</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] bg-primary-fixed text-on-primary-fixed font-semibold">Wawancara</span>
+            </div>
+            <div class="mt-space-md">
+              <div class="font-display font-bold text-on-surface text-4xl leading-none" id="statLolos">45</div>
+              <div class="flex items-center gap-1 text-on-primary-fixed-variant text-[11px] mt-2 font-medium">
+                <span class="material-symbols-outlined text-[16px]">verified</span>
+                <span>Siap jadwal interview</span>
+              </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-primary-fixed-dim"></div>
+          </div>
+
+          <!-- Diterima -->
+          <div class="bg-surface-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden">
+            <div class="flex items-start justify-between">
+              <span class="text-outline text-[11px] uppercase tracking-wider font-semibold">Diterima (Finalist)</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] bg-secondary-container text-on-secondary-container font-semibold" id="statDiterimaPct">Terisi 63%</span>
+            </div>
+            <div class="mt-space-md">
+              <div class="flex items-baseline gap-1">
+                <span class="font-display font-bold text-secondary text-4xl leading-none" id="statDiterima">38</span>
+                <span class="font-display font-bold text-outline text-xl" id="statKuota">/ 60</span>
+              </div>
+              <div class="w-full bg-surface-container h-1.5 rounded-full mt-2 overflow-hidden">
+                <div class="bg-secondary h-full rounded-full" style="width: 63%;" id="statDiterimaBar"></div>
+              </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-secondary"></div>
+          </div>
+
+          <!-- Cadangan & Ditolak -->
+          <div class="bg-surface-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden">
+            <div class="flex items-start justify-between">
+              <span class="text-outline text-[11px] uppercase tracking-wider font-semibold">Cadangan & Ditolak</span>
+              <div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-outline">
+                <span class="material-symbols-outlined text-[18px]">archive</span>
+              </div>
+            </div>
+            <div class="mt-space-md">
+              <div class="font-display font-bold text-on-surface text-4xl leading-none" id="statCadangan">53</div>
+              <div class="flex items-center gap-2 mt-2 text-[11px]">
+                <span class="text-on-surface-variant font-medium" id="statCadanganCount">22 Cadangan</span>
+                <span class="text-outline">·</span>
+                <span class="text-status-error font-medium" id="statDitolakCount">31 Ditolak</span>
+              </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-surface-container-high"></div>
+          </div>
+        </div>
+
+        <!-- ===== FILTER & CONTROL DECK ===== -->
+        <div class="bg-surface-lowest p-space-md rounded-xl shadow-sm mb-space-lg flex flex-col gap-space-md">
+          <!-- Row 1 -->
+          <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md">
+            <div class="relative flex-1 max-w-xl">
+              <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">search</span>
+              <input id="searchInput" class="w-full bg-surface-low text-on-surface text-sm rounded-lg pl-11 pr-4 py-2.5 outline-none focus:bg-surface-lowest focus:ring-2 focus:ring-primary-container transition-all placeholder:text-outline" placeholder="Cari nama, email, kampus, NIK, atau skill relawan..." type="text">
+            </div>
+            <div class="flex flex-wrap items-center gap-space-sm">
+              <!-- Division Select -->
+              <div class="relative inline-flex items-center bg-surface-low rounded-lg px-space-md py-2 text-on-surface cursor-pointer hover:bg-surface-container transition-colors" id="divisionSelector">
+                <span class="material-symbols-outlined text-[18px] text-primary-container mr-2">category</span>
+                <span class="font-semibold text-sm mr-2" id="selectedDivision">Semua Divisi</span>
+                <span class="inline-flex items-center justify-center bg-primary-container text-on-primary text-[11px] px-1.5 py-0.5 rounded-full mr-2">5</span>
+                <span class="material-symbols-outlined text-[18px] text-outline">expand_more</span>
+              </div>
+              <!-- Sort -->
+              <div class="relative inline-flex items-center bg-surface-low rounded-lg px-space-md py-2 text-on-surface cursor-pointer hover:bg-surface-container transition-colors">
+                <span class="material-symbols-outlined text-[18px] text-outline mr-2">sort</span>
+                <span class="text-outline text-sm mr-2">Urutkan:</span>
+                <span class="font-semibold text-sm text-on-surface mr-1">Skor AI (Tertinggi)</span>
+                <span class="material-symbols-outlined text-[18px] text-outline">arrow_drop_down</span>
+              </div>
+              <div class="h-6 w-px bg-surface-container-high mx-1 hidden sm:block"></div>
+              <button id="btnBatchApprove" class="flex items-center gap-1.5 bg-secondary text-on-secondary px-space-md py-2 rounded-lg text-sm font-medium hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]">check_circle</span>
+                <span>Loloskan Terpilih</span>
+              </button>
+              <button id="btnEmailAnnounce" class="flex items-center gap-1.5 bg-surface-low hover:bg-surface-container text-on-surface px-space-md py-2 rounded-lg text-sm font-medium transition-colors">
+                <span class="material-symbols-outlined text-[18px] text-outline">mail</span>
+                <span>Kirim Pengumuman</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 2: Status tabs + Division chips -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pt-space-sm">
+            <div class="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0" id="statusTabs">
+              <button class="status-tab-btn px-space-md py-1.5 rounded-full text-sm font-semibold bg-primary-container text-on-primary shadow-sm shrink-0 transition-all" data-status="all">Semua (248)</button>
+              <button class="status-tab-btn px-space-md py-1.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all shrink-0 flex items-center gap-1.5" data-status="review">
+                <span>Perlu Review</span>
+                <span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+                <span class="text-[10px] bg-surface-container-high px-1.5 py-0.5 rounded-full">112</span>
+              </button>
+              <button class="status-tab-btn px-space-md py-1.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all shrink-0 flex items-center gap-1.5" data-status="lolos">
+                <span>Lolos Berkas</span>
+                <span class="text-[10px] bg-surface-container-high px-1.5 py-0.5 rounded-full">45</span>
+              </button>
+              <button class="status-tab-btn px-space-md py-1.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all shrink-0 flex items-center gap-1.5" data-status="diterima">
+                <span>Diterima</span>
+                <span class="text-[10px] bg-secondary-container text-on-secondary-container px-1.5 py-0.5 rounded-full font-semibold">38</span>
+              </button>
+              <button class="status-tab-btn px-space-md py-1.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all shrink-0" data-status="cadangan">Cadangan (22)</button>
+              <button class="status-tab-btn px-space-md py-1.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all shrink-0" data-status="ditolak">Ditolak (31)</button>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant overflow-x-auto">
+              <span class="text-outline text-[10px] uppercase tracking-wider shrink-0">Peminat:</span>
+              <span class="bg-surface-low px-2 py-1 rounded-md shrink-0">Stage & Acara (76)</span>
+              <span class="bg-surface-low px-2 py-1 rounded-md shrink-0">Front Desk (58)</span>
+              <span class="bg-surface-low px-2 py-1 rounded-md shrink-0">Media (42)</span>
+              <span class="bg-surface-low px-2 py-1 rounded-md shrink-0">Logistik (38)</span>
+              <span class="bg-surface-low px-2 py-1 rounded-md shrink-0">LO Speaker (34)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== SPLIT WORKSPACE: TABLE + SPOTLIGHT ===== -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+
+          <!-- Candidate Table (8 cols) -->
+          <div class="lg:col-span-8 bg-surface-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+            <!-- Table Header Bar -->
+            <div class="p-space-md bg-surface-low flex items-center justify-between text-xs text-on-surface">
+              <div class="flex items-center gap-space-md">
+                <input class="w-4 h-4 rounded accent-primary-container cursor-pointer" type="checkbox" id="selectAll">
+                <span class="font-semibold">Daftar Pendaftar (Menampilkan <span id="showingCount">6</span> dari <span id="totalCount">248</span>)</span>
+              </div>
+              <div class="flex items-center gap-space-sm text-outline">
+                <span class="text-[11px]">Halaman 1 dari 42</span>
+                <div class="flex items-center gap-1">
+                  <button class="p-1 rounded bg-surface-container text-on-surface hover:bg-surface-highest transition-colors" type="button">
+                    <span class="material-symbols-outlined text-[16px]">chevron_left</span>
+                  </button>
+                  <button class="p-1 rounded bg-surface-container text-on-surface hover:bg-surface-highest transition-colors" type="button">
+                    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Candidate Rows -->
+            <div class="p-space-sm flex flex-col gap-2" id="candidateList">
+
+              <!-- Row: Dimas Aditya (Selected) -->
+              <div class="candidate-row p-space-md bg-surface-low rounded-xl flex flex-col xl:flex-row xl:items-center justify-between gap-space-md hover:bg-surface-container transition-all cursor-pointer shadow-[0_2px_8px_rgba(0,27,68,0.05)] ring-1 ring-primary-container/20" data-id="VOL-2025-089">
+                <div class="flex items-start gap-space-md min-w-0">
+                  <div class="pt-1"><input checked class="w-4 h-4 rounded accent-primary-container cursor-pointer" type="checkbox"></div>
+                  <div class="relative shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center text-on-primary font-bold text-lg">D</div>
+                    <span class="absolute -bottom-1 -right-1 w-4 h-4 bg-secondary rounded-full border-2 border-surface-lowest flex items-center justify-center">
+                      <span class="material-symbols-outlined text-on-secondary text-[10px]">check</span>
+                    </span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="font-display font-bold text-on-surface text-sm truncate">Dimas Aditya Nugraha</span>
+                      <span class="bg-primary-fixed text-on-primary-fixed text-[11px] px-1.5 py-0.5 rounded font-semibold shrink-0">94% Match</span>
+                    </div>
+                    <span class="text-on-surface-variant text-xs truncate">Universitas Indonesia · Fasilkom (Smt 6)</span>
+                    <div class="flex items-center gap-space-sm mt-1">
+                      <span class="text-primary-container text-[11px] flex items-center gap-0.5">
+                        <span class="material-symbols-outlined text-[13px]">alternate_email</span>dimasadit
+                      </span>
+                      <span class="text-outline text-[11px]">·</span>
+                      <span class="text-secondary text-[11px] flex items-center gap-0.5">
+                        <span class="material-symbols-outlined text-[14px]">badge</span> NIK Valid
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-space-md xl:justify-end">
+                  <div class="flex flex-col gap-1 min-w-[150px]">
+                    <span class="text-[11px] bg-primary-container text-on-primary px-2 py-0.5 rounded font-medium truncate">1. Acara & Stage</span>
+                    <span class="text-outline text-xs truncate">2. Registrasi / Front Desk</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 bg-surface-lowest px-2.5 py-1.5 rounded-lg shadow-sm">
+                    <span class="material-symbols-outlined text-status-error text-[18px]">picture_as_pdf</span>
+                    <span class="text-[11px] font-semibold text-on-surface">CV Dimas.pdf</span>
+                    <span class="material-symbols-outlined text-outline text-[16px] hover:text-on-surface cursor-pointer">visibility</span>
+                  </div>
+                  <div class="flex flex-col items-start xl:items-end">
+                    <span class="inline-flex items-center gap-1 text-secondary text-[11px] font-semibold">
+                      <span class="material-symbols-outlined text-[14px]">event_available</span> 3/3 Hari Penuh
+                    </span>
+                    <span class="text-outline text-xs">Shift: All-Day</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs bg-tertiary-fixed text-on-tertiary-fixed font-semibold shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-on-tertiary-fixed-variant animate-pulse"></span>
+                    <span>Menunggu Review</span>
+                    <span class="material-symbols-outlined text-[16px]">expand_more</span>
+                  </span>
+                  <div class="flex items-center gap-1">
+                    <button class="btn-approve w-8 h-8 rounded-lg bg-surface-lowest hover:bg-secondary-container text-secondary flex items-center justify-center transition-colors shadow-sm" title="Loloskan Berkas">
+                      <span class="material-symbols-outlined text-[18px]">check</span>
+                    </button>
+                    <button class="btn-reject w-8 h-8 rounded-lg bg-surface-lowest hover:bg-error-container text-status-error flex items-center justify-center transition-colors shadow-sm" title="Tolak Berkas">
+                      <span class="material-symbols-outlined text-[18px]">close</span>
+                    </button>
+                    <button class="btn-chat w-8 h-8 rounded-lg bg-surface-lowest hover:bg-surface-highest text-on-surface-variant flex items-center justify-center transition-colors shadow-sm" title="Chat WhatsApp">
+                      <span class="material-symbols-outlined text-[18px]">chat</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row: Sarah Clarissa (Lolos Berkas) -->
+              <div class="candidate-row p-space-md bg-surface-lowest rounded-xl flex flex-col xl:flex-row xl:items-center justify-between gap-space-md hover:bg-surface-low transition-all cursor-pointer" data-id="VOL-2025-091">
+                <div class="flex items-start gap-space-md min-w-0">
+                  <div class="pt-1"><input class="w-4 h-4 rounded accent-primary-container cursor-pointer" type="checkbox"></div>
+                  <div class="relative shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center text-on-secondary font-bold text-lg">S</div>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="font-display font-bold text-on-surface text-sm truncate">Sarah Clarissa Putri</span>
+                      <span class="bg-primary-fixed text-on-primary-fixed text-[11px] px-1.5 py-0.5 rounded font-semibold shrink-0">91% Match</span>
+                    </div>
+                    <span class="text-on-surface-variant text-xs truncate">Institut Teknologi Bandung · Desain Komunikasi (Fresh Grad)</span>
+                    <div class="flex items-center gap-space-sm mt-1">
+                      <span class="text-primary-container text-[11px] flex items-center gap-0.5">
+                        <span class="material-symbols-outlined text-[13px]">alternate_email</span>sarahclarissa
+                      </span>
+                      <span class="text-outline text-[11px]">·</span>
+                      <span class="text-secondary text-[11px] flex items-center gap-0.5">
+                        <span class="material-symbols-outlined text-[14px]">link</span> Portofolio Web
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-space-md xl:justify-end">
+                  <div class="flex flex-col gap-1 min-w-[150px]">
+                    <span class="text-[11px] bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded font-medium truncate">1. LO Speaker & VVIP</span>
+                    <span class="text-outline text-xs truncate">2. Acara & Stage</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 bg-surface-low px-2.5 py-1.5 rounded-lg">
+                    <span class="material-symbols-outlined text-status-error text-[18px]">picture_as_pdf</span>
+                    <span class="text-[11px] font-semibold text-on-surface">Portfolio_Sarah.pdf</span>
+                    <span class="material-symbols-outlined text-outline text-[16px] hover:text-on-surface cursor-pointer">visibility</span>
+                  </div>
+                  <div class="flex flex-col items-start xl:items-end">
+                    <span class="inline-flex items-center gap-1 text-secondary text-[11px] font-semibold">
+                      <span class="material-symbols-outlined text-[14px]">event_available</span> 3/3 Hari
+                    </span>
+                    <span class="text-outline text-xs">Shift: All-Day</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs bg-primary-fixed text-on-primary-fixed font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-on-primary-fixed"></span>
+                    <span>Lolos Berkas</span>
+                    <span class="material-symbols-outlined text-[16px]">expand_more</span>
+                  </span>
+                  <div class="flex items-center gap-1">
+                    <button class="btn-approve w-8 h-8 rounded-lg bg-surface-low hover:bg-secondary-container text-secondary flex items-center justify-center transition-colors" title="Terima Langsung">
+                      <span class="material-symbols-outlined text-[18px]">check</span>
+                    </button>
+                    <button class="btn-reject w-8 h-8 rounded-lg bg-surface-low hover:bg-error-container text-status-error flex items-center justify-center transition-colors" title="Tolak">
+                      <span class="material-symbols-outlined text-[18px]">close</span>
+                    </button>
+                    <button class="btn-chat w-8 h-8 rounded-lg bg-surface-low hover:bg-surface-highest text-on-surface-variant flex items-center justify-center transition-colors" title="WhatsApp">
+                      <span class="material-symbols-outlined text-[18px]">chat</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row: Kevin Pratama (Diterima) -->
+              <div class="candidate-row p-space-md bg-surface-lowest rounded-xl flex flex-col xl:flex-row xl:items-center justify-between gap-space-md hover:bg-surface-low transition-all cursor-pointer" data-id="VOL-2025-078">
+                <div class="flex items-start gap-space-md min-w-0">
+                  <div class="pt-1"><input class="w-4 h-4 rounded accent-primary-container cursor-pointer" type="checkbox"></div>
+                  <div class="relative shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-on-tertiary-container/20 flex items-center justify-center text-on-tertiary-container font-bold text-lg">K</div>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="font-display font-bold text-on-surface text-sm truncate">Kevin Pratama</span>
+                      <span class="bg-secondary-container text-on-secondary-container text-[11px] px-1.5 py-0.5 rounded font-semibold shrink-0">88% Match</span>
+                    </div>
+                    <span class="text-on-surface-variant text-xs truncate">Universitas Brawijaya · Ilmu Komunikasi (Smt 8)</span>
+                    <div class="flex items-center gap-space-sm mt-1">
+                      <span class="text-primary-container text-[11px] flex items-center gap-0.5">
+                        <span class="material-symbols-outlined text-[13px]">alternate_email</span>kevin.shots
+                      </span>
+                      <span class="text-outline text-[11px]">·</span>
+                      <span class="text-outline text-[11px]">Videografer & Drone Pilot</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-space-md xl:justify-end">
+                  <div class="flex flex-col gap-1 min-w-[150px]">
+                    <span class="text-[11px] bg-secondary-fixed text-on-secondary-fixed font-semibold px-2 py-0.5 rounded truncate">1. Media & Dokumentasi</span>
+                    <span class="text-outline text-xs truncate">2. Logistik Perlengkapan</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 bg-surface-low px-2.5 py-1.5 rounded-lg">
+                    <span class="material-symbols-outlined text-secondary text-[18px]">photo_library</span>
+                    <span class="text-[11px] font-semibold text-on-surface">Showreel_2024.mp4</span>
+                    <span class="material-symbols-outlined text-outline text-[16px] hover:text-on-surface cursor-pointer">open_in_new</span>
+                  </div>
+                  <div class="flex flex-col items-start xl:items-end">
+                    <span class="inline-flex items-center gap-1 text-secondary text-[11px] font-semibold">
+                      <span class="material-symbols-outlined text-[14px]">event_available</span> 3/3 Hari
+                    </span>
+                    <span class="text-outline text-xs">Shift: All-Day</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs bg-secondary-container text-on-secondary-container font-semibold">
+                    <span class="material-symbols-outlined text-[16px]">verified</span>
+                    <span>Diterima</span>
+                    <span class="material-symbols-outlined text-[16px]">expand_more</span>
+                  </span>
+                  <div class="flex items-center gap-1">
+                    <button class="w-8 h-8 rounded-lg bg-surface-low hover:bg-surface-highest text-on-surface flex items-center justify-center transition-colors" title="Pindah Divisi">
+                      <span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+                    </button>
+                    <button class="btn-chat w-8 h-8 rounded-lg bg-surface-low hover:bg-surface-highest text-on-surface-variant flex items-center justify-center transition-colors" title="WhatsApp">
+                      <span class="material-symbols-outlined text-[18px]">chat</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row: Amanda Zahra (Menunggu Review) -->
+              <div class="candidate-row p-space-md bg-surface-lowest rounded-xl flex flex-col xl:flex-row xl:items-center justify-between gap-space-md hover:bg-surface-low transition-all cursor-pointer" data-id="VOL-2025-095">
+                <div class="flex items-start gap-space-md min-w-0">
+                  <div class="pt-1"><input class="w-4 h-4 rounded accent-primary-container cursor-pointer" type="checkbox"></div>
+                  <div class="relative shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary-container font-bold text-lg">A</div>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="font-display font-bold text-on-surface text-sm truncate">Amanda Zahra</span>
+                      <span class="bg-surface-container-high text-on-surface text-[11px] px-1.5 py-0.5 rounded font-semibold shrink-0">85% Match</span>
+                    </div>
+                    <span class="text-on-surface-variant text-xs truncate">Universitas Padjadjaran · Manajemen Bisnis (Freelancer)</span>
+                    <div class="flex items-center gap-space-sm mt-1">
+                      <span class="text-primary-container text-[11px] flex items-center gap-0.5">
+                        <span class="material-symbols-outlined text-[13px]">alternate_email</span>amandazhr
+                      </span>
+                      <span class="text-outline text-[11px]">·</span>
+                      <span class="text-outline text-[11px]">Pengalaman Ticketing Loket</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-space-md xl:justify-end">
+                  <div class="flex flex-col gap-1 min-w-[150px]">
+                    <span class="text-[11px] bg-surface-container-high text-on-surface font-medium px-2 py-0.5 rounded truncate">1. Registrasi & Front Desk</span>
+                    <span class="text-outline text-xs truncate">2. LO Speaker</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 bg-surface-low px-2.5 py-1.5 rounded-lg">
+                    <span class="material-symbols-outlined text-status-error text-[18px]">picture_as_pdf</span>
+                    <span class="text-[11px] font-semibold text-on-surface">CV_Amanda.pdf</span>
+                    <span class="material-symbols-outlined text-outline text-[16px] hover:text-on-surface cursor-pointer">visibility</span>
+                  </div>
+                  <div class="flex flex-col items-start xl:items-end">
+                    <span class="inline-flex items-center gap-1 text-secondary text-[11px] font-semibold">
+                      <span class="material-symbols-outlined text-[14px]">event_available</span> 3/3 Hari
+                    </span>
+                    <span class="text-outline text-xs">Shift: Pagi (07:00–15:00)</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs bg-tertiary-fixed text-on-tertiary-fixed font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-on-tertiary-fixed-variant"></span>
+                    <span>Menunggu Review</span>
+                    <span class="material-symbols-outlined text-[16px]">expand_more</span>
+                  </span>
+                  <div class="flex items-center gap-1">
+                    <button class="btn-approve w-8 h-8 rounded-lg bg-surface-low hover:bg-secondary-container text-secondary flex items-center justify-center transition-colors" title="Loloskan">
+                      <span class="material-symbols-outlined text-[18px]">check</span>
+                    </button>
+                    <button class="btn-reject w-8 h-8 rounded-lg bg-surface-low hover:bg-error-container text-status-error flex items-center justify-center transition-colors" title="Tolak">
+                      <span class="material-symbols-outlined text-[18px]">close</span>
+                    </button>
+                    <button class="btn-chat w-8 h-8 rounded-lg bg-surface-low hover:bg-surface-highest text-on-surface-variant flex items-center justify-center transition-colors" title="WhatsApp">
+                      <span class="material-symbols-outlined text-[18px]">chat</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row: Rizky Ramadhan -->
+              <div class="candidate-row p-space-md bg-surface-lowest rounded-xl flex flex-col xl:flex-row xl:items-center justify-between gap-space-md hover:bg-surface-low transition-all cursor-pointer" data-id="VOL-2025-102">
+                <div class="flex items-start gap-space-md min-w-0">
+                  <div class="pt-1"><input class="w-4 h-4 rounded accent-primary-container cursor-pointer" type="checkbox"></div>
+                  <div class="relative shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-secondary-container/50 flex items-center justify-center text-on-secondary-container font-bold text-lg">R</div>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="font-display font-bold text-on-surface text-sm truncate">Rizky Ramadhan</span>
+                      <span class="bg-surface-container-high text-on-surface text-[11px] px-1.5 py-0.5 rounded font-semibold shrink-0">79% Match</span>
+                    </div>
+                    <span class="text-on-surface-variant text-xs truncate">Binus University · Teknik Industri (Smt 4)</span>
+                    <div class="flex items-center gap-space-sm mt-1">
+                      <span class="text-primary-container text-[11px] flex items-center gap-0.5">
+                        <span class="material-symbols-outlined text-[13px]">alternate_email</span>rizky.rmd
+                      </span>
+                      <span class="text-outline text-[11px]">·</span>
+                      <span class="text-outline text-[11px]">Memiliki SIM A & C Aktif</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-space-md xl:justify-end">
+                  <div class="flex flex-col gap-1 min-w-[150px]">
+                    <span class="text-[11px] bg-surface-container-high text-on-surface font-medium px-2 py-0.5 rounded truncate">1. Logistik & Perlengkapan</span>
+                    <span class="text-outline text-xs truncate">2. Acara & Stage</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 bg-surface-low px-2.5 py-1.5 rounded-lg">
+                    <span class="material-symbols-outlined text-status-error text-[18px]">picture_as_pdf</span>
+                    <span class="text-[11px] font-semibold text-on-surface">Berkas_Rizky.pdf</span>
+                    <span class="material-symbols-outlined text-outline text-[16px] hover:text-on-surface cursor-pointer">visibility</span>
+                  </div>
+                  <div class="flex flex-col items-start xl:items-end">
+                    <span class="inline-flex items-center gap-1 text-secondary text-[11px] font-semibold">
+                      <span class="material-symbols-outlined text-[14px]">event_available</span> 3/3 Hari
+                    </span>
+                    <span class="text-outline text-xs">Shift: All-Day</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs bg-tertiary-fixed text-on-tertiary-fixed font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-on-tertiary-fixed-variant"></span>
+                    <span>Menunggu Review</span>
+                    <span class="material-symbols-outlined text-[16px]">expand_more</span>
+                  </span>
+                  <div class="flex items-center gap-1">
+                    <button class="btn-approve w-8 h-8 rounded-lg bg-surface-low hover:bg-secondary-container text-secondary flex items-center justify-center transition-colors" title="Loloskan">
+                      <span class="material-symbols-outlined text-[18px]">check</span>
+                    </button>
+                    <button class="btn-reject w-8 h-8 rounded-lg bg-surface-low hover:bg-error-container text-status-error flex items-center justify-center transition-colors" title="Tolak">
+                      <span class="material-symbols-outlined text-[18px]">close</span>
+                    </button>
+                    <button class="btn-chat w-8 h-8 rounded-lg bg-surface-low hover:bg-surface-highest text-on-surface-variant flex items-center justify-center transition-colors" title="WhatsApp">
+                      <span class="material-symbols-outlined text-[18px]">chat</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row: Nadya Eka Putri (Cadangan) -->
+              <div class="candidate-row p-space-md bg-surface-lowest rounded-xl flex flex-col xl:flex-row xl:items-center justify-between gap-space-md hover:bg-surface-low transition-all cursor-pointer opacity-85" data-id="VOL-2025-110">
+                <div class="flex items-start gap-space-md min-w-0">
+                  <div class="pt-1"><input class="w-4 h-4 rounded accent-primary-container cursor-pointer" type="checkbox"></div>
+                  <div class="relative shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-on-surface-variant font-bold text-lg">N</div>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="font-display font-bold text-on-surface text-sm truncate">Nadya Eka Putri</span>
+                      <span class="bg-surface-container text-outline text-[11px] px-1.5 py-0.5 rounded font-semibold shrink-0">72% Match</span>
+                    </div>
+                    <span class="text-on-surface-variant text-xs truncate">Universitas Gadjah Mada · Sastra Perancis (Smt 2)</span>
+                    <div class="flex items-center gap-space-sm mt-1">
+                      <span class="text-primary-container text-[11px] flex items-center gap-0.5">
+                        <span class="material-symbols-outlined text-[13px]">alternate_email</span>nadya_eka
+                      </span>
+                      <span class="text-outline text-[11px]">·</span>
+                      <span class="text-outline text-[11px]">Pengalaman Volunteer 1x</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-space-md xl:justify-end">
+                  <div class="flex flex-col gap-1 min-w-[150px]">
+                    <span class="text-[11px] bg-surface-container text-on-surface font-medium px-2 py-0.5 rounded truncate">1. Acara & Stage</span>
+                    <span class="text-outline text-xs truncate">2. Konsumsi & Hospitality</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 bg-surface-low px-2.5 py-1.5 rounded-lg">
+                    <span class="material-symbols-outlined text-status-error text-[18px]">picture_as_pdf</span>
+                    <span class="text-[11px] font-semibold text-on-surface">CV_Nadya.pdf</span>
+                    <span class="material-symbols-outlined text-outline text-[16px] hover:text-on-surface cursor-pointer">visibility</span>
+                  </div>
+                  <div class="flex flex-col items-start xl:items-end">
+                    <span class="inline-flex items-center gap-1 text-on-tertiary-fixed-variant text-[11px] font-semibold">
+                      <span class="material-symbols-outlined text-[14px]">schedule</span> 2/3 Hari Saja
+                    </span>
+                    <span class="text-outline text-xs">Tidak Hadir Day 1</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs bg-surface-container text-on-surface-variant font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-outline"></span>
+                    <span>Cadangan</span>
+                    <span class="material-symbols-outlined text-[16px]">expand_more</span>
+                  </span>
+                  <div class="flex items-center gap-1">
+                    <button class="w-8 h-8 rounded-lg bg-surface-low hover:bg-secondary-container text-secondary flex items-center justify-center transition-colors" title="Panggil Kembali">
+                      <span class="material-symbols-outlined text-[18px]">replay</span>
+                    </button>
+                    <button class="btn-chat w-8 h-8 rounded-lg bg-surface-low hover:bg-surface-highest text-on-surface-variant flex items-center justify-center transition-colors" title="WhatsApp">
+                      <span class="material-symbols-outlined text-[18px]">chat</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div><!-- /#candidateList -->
+
+            <!-- Table Footer -->
+            <div class="p-space-md bg-surface-low flex flex-col sm:flex-row items-center justify-between gap-space-sm text-outline text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span class="text-on-surface-variant font-medium" id="selectedInfo">1 calon dipilih</span>
+                <span>· Memenuhi 94% profil requirement Divisi Acara</span>
+              </div>
+              <div class="flex items-center gap-space-sm">
+                <button class="px-3 py-1 bg-surface-lowest rounded-lg hover:bg-surface-container text-on-surface text-[11px] font-semibold shadow-sm transition-colors" id="btnResetSelection">Reset Pilihan</button>
+                <button class="px-3 py-1 bg-primary-container text-on-primary rounded-lg text-[11px] font-semibold shadow-sm hover:opacity-90 transition-colors" id="btnProcessSelected">Proses Terpilih (1)</button>
+              </div>
+            </div>
+          </div><!-- /Candidate Table -->
+
+          <!-- Candidate Spotlight Panel (4 cols) -->
+          <div class="lg:col-span-4 bg-surface-lowest rounded-xl shadow-md p-space-lg flex flex-col gap-space-lg sticky top-20" id="spotlightPanel">
+            <!-- Header -->
+            <div class="flex flex-col gap-space-md pb-space-md">
+              <div class="flex items-start justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-primary-container text-[20px]">person_pin</span>
+                  <span class="text-outline text-[10px] uppercase tracking-wider font-bold">Candidate Spotlight</span>
+                </div>
+                <span class="inline-flex items-center gap-1 text-[11px] bg-tertiary-fixed text-on-tertiary-fixed font-bold px-2 py-0.5 rounded-full" id="spotlightStatusBadge">
+                  <span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed-variant animate-pulse"></span>
+                  Menunggu Review
+                </span>
+              </div>
+
+              <!-- Identity -->
+              <div class="flex items-center gap-space-md">
+                <div class="w-16 h-16 rounded-2xl bg-primary-container flex items-center justify-center text-on-primary font-bold text-2xl shrink-0" id="spotlightAvatar">D</div>
+                <div class="flex flex-col min-w-0">
+                  <h3 class="font-display font-bold text-on-surface text-base truncate" id="spotlightName">Dimas Aditya Nugraha</h3>
+                  <span class="text-on-surface-variant text-sm truncate" id="spotlightUniv">Mahasiswa · UI Fasilkom</span>
+                  <div class="flex items-center gap-2 mt-1">
+                    <span class="text-secondary text-[11px] font-semibold bg-secondary-container/50 px-2 py-0.5 rounded" id="spotlightMatch">Match 94%</span>
+                    <span class="text-outline text-[11px]" id="spotlightId">ID: VOL-2025-089</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Contact Buttons -->
+              <div class="grid grid-cols-3 gap-2 mt-1">
+                <button class="flex items-center justify-center gap-1.5 py-2 px-2 bg-secondary-container/40 hover:bg-secondary-container text-on-secondary-container rounded-lg text-[11px] font-semibold transition-colors">
+                  <span class="material-symbols-outlined text-[16px]">chat</span><span>WhatsApp</span>
+                </button>
+                <button class="flex items-center justify-center gap-1.5 py-2 px-2 bg-surface-low hover:bg-surface-container text-on-surface rounded-lg text-[11px] font-semibold transition-colors">
+                  <span class="material-symbols-outlined text-[16px]">mail</span><span>Email</span>
+                </button>
+                <button class="flex items-center justify-center gap-1.5 py-2 px-2 bg-surface-low hover:bg-surface-container text-on-surface rounded-lg text-[11px] font-semibold transition-colors">
+                  <span class="material-symbols-outlined text-[16px]">share</span><span>LinkedIn</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Essay / Motivasi -->
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-on-surface text-[11px] uppercase tracking-wide">Esai Motivasi & Pengalaman</span>
+                <span class="text-outline text-[11px]">Divisi Pilihan 1: Stage Management</span>
+              </div>
+              <div class="bg-surface-low p-space-md rounded-xl text-on-surface-variant text-sm leading-relaxed" id="spotlightEssay">
+                "Saya berpengalaman 2 tahun sebagai Koordinator Stage pada event nasional kampus berkapasitas 1.500 hadirin. Terbiasa memegang cue-to-cue, sound check rundown, serta koordinasi cepat via HT bersama tim backstage dan tim lighting."
+              </div>
+            </div>
+
+            <!-- Documents -->
+            <div class="flex flex-col gap-2">
+              <span class="font-bold text-on-surface text-[11px] uppercase tracking-wide">Kelengkapan Dokumen</span>
+              <div class="grid grid-cols-1 gap-2">
+                <div class="p-space-sm bg-surface-low rounded-lg flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-status-error">
+                      <span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="text-on-surface font-semibold text-xs leading-tight">CV_Dimas_Aditya.pdf</span>
+                      <span class="text-outline text-[11px]">1.8 MB · Terunggah 2 hari lalu</span>
+                    </div>
+                  </div>
+                  <button class="px-2.5 py-1 bg-surface-lowest text-primary-container hover:bg-primary-container hover:text-on-primary rounded text-[11px] font-semibold transition-colors shadow-sm">Buka CV</button>
+                </div>
+                <div class="p-space-sm bg-surface-low rounded-lg flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+                      <span class="material-symbols-outlined text-[18px]">badge</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="text-on-surface font-semibold text-xs leading-tight">KTP & KTM Mahasiswa</span>
+                      <span class="text-secondary font-medium text-[11px]">Terverifikasi Otomatis (Valid)</span>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="flex flex-col gap-2">
+              <span class="font-bold text-on-surface text-[11px] uppercase tracking-wide">Keterampilan & Bahasa</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg bg-surface-container text-[11px] text-on-surface font-medium flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[14px] text-primary-container">translate</span>
+                  Bahasa Inggris Fluent (IELTS 7.5)
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-surface-container text-[11px] text-on-surface font-medium">Stage Cueing</span>
+                <span class="px-2.5 py-1 rounded-lg bg-surface-container text-[11px] text-on-surface font-medium">OBS Studio</span>
+                <span class="px-2.5 py-1 rounded-lg bg-surface-container text-[11px] text-on-surface font-medium">Crowd Management</span>
+                <span class="px-2.5 py-1 rounded-lg bg-surface-container text-[11px] text-on-surface font-medium">Radio HT Comms</span>
+              </div>
+            </div>
+
+            <!-- Sizing & Emergency -->
+            <div class="bg-surface-low p-space-md rounded-xl flex items-center justify-between">
+              <div class="flex flex-col">
+                <span class="text-outline text-[11px]">Ukuran Kaos Panitia</span>
+                <span class="font-display font-bold text-on-surface text-base">L (Large)</span>
+              </div>
+              <div class="h-8 w-px bg-surface-container-high"></div>
+              <div class="flex flex-col">
+                <span class="text-outline text-[11px]">Kontak Darurat</span>
+                <span class="text-on-surface font-semibold text-xs">Bambang (Ayah)</span>
+                <span class="text-outline text-[11px]">0813-1122-3344</span>
+              </div>
+            </div>
+
+            <!-- Decision Buttons -->
+            <div class="flex flex-col gap-2 pt-space-xs">
+              <button id="btnSpotlightApprove" class="w-full py-3 px-space-md bg-primary-container hover:opacity-90 text-on-primary rounded-xl text-sm font-semibold shadow-md flex items-center justify-center gap-2 transition-all">
+                <span class="material-symbols-outlined text-[18px]">how_to_reg</span>
+                <span>Loloskan ke Wawancara / Diterima</span>
+              </button>
+              <div class="grid grid-cols-2 gap-2">
+                <button class="py-2.5 px-space-sm bg-surface-low hover:bg-surface-container text-on-tertiary-container font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]">bookmark</span>
+                  <span>Simpan Cadangan</span>
+                </button>
+                <button class="py-2.5 px-space-sm bg-error-container/40 hover:bg-error-container text-status-error font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]">thumb_down</span>
+                  <span>Tolak Berkas</span>
+                </button>
+              </div>
+            </div>
+          </div><!-- /Spotlight -->
+
+        </div><!-- /Grid -->
+
+      </div>
+    </main>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastNotif" class="fixed bottom-6 right-6 z-50 bg-primary-container text-on-primary px-space-md py-3 rounded-xl shadow-xl flex items-center gap-space-sm transition-all duration-300 translate-y-24 opacity-0">
+    <span class="material-symbols-outlined text-secondary text-[22px]">check_circle</span>
+    <div class="flex flex-col">
+      <span class="text-sm font-bold" id="toastTitle">Berhasil</span>
+      <span class="text-on-primary-container text-[11px]" id="toastDesc">Perubahan status volunteer disimpan.</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- JAVASCRIPT -->
+  <!-- ============================================================ -->
+  <script>
+    // ---- Toast ----
+    function showToast(title, msg) {
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastDesc').textContent = msg;
+      const toast = document.getElementById('toastNotif');
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3500);
+    }
+
+    // ---- Row click = highlight ----
+    document.addEventListener('DOMContentLoaded', () => {
+      const rows = document.querySelectorAll('.candidate-row');
+      rows.forEach(row => {
+        row.addEventListener('click', (e) => {
+          if (e.target.tagName === 'INPUT' || e.target.closest('button')) return;
+          rows.forEach(r => {
+            r.classList.remove('bg-surface-low', 'shadow-[0_2px_8px_rgba(0,27,68,0.05)]', 'ring-1', 'ring-primary-container/20');
+            r.classList.add('bg-surface-lowest');
+          });
+          row.classList.remove('bg-surface-lowest');
+          row.classList.add('bg-surface-low', 'shadow-[0_2px_8px_rgba(0,27,68,0.05)]', 'ring-1', 'ring-primary-container/20');
+        });
+
+        // Approve button
+        const btnApprove = row.querySelector('.btn-approve');
+        if (btnApprove) {
+          btnApprove.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const name = row.querySelector('.font-display')?.textContent || 'Kandidat';
+            updateVolunteerStatus(row.dataset.id, 'lolos', name);
+          });
+        }
+
+        // Reject button
+        const btnReject = row.querySelector('.btn-reject');
+        if (btnReject) {
+          btnReject.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const name = row.querySelector('.font-display')?.textContent || 'Kandidat';
+            if (confirm(`Tolak berkas ${name}?`)) {
+              updateVolunteerStatus(row.dataset.id, 'ditolak', name);
+            }
+          });
+        }
+
+        // Chat WA
+        const btnChat = row.querySelector('.btn-chat');
+        if (btnChat) {
+          btnChat.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showToast('Buka WhatsApp', 'Membuka percakapan WhatsApp...');
+          });
+        }
+      });
+
+      // Status tabs
+      document.querySelectorAll('.status-tab-btn').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.status-tab-btn').forEach(t => {
+            t.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+            t.classList.add('text-on-surface-variant');
+          });
+          tab.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+          tab.classList.remove('text-on-surface-variant');
+        });
+      });
+
+      // Spotlight approve
+      document.getElementById('btnSpotlightApprove')?.addEventListener('click', () => {
+        const name = document.getElementById('spotlightName').textContent;
+        updateVolunteerStatus(null, 'lolos', name);
+      });
+
+      // Export
+      document.getElementById('btnExport')?.addEventListener('click', () => {
+        exportVolunteers();
+      });
+
+      // Load data from backend
+      if (SCRIPT_URL && !SCRIPT_URL.includes('<?=')) {
+        loadVolunteers();
+      }
+    });
+
+    function updateVolunteerStatus(id, status, name) {
+      if (!SCRIPT_URL || SCRIPT_URL.includes('<?=')) {
+        const statusLabel = { 'lolos': 'Lolos Berkas', 'diterima': 'Diterima', 'ditolak': 'Ditolak', 'cadangan': 'Cadangan' };
+        showToast('Status Diperbarui', `${name} → ${statusLabel[status] || status}`);
+        return;
+      }
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'update_volunteer_status',
+          token: localStorage.getItem('ef_token'),
+          volunteer_id: id,
+          status: status
+        })
+      })
+      .then(r => r.json())
+      .then(res => {
+        if (res.success) {
+          showToast('Status Diperbarui', `${name} berhasil diperbarui ke: ${status}`);
+          loadVolunteers();
+        } else {
+          showToast('Gagal', res.message || 'Terjadi kesalahan.');
+        }
+      })
+      .catch(() => showToast('Error', 'Koneksi gagal.'));
+    }
+
+    function loadVolunteers() {
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'get_volunteers',
+          token: localStorage.getItem('ef_token')
+        })
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data.success) {
+          const stats = data.stats || {};
+          if (stats.total !== undefined) document.getElementById('statTotal').textContent = stats.total;
+          if (stats.review !== undefined) document.getElementById('statReview').textContent = stats.review;
+          if (stats.lolos !== undefined) document.getElementById('statLolos').textContent = stats.lolos;
+          if (stats.diterima !== undefined) {
+            document.getElementById('statDiterima').textContent = stats.diterima;
+            const pct = stats.kuota ? Math.round(stats.diterima / stats.kuota * 100) : 0;
+            document.getElementById('statDiterimaPct').textContent = `Terisi ${pct}%`;
+            document.getElementById('statDiterimaBar').style.width = `${pct}%`;
+          }
+          if (stats.kuota !== undefined) document.getElementById('statKuota').textContent = `/ ${stats.kuota}`;
+          if (stats.cadangan !== undefined) document.getElementById('statCadanganCount').textContent = `${stats.cadangan} Cadangan`;
+          if (stats.ditolak !== undefined) document.getElementById('statDitolakCount').textContent = `${stats.ditolak} Ditolak`;
+          if (data.event) {
+            document.getElementById('topbarEventName').textContent = data.event.nama_event;
+            document.getElementById('breadcrumbEvent').textContent = data.event.nama_event;
+          }
+          if (data.user) {
+            document.getElementById('sidebarUserName').textContent = data.user.nama;
+            document.getElementById('sidebarUserRole').textContent = data.user.role;
+          }
+        }
+      })
+      .catch(() => {});
+    }
+
+    function exportVolunteers() {
+      if (!SCRIPT_URL || SCRIPT_URL.includes('<?=')) {
+        showToast('Export Data', 'Mode pratinjau: fitur export tersedia di versi live.');
+        return;
+      }
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'export_volunteers', token: localStorage.getItem('ef_token') })
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data.success && data.url) {
+          window.open(data.url, '_blank');
+        }
+      })
+      .catch(() => {});
+    }
+  </script>
+
+</body>
+</html>

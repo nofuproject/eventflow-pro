@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Menunggu Pembayaran — EventFlow Pro</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#fbf9f8",
+            "primary": "#00020a",
+            "primary-container": "#001b44",
+            "on-primary": "#ffffff",
+            "on-surface": "#1b1c1c",
+            "on-surface-variant": "#44474f",
+            "surface-container": "#efeded",
+            "surface-container-low": "#f5f3f2",
+            "surface-lowest": "#ffffff",
+            "tertiary-fixed": "#ffdfa0",
+            "on-tertiary-fixed-variant": "#5c4300"
+          },
+          fontFamily: {
+            "headline-lg": ["Manrope"],
+            "title-md": ["Manrope"],
+            "body-md": ["Inter"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface min-h-screen flex items-center justify-center p-6 antialiased">
+  <div class="max-w-md w-full bg-surface-lowest rounded-3xl p-8 shadow-2xl text-center border border-surface-container flex flex-col items-center">
+    <!-- Pending Clock Icon -->
+    <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-3xl mb-4 shadow-sm animate-pulse">
+      <span class="material-symbols-outlined text-[36px]">hourglass_top</span>
+    </div>
+    
+    <span class="text-xs uppercase tracking-wider font-bold text-amber-800 px-3 py-1 rounded-full bg-amber-100 mb-2">Menunggu Pembayaran</span>
+    <h1 class="font-headline-lg font-bold text-2xl text-on-surface mb-1">Selesaikan Pembayaran Anda</h1>
+    <p class="text-xs text-on-surface-variant mb-6 leading-relaxed">
+      Pesanan tiket Anda telah dicatat. Silakan lakukan pembayaran sebelum batas waktu berakhir untuk mengamankan kuota kursi.
+    </p>
+
+    <!-- Payment Instruction Card -->
+    <div class="w-full p-4 rounded-2xl bg-surface-container-low border border-surface-container text-left space-y-3 mb-6 text-xs">
+      <div class="flex justify-between items-center pb-2 border-b border-surface-container">
+        <span class="text-on-surface-variant">Order ID:</span>
+        <span class="font-mono font-bold text-on-surface" id="orderIdText">TCF-2025-0891</span>
+      </div>
+      
+      <div>
+        <span class="text-on-surface-variant block mb-1">Nomor Rekening / Virtual Account (VA):</span>
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-surface-lowest border border-surface-container">
+          <span class="font-mono font-bold text-sm text-on-surface" id="vaNumber">88029104928172</span>
+          <button onclick="copyVA()" class="text-xs font-bold text-primary flex items-center gap-1 hover:underline">
+            <span class="material-symbols-outlined text-[16px]">content_copy</span>
+            <span id="copyVaBtn">Salin</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center pt-2 border-t border-surface-container">
+        <span class="text-on-surface-variant">Total Tagihan:</span>
+        <span class="font-bold text-base text-primary-container" id="grossAmountText">Rp 1.250.000</span>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex flex-col gap-2.5 w-full">
+      <button onclick="checkStatus()" class="w-full py-3 px-4 rounded-xl bg-primary-container text-on-primary font-semibold text-xs flex items-center justify-center gap-2 shadow-sm hover:opacity-95 transition-opacity">
+        <span class="material-symbols-outlined text-[18px]">refresh</span>
+        <span>Saya Sudah Membayar (Cek Status)</span>
+      </button>
+      <a href="?page=public-event" class="w-full py-2.5 px-4 rounded-xl bg-surface-container hover:bg-surface-container/80 text-on-surface font-medium text-xs flex items-center justify-center gap-2 transition-colors">
+        <span>Kembali ke Halaman Event</span>
+      </a>
+    </div>
+
+    <div class="mt-6 text-[11px] text-on-surface-variant">
+      Butuh bantuan? Hubungi panitia via WhatsApp di <a href="https://wa.me/628112345678" class="font-bold text-primary hover:underline">+62 811-2345-678</a>
+    </div>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const orderId = urlParams.get('order_id');
+    const grossAmount = urlParams.get('gross_amount');
+    if (orderId) document.getElementById('orderIdText').textContent = orderId;
+    if (grossAmount) document.getElementById('grossAmountText').textContent = 'Rp ' + parseInt(grossAmount).toLocaleString('id-ID');
+
+    function copyVA() {
+      const va = document.getElementById('vaNumber').innerText;
+      navigator.clipboard.writeText(va).then(() => {
+        document.getElementById('copyVaBtn').innerText = 'Tersalin!';
+        setTimeout(() => document.getElementById('copyVaBtn').innerText = 'Salin', 2000);
+      });
+    }
+
+    function checkStatus() {
+      window.location.reload();
+    }
+  </script>
+</body>
+</html>

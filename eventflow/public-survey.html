@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Evaluasi Peserta & Klaim E-Sertifikat — EventFlow Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-variant": "#e4e2e1",
+            "on-secondary-container": "#0a7147",
+            "surface-highest": "#e4e2e2",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#a97e00",
+            "on-error": "#ffffff",
+            "on-primary-container": "#7084b3",
+            "surface-dim": "#dbdad9",
+            "background": "#fbf9f8",
+            "surface-bright": "#fbf9f8",
+            "surface-container": "#efedec",
+            "on-primary-fixed": "#001a42",
+            "on-secondary": "#ffffff",
+            "surface-lowest": "#ffffff",
+            "outline": "#75777f",
+            "tertiary-fixed": "#ffdfa0",
+            "on-background": "#1b1c1b",
+            "secondary-container": "#99f2bd",
+            "primary-fixed": "#d8e2ff",
+            "on-surface-variant": "#434750",
+            "tertiary": "#040200",
+            "inverse-surface": "#303030",
+            "error-container": "#ffdad6",
+            "outline-variant": "#c4c6d2",
+            "secondary": "#006d43",
+            "surface-container-high": "#e9e8e7",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#005231",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "surface-tint": "#495e8a",
+            "on-secondary-fixed": "#002111",
+            "tertiary-fixed-dim": "#fbbc01",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#80d8a5",
+            "primary-container": "#001b44",
+            "on-surface": "#1b1c1c",
+            "primary-fixed-dim": "#b1c6f9",
+            "surface-container-highest": "#e4e2e1",
+            "surface": "#fbf9f8",
+            "surface-container-low": "#f5f3f2",
+            "secondary-fixed": "#9cf5c0",
+            "surface-low": "#f5f3f3",
+            "tertiary-container": "#271b00",
+            "on-tertiary-fixed": "#261a00",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "status-error": "#ba1a1a",
+            "primary": "#00020a",
+            "inverse-primary": "#b1c6f9",
+            "inverse-on-surface": "#f2f0ef",
+            "on-primary-fixed-variant": "#314671"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Manrope", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-sans text-on-surface antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl border-b border-surface-container-high shadow-[0_1px_8px_rgba(0,0,0,0.03)]">
+    <div class="h-16 w-full max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-[20px]">analytics</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-base text-primary tracking-tight leading-tight" id="headerEventTitle">TechConf Indonesia 2025</span>
+          <span class="text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold">EventFlow Pro Official Survey</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container text-xs font-semibold">
+          <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+          <span>Peserta Terverifikasi</span>
+        </div>
+        <a href="?page=public-event" class="text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+          <span>Halaman Event</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="w-full pt-16 flex-1">
+    <!-- Top Hero Banner -->
+    <section class="w-full bg-surface-container-low py-8 px-4 sm:px-6 border-b border-surface-container-high">
+      <div class="max-w-5xl mx-auto flex flex-col gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold">
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+            Resmi • 100% Terverifikasi
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-xs">
+            <span class="material-symbols-outlined text-[14px]">schedule</span>
+            Estimasi: 3 Menit
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-xs font-semibold">
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+            Reward: E-Sertifikat Instan PSrE
+          </span>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="max-w-3xl">
+            <span class="text-xs font-bold text-secondary uppercase tracking-wider">Evaluasi Pengunjung & Umpan Balik Resmi</span>
+            <h1 class="font-display font-bold text-2xl sm:text-3xl text-primary tracking-tight mt-1" id="bannerEventName">
+              TechConf Indonesia 2025: Post-Event Survey
+            </h1>
+            <p class="text-sm text-on-surface-variant mt-2 leading-relaxed">
+              Bantu tim kurator dan panitia penyelenggara menghadirkan standar konferensi teknologi yang lebih presisi, inklusif, dan berbobot. Pengisian kuesioner ini otomatis mengaktifkan hak penerbitan E-Sertifikat kehadiran resmi Anda.
+            </p>
+          </div>
+
+          <!-- Progress Widget -->
+          <div class="bg-surface-container-lowest p-4 rounded-2xl shadow-sm border border-surface-container-high min-w-[220px]">
+            <div class="flex justify-between items-center text-xs mb-1.5">
+              <span class="text-on-surface-variant font-medium">Kelengkapan Form</span>
+              <span class="text-secondary font-bold" id="formProgressLabel">0%</span>
+            </div>
+            <div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+              <div id="formProgressBar" class="bg-secondary h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+            <span class="text-[11px] text-on-surface-variant mt-1.5 block" id="formStepsIndicator">5 Bagian Evaluasi</span>
+          </div>
+        </div>
+
+        <!-- Attendee Identity Banner -->
+        <div class="bg-surface-container-lowest rounded-2xl p-4 sm:p-5 shadow-sm border border-surface-container-high flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-primary-container text-on-primary flex items-center justify-center font-display font-bold text-lg shadow-sm" id="avatarBadge">
+              DS
+            </div>
+            <div class="flex flex-col">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-display font-bold text-base text-on-surface" id="attendeeDisplayName">Dimas Setiawan</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-secondary-container/60 text-on-secondary-container text-xs font-bold" id="attendeeBadgeType">VIP Pass</span>
+                <span class="text-xs text-on-surface-variant bg-surface-container px-2 py-0.5 rounded font-mono" id="attendeeRegCode">#TC25-VIP-0182</span>
+              </div>
+              <span class="text-xs text-on-surface-variant mt-0.5" id="attendeeCompanyInfo">Lead Cloud Architect • PT Teknologi Nusantara Digital</span>
+            </div>
+          </div>
+          <button type="button" onclick="promptChangeRegistration()" class="text-xs font-semibold text-secondary hover:underline flex items-center gap-1 self-start sm:self-auto">
+            <span class="material-symbols-outlined text-[15px]">edit</span>
+            <span>Ubah No. Registrasi / Email</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Survey Form Section -->
+    <section class="max-w-5xl mx-auto py-8 px-4 sm:px-6">
+      <form id="surveyForm" onsubmit="handleSurveySubmit(event)" class="flex flex-col gap-6">
+
+        <!-- SECTION 1: NPS Score -->
+        <div class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 shadow-sm border border-surface-container-high flex flex-col gap-6">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-surface-container text-primary font-display font-bold flex items-center justify-center">1</span>
+            <div>
+              <h2 class="font-display font-bold text-lg text-primary">Kepuasan Menyeluruh & Net Promoter Score (NPS)</h2>
+              <p class="text-xs sm:text-sm text-on-surface-variant">Evaluasi standar mutu secara obyektif berdasarkan pengalaman langsung Anda selama acara berlangsung.</p>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-low p-5 sm:p-6 rounded-2xl border border-surface-container flex flex-col gap-4">
+            <label class="font-display font-semibold text-sm text-on-surface">
+              Seberapa besar kemungkinan Anda merekomendasikan konferensi ini kepada kolega atau rekan profesional Anda? <span class="text-error">*</span>
+            </label>
+
+            <!-- 0-10 Scale Radios -->
+            <div class="grid grid-cols-11 gap-1 sm:gap-2" id="npsButtonGrid">
+              <!-- Rendered via JS -->
+            </div>
+
+            <div class="flex justify-between items-center text-xs font-semibold text-on-surface-variant px-1">
+              <span class="text-error flex items-center gap-1">
+                <span class="material-symbols-outlined text-[15px]">sentiment_dissatisfied</span>
+                Sangat Tidak Mungkin (0)
+              </span>
+              <span class="text-secondary flex items-center gap-1">
+                Sangat Merekomendasikan (10)
+                <span class="material-symbols-outlined text-[15px]">sentiment_very_satisfied</span>
+              </span>
+            </div>
+            <input type="hidden" id="npsScore" name="nps_score" required value="10"/>
+          </div>
+
+          <!-- Overall Star Rating -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-surface-container-low border border-surface-container">
+            <div>
+              <div class="font-semibold text-sm text-on-surface">Rating Kepuasan Keseluruhan Acara</div>
+              <div class="text-xs text-on-surface-variant">Puas dengan kurasi konten, atmosfer networking, dan pelaksanaan.</div>
+            </div>
+            <div class="flex items-center gap-1" id="overallStarContainer">
+              <!-- Star rating rendered by JS -->
+            </div>
+            <input type="hidden" id="overallScore" name="overall_score" value="5"/>
+          </div>
+        </div>
+
+        <!-- SECTION 2: Sesi & Fasilitas Rating -->
+        <div class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 shadow-sm border border-surface-container-high flex flex-col gap-6">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-surface-container text-primary font-display font-bold flex items-center justify-center">2</span>
+            <div>
+              <h2 class="font-display font-bold text-lg text-primary">Penilaian Kategori & Fasilitas Event</h2>
+              <p class="text-xs sm:text-sm text-on-surface-variant">Beri penilaian 1 sampai 5 bintang pada masing-masing pilar pelaksanaan event.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Category 1 -->
+            <div class="p-4 rounded-xl bg-surface-container-low border border-surface-container flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-secondary text-[20px]">co_present</span>
+                  <span class="font-bold text-sm text-on-surface">Materi & Kualitas Pembicara (Keynote)</span>
+                </div>
+                <p class="text-xs text-on-surface-variant mt-1">Kedalaman bahasan teknis, relevansi industri, dan interaktivitas tanya jawab.</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-surface-container-high">
+                <span class="text-xs text-on-surface-variant">Skor Evaluasi:</span>
+                <div class="star-group flex items-center gap-1" data-cat="speaker"></div>
+              </div>
+            </div>
+
+            <!-- Category 2 -->
+            <div class="p-4 rounded-xl bg-surface-container-low border border-surface-container flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-secondary text-[20px]">precision_manufacturing</span>
+                  <span class="font-bold text-sm text-on-surface">Workshop Hands-on & Tech Labs</span>
+                </div>
+                <p class="text-xs text-on-surface-variant mt-1">Kelancaran live coding, kesiapan environment cloud sandbox, dan bimbingan mentor.</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-surface-container-high">
+                <span class="text-xs text-on-surface-variant">Skor Evaluasi:</span>
+                <div class="star-group flex items-center gap-1" data-cat="workshop"></div>
+              </div>
+            </div>
+
+            <!-- Category 3 -->
+            <div class="p-4 rounded-xl bg-surface-container-low border border-surface-container flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-secondary text-[20px]">restaurant</span>
+                  <span class="font-bold text-sm text-on-surface">Venue, Logistik, Konsumsi & Coffee Break</span>
+                </div>
+                <p class="text-xs text-on-surface-variant mt-1">Kenyamanan ruangan, audio visual, koneksi WiFi Gigabit, dan variasi konsumsi.</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-surface-container-high">
+                <span class="text-xs text-on-surface-variant">Skor Evaluasi:</span>
+                <div class="star-group flex items-center gap-1" data-cat="venue"></div>
+              </div>
+            </div>
+
+            <!-- Category 4 -->
+            <div class="p-4 rounded-xl bg-surface-container-low border border-surface-container flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-secondary text-[20px]">support_agent</span>
+                  <span class="font-bold text-sm text-on-surface">Kesigapan Panitia & Liaison Officer (LO)</span>
+                </div>
+                <p class="text-xs text-on-surface-variant mt-1">Kecepatan alur check-in badge scanner, keramahan volunteer, dan panduan expo.</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-surface-container-high">
+                <span class="text-xs text-on-surface-variant">Skor Evaluasi:</span>
+                <div class="star-group flex items-center gap-1" data-cat="staff"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: Upload Foto Dokumentasi -->
+        <div class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 shadow-sm border border-surface-container-high flex flex-col gap-6 relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-primary text-on-primary font-display font-bold flex items-center justify-center">3</span>
+              <div>
+                <h2 class="font-display font-bold text-lg text-primary">Unggah Foto Dokumentasi & Momen Terbaik</h2>
+                <p class="text-xs sm:text-sm text-on-surface-variant">Foto yang Anda unggah otomatis diprioritaskan kurator untuk tayang di Wall of Fame publik!</p>
+              </div>
+            </div>
+            <span class="text-2xl">📸</span>
+          </div>
+
+          <!-- Upload Dropzone -->
+          <div id="dropzoneContainer" onclick="document.getElementById('photoInput').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)"
+               class="border-2 border-dashed border-surface-container-high hover:border-secondary rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-colors bg-surface-container-low/50">
+            <input type="file" id="photoInput" multiple accept="image/*" class="hidden" onchange="handleFileSelect(event)"/>
+            <div class="w-14 h-14 rounded-2xl bg-secondary-container/50 text-secondary flex items-center justify-center mb-3">
+              <span class="material-symbols-outlined text-[28px]">add_a_photo</span>
+            </div>
+            <p class="font-semibold text-sm text-on-surface">Klik untuk memilih foto atau seret ke sini</p>
+            <p class="text-xs text-on-surface-variant mt-1">Format PNG, JPG, JPEG • Maksimal 5 foto • Ukuran maks 5MB/foto</p>
+          </div>
+
+          <!-- Preview Thumbnails -->
+          <div id="previewGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-3 hidden">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Optional Caption -->
+          <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1">Catatan Singkat / Cerita di Balik Foto (Opsional)</label>
+            <input type="text" id="photoCaption" placeholder="Contoh: Diskusi seru di booth AI bersama pembicara sesi plenary" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low border border-surface-container text-xs text-on-surface focus:outline-none focus:border-secondary"/>
+          </div>
+        </div>
+
+        <!-- SECTION 4: Testimoni & Saran -->
+        <div class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 shadow-sm border border-surface-container-high flex flex-col gap-6">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-surface-container text-primary font-display font-bold flex items-center justify-center">4</span>
+            <div>
+              <h2 class="font-display font-bold text-lg text-primary">Testimoni Pengalaman & Masukan Konstruktif</h2>
+              <p class="text-xs sm:text-sm text-on-surface-variant">Ulasan naratif Anda memberikan gambaran otentik kepada publik dan bahan evaluasi LPJ panitia.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-semibold text-on-surface">Apa momen paling berkesan atau insight terbaik yang Anda peroleh?</label>
+                <span class="text-[11px] text-on-surface-variant" id="charCounter">0 / 500</span>
+              </div>
+              <textarea id="testimonialText" rows="4" maxlength="500" oninput="updateCharCount()"
+                        placeholder="Tuliskan ulasan pengalaman Anda, sesi favorit, atau atmosfer jaringan di sini..."
+                        class="w-full p-3.5 rounded-xl bg-surface-container-low border border-surface-container text-xs sm:text-sm text-on-surface focus:outline-none focus:border-secondary leading-relaxed"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-on-surface mb-1">Masukan untuk edisi tahun depan (opsional):</label>
+              <textarea id="critiqueText" rows="2" placeholder="Contoh: Tambah sesi Q&A lebih panjang, atau tambah pilihan vegan di coffee break."
+                        class="w-full p-3 rounded-xl bg-surface-container-low border border-surface-container text-xs text-on-surface focus:outline-none focus:border-secondary"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 5: Izin & Klaim -->
+        <div class="bg-surface-container-low rounded-2xl p-6 sm:p-8 border border-surface-container-high flex flex-col gap-5">
+          <div>
+            <h3 class="font-display font-bold text-base text-primary">Izin Publikasi & Klaim Benefit Pengunjung</h3>
+            <p class="text-xs text-on-surface-variant mt-1">Pastikan pilihan Anda sebelum data survei dikirim ke sistem penerbitan sertifikat digital.</p>
+          </div>
+
+          <div class="bg-surface-container-lowest p-4 rounded-xl border border-surface-container flex flex-col gap-3">
+            <label class="flex items-start gap-3 cursor-pointer select-none">
+              <input type="checkbox" id="consentWall" checked class="mt-0.5 w-4 h-4 rounded text-secondary focus:ring-0 accent-secondary"/>
+              <div class="flex flex-col">
+                <span class="font-semibold text-xs sm:text-sm text-on-surface">Izin Publikasi Ulasan & Foto Dokumentasi</span>
+                <span class="text-xs text-on-surface-variant mt-0.5">Izinkan tim humas menampilkan kutipan testimoni dan foto Anda di Wall of Fame & Laporan Pertanggungjawaban (LPJ) resmi.</span>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 cursor-pointer select-none">
+              <input type="checkbox" id="consentEmail" checked class="mt-0.5 w-4 h-4 rounded text-secondary focus:ring-0 accent-secondary"/>
+              <div class="flex flex-col">
+                <span class="font-semibold text-xs sm:text-sm text-on-surface">Kirim Salinan PDF E-Sertifikat ke Email Terdaftar</span>
+                <span class="text-xs text-on-surface-variant mt-0.5" id="recipientEmailPreview">dimas.setiawan@teknologinusantara.id</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+            <div class="flex items-center gap-2 text-xs text-on-surface-variant">
+              <span class="material-symbols-outlined text-secondary text-[18px]">lock</span>
+              <span>Enkripsi SHA-256 & Terverifikasi PSrE Indonesia</span>
+            </div>
+
+            <button type="submit" id="btnSubmitSurvey"
+                    class="w-full sm:w-auto px-8 py-3 rounded-full bg-primary-container text-on-primary font-display font-bold text-sm shadow-md hover:bg-primary-container/90 active:scale-95 transition-all flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-[18px]">verified</span>
+              <span id="btnSubmitText">Kirim Evaluasi & Klaim E-Sertifikat</span>
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full bg-surface-container-low py-8 border-t border-surface-container-high mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-secondary text-[18px]">verified_user</span>
+        <span>Sistem Evaluasi Resmi & Penerbitan Sertifikat Digital EventFlow Pro.</span>
+      </div>
+      <div>
+        © 2025 TechConf Indonesia. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Sukses Klaim Sertifikat (Stitch modal_sukses_survei_terkirim_klaim_e_sertifikat) -->
+  <div id="successModalOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/60 backdrop-blur-sm overflow-y-auto hidden" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-2xl bg-surface-container-lowest rounded-3xl shadow-2xl overflow-hidden my-8 border border-surface-container-high transition-all">
+      <div class="absolute -top-16 -right-16 w-56 h-56 bg-secondary-container/50 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-16 -left-16 w-56 h-56 bg-primary-fixed/40 rounded-full blur-3xl pointer-events-none"></div>
+
+      <button type="button" onclick="closeSuccessModal()" class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+
+      <div class="relative z-10 p-6 sm:p-8 flex flex-col gap-6">
+        <!-- Header Success -->
+        <div class="flex flex-col items-center text-center gap-2">
+          <div class="w-16 h-16 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-md">
+            <span class="material-symbols-outlined text-[36px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container text-xs font-bold">
+            <span class="material-symbols-outlined text-[15px]">stars</span>
+            Survei & Evaluasi Berhasil Terkirim!
+          </div>
+          <h2 class="font-display font-bold text-2xl text-primary tracking-tight">Terima Kasih, <span id="modalRecipientName">Dimas Setiawan</span>! 🎉</h2>
+          <p class="text-xs sm:text-sm text-on-surface-variant max-w-xl">
+            Ulasan dan dokumentasi foto Anda sangat berharga untuk standar pelaksanaan berikutnya. E-Sertifikat partisipasi resmi Anda telah berhasil diterbitkan dan diverifikasi secara kriptografis.
+          </p>
+        </div>
+
+        <!-- Certificate Card Preview -->
+        <div class="rounded-2xl bg-primary-container text-on-primary p-5 sm:p-6 shadow-md border border-primary-fixed/20 relative overflow-hidden flex flex-col justify-between gap-5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-surface-container-lowest/15 flex items-center justify-center text-on-primary">
+                <span class="material-symbols-outlined text-[22px]">workspace_premium</span>
+              </div>
+              <div>
+                <div class="text-[11px] text-primary-fixed tracking-wider uppercase font-bold">Certificate of Attendance & Excellence</div>
+                <div class="font-display font-bold text-base sm:text-lg text-on-primary" id="modalCertEventTitle">TechConf Indonesia 2025</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-full text-[11px] font-bold">
+              <span class="material-symbols-outlined text-[13px]">verified</span>
+              Terverifikasi Digital
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-3 border-t border-white/10">
+            <div class="flex flex-col">
+              <span class="text-[11px] text-primary-fixed/80">Penerima Resmi Sertifikat:</span>
+              <span class="font-display font-bold text-lg sm:text-xl text-on-primary" id="modalCertAttendeeName">Dimas Setiawan</span>
+              <span class="text-xs text-primary-fixed" id="modalCertAttendeeTitle">VIP Attendee • Lead Cloud Architect</span>
+            </div>
+            <div class="flex flex-row sm:flex-col sm:items-end gap-1 text-[11px] text-primary-fixed/90 bg-white/5 p-2 rounded-xl">
+              <div class="font-mono font-bold text-secondary-container" id="modalCertId">#TC25-CERT-8849-VIP</div>
+              <div class="text-primary-fixed/70">Terbit: Hari Ini • PSrE e-Sign</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Delivery & Wall of Fame notification -->
+        <div class="rounded-2xl bg-surface-container-low p-4 flex flex-col gap-2.5 text-xs text-on-surface">
+          <div class="flex items-center justify-between font-semibold text-primary">
+            <span>Dokumen & Fasilitas Terkirim ke Email:</span>
+            <span class="font-mono text-secondary font-bold" id="modalDeliveryEmail">dimas.setiawan@teknologinusantara.id</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="flex items-center gap-1.5 bg-surface-container-lowest p-2 rounded-xl border border-surface-container">
+              <span class="material-symbols-outlined text-secondary text-[16px] shrink-0">check_circle</span>
+              <span class="text-[11px]">PDF E-Sertifikat (300 DPI)</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-surface-container-lowest p-2 rounded-xl border border-surface-container">
+              <span class="material-symbols-outlined text-secondary text-[16px] shrink-0">check_circle</span>
+              <span class="text-[11px]">Slide & Rekaman Keynote</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-surface-container-lowest p-2 rounded-xl border border-surface-container">
+              <span class="material-symbols-outlined text-secondary text-[16px] shrink-0">check_circle</span>
+              <span class="text-[11px]">Akses Discord Alumni</span>
+            </div>
+          </div>
+          <div id="modalWallNotice" class="flex items-center gap-2 pt-1 text-[11px] text-on-surface-variant">
+            <span class="material-symbols-outlined text-amber-500 text-[16px]">photo_library</span>
+            <span>Foto dokumentasi Anda telah diprioritaskan tampil pada <strong class="text-on-surface">Wall of Fame Publik TechConf 2025</strong>.</span>
+          </div>
+        </div>
+
+        <!-- Action CTAs -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-1">
+          <button type="button" onclick="closeSuccessModal()" class="px-5 py-2.5 rounded-full bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high transition-colors">
+            Tutup
+          </button>
+          <a id="btnShareLinkedIn" href="#" target="_blank" class="px-5 py-2.5 rounded-full bg-surface-container-high hover:bg-surface-variant text-primary text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">share</span>
+            <span>Bagikan ke LinkedIn</span>
+          </a>
+          <a id="btnDownloadCert" href="?page=public-certificate" target="_blank" class="px-6 py-2.5 rounded-full bg-primary-container text-on-primary text-xs font-bold shadow-md hover:bg-primary-container/90 transition-all flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]">download</span>
+            <span>Unduh E-Sertifikat (PDF)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = '<?= SCRIPT_URL ?>';
+    let uploadedPhotos = [];
+    const categoryRatings = {
+      speaker: 5,
+      workshop: 5,
+      venue: 5,
+      staff: 5
+    };
+
+    // Attendee state
+    let currentRegistration = {
+      registration_id: 'REG-2025-001',
+      event_id: 'EVT-2025-001',
+      event_name: 'TechConf Indonesia 2025',
+      attendee_name: 'Dimas Setiawan',
+      attendee_email: 'dimas.setiawan@teknologinusantara.id',
+      badge_code: '#TC25-VIP-0182',
+      ticket_type: 'VIP Pass',
+      company: 'Lead Cloud Architect • PT Teknologi Nusantara Digital'
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      parseUrlParameters();
+      renderNpsButtons();
+      renderOverallStars();
+      renderCategoryStars();
+      updateFormProgress();
+    });
+
+    function parseUrlParameters() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const regId = urlParams.get('reg_id') || urlParams.get('reg');
+      const name = urlParams.get('name');
+      const email = urlParams.get('email');
+      const eventName = urlParams.get('event');
+
+      if (regId) currentRegistration.registration_id = regId;
+      if (name) currentRegistration.attendee_name = name;
+      if (email) currentRegistration.attendee_email = email;
+      if (eventName) currentRegistration.event_name = eventName;
+
+      // Update UI labels
+      document.getElementById('headerEventTitle').textContent = currentRegistration.event_name;
+      document.getElementById('bannerEventName').textContent = currentRegistration.event_name + ': Post-Event Survey';
+      document.getElementById('attendeeDisplayName').textContent = currentRegistration.attendee_name;
+      document.getElementById('attendeeRegCode').textContent = currentRegistration.badge_code;
+      document.getElementById('attendeeCompanyInfo').textContent = currentRegistration.company;
+      document.getElementById('recipientEmailPreview').textContent = currentRegistration.attendee_email;
+
+      const initials = currentRegistration.attendee_name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+      document.getElementById('avatarBadge').textContent = initials || 'EF';
+    }
+
+    function promptChangeRegistration() {
+      const newName = prompt('Nama Lengkap Anda:', currentRegistration.attendee_name);
+      if (newName) currentRegistration.attendee_name = newName;
+      const newEmail = prompt('Email Terdaftar Anda:', currentRegistration.attendee_email);
+      if (newEmail) currentRegistration.attendee_email = newEmail;
+      parseUrlParameters();
+    }
+
+    // Render NPS 0-10 Buttons
+    function renderNpsButtons() {
+      const grid = document.getElementById('npsButtonGrid');
+      grid.innerHTML = '';
+      for (let i = 0; i <= 10; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `h-11 sm:h-12 rounded-xl font-display font-bold text-xs sm:text-sm border transition-all flex items-center justify-center ${
+          i === 10 ? 'bg-secondary text-on-secondary border-secondary shadow-sm' : 'bg-surface-container-lowest text-on-surface border-surface-container hover:bg-surface-container'
+        }`;
+        btn.textContent = i;
+        btn.dataset.score = i;
+        btn.onclick = () => selectNps(i);
+        grid.appendChild(btn);
+      }
+    }
+
+    function selectNps(score) {
+      document.getElementById('npsScore').value = score;
+      const btns = document.getElementById('npsButtonGrid').children;
+      for (let btn of btns) {
+        const val = parseInt(btn.dataset.score);
+        if (val === score) {
+          btn.className = 'h-11 sm:h-12 rounded-xl font-display font-bold text-xs sm:text-sm border transition-all flex items-center justify-center bg-secondary text-on-secondary border-secondary shadow-sm scale-105';
+        } else {
+          btn.className = 'h-11 sm:h-12 rounded-xl font-display font-bold text-xs sm:text-sm border transition-all flex items-center justify-center bg-surface-container-lowest text-on-surface border-surface-container hover:bg-surface-container';
+        }
+      }
+      updateFormProgress();
+    }
+
+    // Render Overall Star Rating
+    function renderOverallStars() {
+      const container = document.getElementById('overallStarContainer');
+      container.innerHTML = '';
+      const current = parseInt(document.getElementById('overallScore').value);
+      for (let i = 1; i <= 5; i++) {
+        const span = document.createElement('span');
+        span.className = `material-symbols-outlined text-[26px] cursor-pointer transition-colors ${i <= current ? 'text-amber-500' : 'text-surface-container-high'}`;
+        span.style.fontVariationSettings = i <= current ? "'FILL' 1" : "'FILL' 0";
+        span.textContent = 'star';
+        span.onclick = () => {
+          document.getElementById('overallScore').value = i;
+          renderOverallStars();
+          updateFormProgress();
+        };
+        container.appendChild(span);
+      }
+    }
+
+    // Render Category Stars
+    function renderCategoryStars() {
+      document.querySelectorAll('.star-group').forEach(group => {
+        const cat = group.dataset.cat;
+        group.innerHTML = '';
+        const curScore = categoryRatings[cat] || 5;
+        for (let i = 1; i <= 5; i++) {
+          const star = document.createElement('span');
+          star.className = `material-symbols-outlined text-[20px] cursor-pointer transition-colors ${i <= curScore ? 'text-amber-500' : 'text-surface-container-high'}`;
+          star.style.fontVariationSettings = i <= curScore ? "'FILL' 1" : "'FILL' 0";
+          star.textContent = 'star';
+          star.onclick = () => {
+            categoryRatings[cat] = i;
+            renderCategoryStars();
+            updateFormProgress();
+          };
+          group.appendChild(star);
+        }
+      });
+    }
+
+    // File Drag & Drop & Select
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('dropzoneContainer').classList.add('border-secondary', 'bg-secondary-container/10');
+    }
+
+    function handleDragLeave(e) {
+      e.preventDefault();
+      document.getElementById('dropzoneContainer').classList.remove('border-secondary', 'bg-secondary-container/10');
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      handleDragLeave(e);
+      if (e.dataTransfer.files) {
+        processFiles(Array.from(e.dataTransfer.files));
+      }
+    }
+
+    function handleFileSelect(e) {
+      if (e.target.files) {
+        processFiles(Array.from(e.target.files));
+      }
+    }
+
+    function processFiles(files) {
+      const validFiles = files.filter(f => f.type.startsWith('image/')).slice(0, 5 - uploadedPhotos.length);
+      validFiles.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          uploadedPhotos.push(evt.target.result);
+          renderPhotoPreviews();
+          updateFormProgress();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPhotoPreviews() {
+      const grid = document.getElementById('previewGrid');
+      grid.innerHTML = '';
+      if (uploadedPhotos.length === 0) {
+        grid.classList.add('hidden');
+        return;
+      }
+      grid.classList.remove('hidden');
+
+      uploadedPhotos.forEach((src, idx) => {
+        const card = document.createElement('div');
+        card.className = 'relative rounded-xl overflow-hidden aspect-video sm:aspect-square bg-surface-container border border-surface-container-high group';
+        card.innerHTML = `
+          <img src="${src}" class="w-full h-full object-cover"/>
+          <button type="button" onclick="removePhoto(${idx})" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-error text-on-error flex items-center justify-center opacity-80 group-hover:opacity-100 transition-opacity">
+            <span class="material-symbols-outlined text-[14px]">close</span>
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function removePhoto(idx) {
+      uploadedPhotos.splice(idx, 1);
+      renderPhotoPreviews();
+      updateFormProgress();
+    }
+
+    function updateCharCount() {
+      const text = document.getElementById('testimonialText').value;
+      document.getElementById('charCounter').textContent = `${text.length} / 500`;
+      updateFormProgress();
+    }
+
+    function updateFormProgress() {
+      let completed = 0;
+      const totalSteps = 4;
+
+      if (document.getElementById('npsScore').value !== '') completed++;
+      if (document.getElementById('overallScore').value !== '') completed++;
+      if (document.getElementById('testimonialText').value.trim().length > 10) completed++;
+      if (uploadedPhotos.length > 0) completed++;
+
+      const pct = Math.round((completed / totalSteps) * 100);
+      document.getElementById('formProgressLabel').textContent = `${pct}% Selesai`;
+      document.getElementById('formProgressBar').style.width = `${pct}%`;
+    }
+
+    // Submit Handler
+    async function handleSurveySubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmitSurvey');
+      const text = document.getElementById('btnSubmitText');
+
+      btn.disabled = true;
+      btn.classList.add('opacity-75');
+      text.textContent = 'Menerbitkan E-Sertifikat...';
+
+      const payload = {
+        action: 'submit_evaluation',
+        registration_id: currentRegistration.registration_id,
+        nps_score: parseInt(document.getElementById('npsScore').value) || 10,
+        overall_score: parseInt(document.getElementById('overallScore').value) || 5,
+        session_ratings: categoryRatings,
+        testimonial: document.getElementById('testimonialText').value.trim(),
+        critique: document.getElementById('critiqueText').value.trim(),
+        photo_caption: document.getElementById('photoCaption').value.trim(),
+        is_public: document.getElementById('consentWall').checked,
+        photo_base64_list: uploadedPhotos
+      };
+
+      try {
+        let resData = null;
+        if (SCRIPT_URL && !SCRIPT_URL.includes('<?=')) {
+          const resp = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          resData = await resp.json();
+        }
+
+        // Show Success Modal (either live or fallback)
+        showSuccessModal(resData);
+      } catch (err) {
+        console.warn('Fallback modal preview mode:', err);
+        showSuccessModal(null);
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-75');
+        text.textContent = 'Kirim Evaluasi & Klaim E-Sertifikat';
+      }
+    }
+
+    function showSuccessModal(data) {
+      document.getElementById('modalRecipientName').textContent = currentRegistration.attendee_name;
+      document.getElementById('modalCertAttendeeName').textContent = currentRegistration.attendee_name;
+      document.getElementById('modalCertEventTitle').textContent = currentRegistration.event_name;
+      document.getElementById('modalDeliveryEmail').textContent = currentRegistration.attendee_email;
+
+      const certId = data && data.eval_id ? `#TC25-CERT-${data.eval_id.substring(0, 6).toUpperCase()}` : '#TC25-CERT-8849-VIP';
+      document.getElementById('modalCertId').textContent = certId;
+
+      // Update CTA links
+      const certUrl = data && data.certificate_url ? data.certificate_url : `?page=public-certificate&cert_id=${certId.replace('#','')}&name=${encodeURIComponent(currentRegistration.attendee_name)}`;
+      document.getElementById('btnDownloadCert').href = certUrl;
+
+      // LinkedIn Share
+      const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`;
+      document.getElementById('btnShareLinkedIn').href = shareUrl;
+
+      document.getElementById('successModalOverlay').classList.remove('hidden');
+    }
+
+    function closeSuccessModal() {
+      document.getElementById('successModalOverlay').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>

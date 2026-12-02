@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Manajemen Vendor & Sponsor — EventFlow Pro</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#fbf9f8",
+            "tertiary-fixed": "#ffdfa0",
+            "inverse-surface": "#303030",
+            "on-tertiary-container": "#a97e00",
+            "surface-container": "#efeded",
+            "secondary-container": "#99f2bd",
+            "inverse-on-surface": "#f2f0ef",
+            "on-secondary-fixed": "#002111",
+            "primary": "#00020a",
+            "on-secondary-container": "#0a7147",
+            "on-primary": "#ffffff",
+            "primary-container": "#001b44",
+            "on-surface": "#1b1c1c",
+            "surface-low": "#f5f3f3",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-primary-fixed-variant": "#314671",
+            "surface-tint": "#495e8a",
+            "on-surface-variant": "#44474f",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "error": "#ba1a1a",
+            "surface-highest": "#e4e2e2",
+            "outline-variant": "#c5c6d0",
+            "status-error": "#ba1a1a",
+            "surface-lowest": "#ffffff",
+            "surface-container-low": "#f5f3f2",
+            "secondary-fixed": "#9cf5c0",
+            "tertiary-fixed-dim": "#fbbc01",
+            "error-container": "#ffdad6",
+            "surface-bright": "#fbf9f8",
+            "surface-variant": "#e4e2e1",
+            "surface-container-highest": "#e4e2e1",
+            "outline": "#75777f",
+            "on-secondary-fixed-variant": "#005231",
+            "secondary-fixed-dim": "#80d8a5",
+            "on-primary-container": "#7084b3",
+            "inverse-primary": "#b1c6f9",
+            "surface-dim": "#dbdad9",
+            "primary-fixed": "#d8e2ff",
+            "tertiary-container": "#271b00",
+            "surface-container-high": "#e9e8e7",
+            "primary-fixed-dim": "#b1c6f9",
+            "on-tertiary-fixed": "#261a00",
+            "surface-container-lowest": "#ffffff",
+            "tertiary": "#040200",
+            "background": "#fbf9f8",
+            "on-error": "#ffffff",
+            "on-background": "#1b1c1b",
+            "on-primary-fixed": "#001a42",
+            "secondary": "#006d43",
+            "on-secondary": "#ffffff"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xs": "0.25rem",
+            "margin": "2rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem"
+          },
+          fontFamily: {
+            "headline-md": ["Manrope", "sans-serif"],
+            "title-md": ["Manrope", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "display-lg": ["Manrope", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "label-lg": ["Inter", "sans-serif"],
+            "headline-sm": ["Manrope", "sans-serif"],
+            "headline-lg": ["Manrope", "sans-serif"],
+            "label-sm": ["Inter", "sans-serif"],
+            "label-md": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #c5c6d0; border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+  </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased">
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="flex flex-col">
+      <div class="h-16 px-space-lg flex items-center gap-space-sm">
+        <div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-[20px]">hub</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline-sm text-title-md tracking-tight text-on-surface font-semibold">EventFlow<span class="text-on-surface-variant font-normal"> Pro</span></span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Ops Command</span>
+        </div>
+      </div>
+
+      <div class="px-space-md py-space-sm">
+        <nav class="flex flex-col gap-1">
+          <a class="group flex items-center gap-space-sm px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="?page=buat-event">
+            <span class="material-symbols-outlined text-[20px]">grid_view</span>
+            <span>Dashboard Utama</span>
+          </a>
+          <a class="group flex items-center gap-space-sm px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="?page=rundown">
+            <span class="material-symbols-outlined text-[20px]">event_note</span>
+            <span>Jadwal & Rundown</span>
+          </a>
+          <a class="group flex items-center gap-space-sm px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="?page=job-desk">
+            <span class="material-symbols-outlined text-[20px]">badge</span>
+            <span>Panitia & Job Desk</span>
+          </a>
+          <a class="group flex items-center gap-space-sm px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="?page=volunteer">
+            <span class="material-symbols-outlined text-[20px]">groups</span>
+            <span>Volunteer & Peserta</span>
+          </a>
+          <a class="group flex items-center gap-space-sm px-3 py-2.5 rounded-lg font-label-lg text-label-lg bg-primary-container text-on-primary shadow-sm font-semibold transition-all" href="?page=vendor-sponsor">
+            <span class="material-symbols-outlined text-[20px] text-tertiary-fixed">storefront</span>
+            <span>Vendor & Sponsor</span>
+          </a>
+          <a class="group flex items-center gap-space-sm px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="?page=expo-map">
+            <span class="material-symbols-outlined text-[20px]">map</span>
+            <span>Denah Booth Expo</span>
+          </a>
+          <a class="group flex items-center gap-space-sm px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="?page=tiket">
+            <span class="material-symbols-outlined text-[20px]">confirmation_number</span>
+            <span>Tiket & Registrasi</span>
+          </a>
+          <a class="group flex items-center gap-space-sm px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="?page=keuangan">
+            <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+            <span>Keuangan & Kas</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- User Profile & Status -->
+    <div class="p-space-md m-space-sm rounded-xl bg-surface-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] border border-outline-variant/20">
+      <div class="flex items-center gap-space-sm">
+        <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary shrink-0">
+          <span class="material-symbols-outlined text-[20px]">handshake</span>
+        </div>
+        <div class="flex flex-col min-w-0 flex-1">
+          <span class="font-label-lg text-xs font-semibold text-on-surface truncate">Partnership Lead</span>
+          <span class="font-label-sm text-[11px] text-on-surface-variant truncate">Sponsorship & Vendors</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="pl-64">
+    <!-- TOP HEADER -->
+    <header class="fixed top-0 left-64 right-0 z-40 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-outline-variant/20">
+      <div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-md">
+        <div class="flex items-center gap-space-md flex-1 max-w-2xl">
+          <div class="relative inline-block">
+            <button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-lowest hover:bg-surface-container-high transition-colors text-left border border-outline-variant/30" type="button">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant">event</span>
+              <div class="flex flex-col">
+                <span class="font-label-sm text-[10px] text-on-surface-variant leading-none font-mono">Event Aktif</span>
+                <span class="font-label-lg text-xs text-on-surface font-semibold leading-tight">TechConf Indonesia 2025</span>
+              </div>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant ml-1">expand_more</span>
+            </button>
+          </div>
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-on-surface-variant pointer-events-none">search</span>
+            <input id="partnerSearchInput" class="w-full h-10 pl-9 pr-4 rounded-lg bg-surface-highest font-body-md text-xs text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:bg-surface-lowest border border-outline-variant/20 transition-all" placeholder="Cari vendor, sponsor, kontrak, PIC..." type="text">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-space-sm shrink-0">
+          <button onclick="openAddPartnerModal()" class="flex items-center gap-2 h-10 px-4 rounded-full bg-primary-container text-on-primary font-label-lg text-xs font-semibold shadow-sm hover:bg-primary transition-all">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            <span>+ Tambah Mitra Baru</span>
+          </button>
+          <button onclick="fetchVendorsData(true)" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" title="Sync Data">
+            <span class="material-symbols-outlined text-[20px]" id="refreshIcon">refresh</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT BODY -->
+    <main class="w-full pt-16 bg-surface min-h-screen">
+      <div class="flex flex-col w-full">
+        <div class="px-space-lg py-space-md">
+
+          <!-- Top Breadcrumb & Header Zone -->
+          <div class="flex flex-col gap-space-sm mb-space-lg">
+            <nav class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant text-xs">
+              <span class="hover:text-primary-container cursor-pointer transition-colors">EventFlow Pro</span>
+              <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+              <span class="hover:text-primary-container cursor-pointer transition-colors">Kemitraan & Logistik</span>
+              <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+              <span class="text-on-surface font-semibold">Manajemen Vendor & Sponsor</span>
+            </nav>
+
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+              <div class="flex flex-col max-w-3xl">
+                <div class="flex items-center gap-3">
+                  <h1 class="font-headline-lg text-2xl font-bold text-on-surface tracking-tight">Manajemen Vendor & Sponsorship</h1>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                    TechConf 2025 Live Hub
+                  </span>
+                </div>
+                <p class="font-body-md text-xs text-on-surface-variant mt-1 leading-relaxed">
+                  Kelola kontrak kerja sama, aktivasi benefit partner, invoice termin, dan pemenuhan deliverables logistik secara transparan.
+                </p>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <button onclick="exportPartnersCSV()" class="inline-flex items-center gap-2 h-10 px-3.5 rounded-lg bg-surface-lowest hover:bg-surface-container-high text-on-surface font-label-lg text-xs font-semibold shadow-sm transition-all border border-outline-variant/30">
+                  <span class="material-symbols-outlined text-[18px] text-on-surface-variant">download</span>
+                  <span>Export Data CSV</span>
+                </button>
+                <button onclick="openAddPartnerModal()" class="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-primary-container text-on-primary font-label-lg text-xs font-semibold shadow-sm hover:opacity-95 transition-all">
+                  <span class="material-symbols-outlined text-[18px]">add_circle</span>
+                  <span>+ Tambah Mitra Baru</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Summary Row -->
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-xl">
+            <!-- KPI 1: Sponsor Revenue -->
+            <div class="p-space-lg rounded-xl bg-surface-lowest shadow-sm flex flex-col justify-between border border-outline-variant/20">
+              <div class="flex items-start justify-between">
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Total Pendanaan Sponsor</span>
+                  <span class="font-headline-md text-xl font-bold text-on-surface mt-1" id="kpiSponsorTotal">Rp 685.000.000</span>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-secondary-container/40 flex items-center justify-center text-secondary">
+                  <span class="material-symbols-outlined text-[22px]">payments</span>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 flex items-center justify-between border-t border-outline-variant/10 text-xs">
+                <span class="text-on-surface-variant font-mono">Target: Rp 750 Jt • 91.3%</span>
+                <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-semibold">
+                  +12.5% vs '24
+                </span>
+              </div>
+              <div class="w-full bg-surface-highest h-1.5 rounded-full mt-2.5 overflow-hidden">
+                <div class="bg-secondary h-full rounded-full" style="width: 91.3%;"></div>
+              </div>
+            </div>
+
+            <!-- KPI 2: Vendor Expense -->
+            <div class="p-space-lg rounded-xl bg-surface-lowest shadow-sm flex flex-col justify-between border border-outline-variant/20">
+              <div class="flex items-start justify-between">
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Realisasi Biaya Vendor</span>
+                  <span class="font-headline-md text-xl font-bold text-on-surface mt-1" id="kpiVendorTotal">Rp 342.500.000</span>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary-container">
+                  <span class="material-symbols-outlined text-[22px]">account_balance</span>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 flex items-center justify-between border-t border-outline-variant/10 text-xs">
+                <span class="text-on-surface-variant font-mono">Kontrak: Rp 410.000.000</span>
+                <span class="font-semibold text-primary-container">7/12 Lunas</span>
+              </div>
+              <div class="w-full bg-surface-highest h-1.5 rounded-full mt-2.5 overflow-hidden">
+                <div class="bg-primary-container h-full rounded-full" style="width: 83.5%;"></div>
+              </div>
+            </div>
+
+            <!-- KPI 3: Deliverables & Activations -->
+            <div class="p-space-lg rounded-xl bg-surface-lowest shadow-sm flex flex-col justify-between border border-outline-variant/20">
+              <div class="flex items-start justify-between">
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Deliverables & Aktivasi</span>
+                  <span class="font-headline-md text-xl font-bold text-on-surface mt-1">48 / 56 Selesai</span>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary-container">
+                  <span class="material-symbols-outlined text-[22px]">checklist_rtl</span>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 flex items-center justify-between border-t border-outline-variant/10 text-xs">
+                <span class="text-on-surface-variant font-mono">8 Menunggu H-7 Booth</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-semibold">
+                  85.7% On Track
+                </span>
+              </div>
+              <div class="w-full bg-surface-highest h-1.5 rounded-full mt-2.5 overflow-hidden">
+                <div class="bg-secondary-fixed-dim h-full rounded-full" style="width: 85.7%;"></div>
+              </div>
+            </div>
+
+            <!-- KPI 4: Active Partners -->
+            <div class="p-space-lg rounded-xl bg-surface-lowest shadow-sm flex flex-col justify-between border border-outline-variant/20">
+              <div class="flex items-start justify-between">
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Mitra Aktif & Booth</span>
+                  <span class="font-headline-md text-xl font-bold text-on-surface mt-1" id="kpiPartnerCount">24 Mitra</span>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface">
+                  <span class="material-symbols-outlined text-[22px]">corporate_fare</span>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 flex items-center justify-between border-t border-outline-variant/10 text-xs">
+                <span class="text-on-surface-variant font-mono">8 Sponsor • 16 Vendor</span>
+                <span class="font-medium text-secondary font-semibold">18/20 Booth Terisi</span>
+              </div>
+              <div class="w-full bg-surface-highest h-1.5 rounded-full mt-2.5 overflow-hidden">
+                <div class="bg-on-surface h-full rounded-full" style="width: 90%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Segmented Tab Navigation Strip -->
+          <div class="flex items-center gap-1.5 p-1 rounded-xl bg-surface-container-low mb-space-lg overflow-x-auto border border-outline-variant/20">
+            <button onclick="setPartnerTab('all')" id="tabPartAll" class="part-tab px-4 py-2 rounded-lg bg-surface-lowest text-on-surface font-label-lg text-xs font-semibold shadow-sm shrink-0 flex items-center gap-2">
+              <span>Semua Kemitraan</span>
+              <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary text-[10px]" id="badgePartAll">24</span>
+            </button>
+            <button onclick="setPartnerTab('sponsor')" id="tabPartSponsor" class="part-tab px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface font-label-lg text-xs transition-colors shrink-0 flex items-center gap-2">
+              <span>Sponsorship & Partner</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface-highest text-on-surface-variant text-[10px]">8</span>
+            </button>
+            <button onclick="setPartnerTab('vendor')" id="tabPartVendor" class="part-tab px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface font-label-lg text-xs transition-colors shrink-0 flex items-center gap-2">
+              <span>Vendor Operasional</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface-highest text-on-surface-variant text-[10px]">16</span>
+            </button>
+            <a href="?page=expo-map" class="px-4 py-2 rounded-lg text-on-surface-variant hover:text-primary-container font-label-lg text-xs transition-colors shrink-0 flex items-center gap-1.5 border border-outline-variant/30">
+              <span class="material-symbols-outlined text-[16px]">map</span>
+              <span>Buka Denah Booth Expo</span>
+            </a>
+          </div>
+
+          <!-- MASTER PARTNER TABLE -->
+          <div class="bg-surface-lowest rounded-xl shadow-sm p-space-md border border-outline-variant/20 overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left" id="partnersTable">
+                <thead>
+                  <tr class="text-on-surface-variant font-label-sm text-xs uppercase tracking-wider border-b border-outline-variant/20">
+                    <th class="py-3 px-3">Mitra & Perusahaan</th>
+                    <th class="py-3 px-3">Kategori & Tier</th>
+                    <th class="py-3 px-3">Nilai Kontrak</th>
+                    <th class="py-3 px-3">Status Kontrak</th>
+                    <th class="py-3 px-3">Deliverables Utama</th>
+                    <th class="py-3 px-3">Kontak PIC</th>
+                    <th class="py-3 px-3 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant/10 text-xs" id="partnersTableBody">
+                  <!-- Dynamically rendered rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: TAMBAH MITRA / SPONSOR BARU -->
+  <div id="addPartnerModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-surface-lowest w-full max-w-lg rounded-2xl shadow-2xl border border-outline-variant/30 overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-6 py-4 bg-surface-container flex items-center justify-between border-b border-outline-variant/20">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]">handshake</span>
+          </div>
+          <div>
+            <h3 class="font-title-md text-sm font-bold text-on-surface">Tambah Mitra / Vendor Baru</h3>
+            <p class="text-xs text-on-surface-variant">Tersimpan ke Google Sheet sheet: <strong>vendors</strong></p>
+          </div>
+        </div>
+        <button onclick="closeAddPartnerModal()" class="w-8 h-8 rounded-full hover:bg-surface-highest flex items-center justify-center text-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <form id="addPartnerForm" onsubmit="handlePartnerSubmit(event)" class="p-6 space-y-4 overflow-y-auto text-xs">
+        <div>
+          <label class="block font-semibold mb-1 text-on-surface">Nama Perusahaan / Instansi *</label>
+          <input type="text" id="partnerCompany" required placeholder="Contoh: PT Google Cloud Indonesia" class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface outline-none focus:ring-2 focus:ring-primary-container text-xs">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold mb-1 text-on-surface">Kategori Kemitraan *</label>
+            <select id="partnerCategory" class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface outline-none focus:ring-2 focus:ring-primary-container text-xs">
+              <option value="sponsor" selected>Sponsor</option>
+              <option value="vendor">Vendor Operasional</option>
+              <option value="media_partner">Media Partner</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1 text-on-surface">Nilai Kontrak (Rp)</label>
+            <input type="number" id="partnerContractValue" placeholder="150000000" class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface outline-none focus:ring-2 focus:ring-primary-container text-xs font-mono">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold mb-1 text-on-surface">Nama PIC / Penanggung Jawab *</label>
+            <input type="text" id="partnerPic" required placeholder="Contoh: Budi Santoso" class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface outline-none focus:ring-2 focus:ring-primary-container text-xs">
+          </div>
+          <div>
+            <label class="block font-semibold mb-1 text-on-surface">Nomor WhatsApp PIC</label>
+            <input type="text" id="partnerPhone" placeholder="081234567890" class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface outline-none focus:ring-2 focus:ring-primary-container text-xs">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1 text-on-surface">Email PIC Perusahaan</label>
+          <input type="email" id="partnerEmail" placeholder="partnership@company.com" class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface outline-none focus:ring-2 focus:ring-primary-container text-xs">
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1 text-on-surface">Catatan Deliverables / Lokasi Booth</label>
+          <input type="text" id="partnerNotes" placeholder="Contoh: Booth C-05 Hall 1, Logo LED Main Stage" class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface outline-none focus:ring-2 focus:ring-primary-container text-xs">
+        </div>
+
+        <div id="partnerFormError" class="hidden p-3 rounded-lg bg-error-container text-on-error-container text-xs"></div>
+        <div id="partnerFormSuccess" class="hidden p-3 rounded-lg bg-secondary-container text-on-secondary-container text-xs font-semibold"></div>
+
+        <div class="pt-4 flex items-center justify-end gap-3 border-t border-outline-variant/20">
+          <button type="button" onclick="closeAddPartnerModal()" class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface font-semibold hover:bg-surface-container transition-colors">
+            Batal
+          </button>
+          <button type="submit" id="btnSavePartner" class="px-5 py-2 rounded-lg bg-primary-container text-on-primary font-semibold hover:bg-primary transition-all flex items-center gap-2 shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">save</span>
+            <span>Simpan Kemitraan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPT INTEGRATION -->
+  <script>
+    const SCRIPT_URL = '<?= ScriptApp.getService().getUrl() ?>';
+    const CURRENT_EVENT_ID = 'EVT-MAIN-001';
+
+    // Mock/Fallback Dataset
+    const fallbackPartners = [
+      {
+        vendor_id: 'VND-001',
+        company_name: 'Google Cloud Indonesia',
+        category: 'sponsor',
+        tier: 'Titanium Sponsor',
+        contract_value: 250000000,
+        status: 'active',
+        deliverables: 'Booth C-05 (6x6m), Keynote Stage Speaker, Logo LED Wall',
+        pic_name: 'Dr. Linda Zhao',
+        phone: '081198765432',
+        email: 'partnerships@google.com'
+      },
+      {
+        vendor_id: 'VND-002',
+        company_name: 'Amazon Web Services (AWS)',
+        category: 'sponsor',
+        tier: 'Platinum Sponsor',
+        contract_value: 175000000,
+        status: 'active',
+        deliverables: 'Booth B-01 (4x4m), Cloud Lab Hands-on Workshop',
+        pic_name: 'Hendra Gunawan',
+        phone: '081287654321',
+        email: 'aws-indo@amazon.com'
+      },
+      {
+        vendor_id: 'VND-003',
+        company_name: 'PT Telkom Indonesia Tbk',
+        category: 'sponsor',
+        tier: 'Gold Sponsor',
+        contract_value: 120000000,
+        status: 'active',
+        deliverables: 'Dedicated 1Gbps Fiber Optic Mesh Network, Booth A-04',
+        pic_name: 'Bambang Irawan',
+        phone: '081376543210',
+        email: 'enterprise@telkom.co.id'
+      },
+      {
+        vendor_id: 'VND-004',
+        company_name: 'PT Swara Kreasi Audio & Stage (FoH Sound)',
+        category: 'vendor',
+        tier: 'Vendor Utama AV',
+        contract_value: 85000000,
+        status: 'active',
+        deliverables: 'Line Array D&B Audiotechnik, 32 Ch Dante Matrix, LED P2.6',
+        pic_name: 'Dimas Setiawan',
+        phone: '081565432109',
+        email: 'ops@swarakreasi.id'
+      },
+      {
+        vendor_id: 'VND-005',
+        company_name: 'Katering Nusantara Mandiri',
+        category: 'vendor',
+        tier: 'Vendor Konsumsi',
+        contract_value: 65000000,
+        status: 'active',
+        deliverables: 'Coffee Break 2x Hari-H (1.500 Pax) & VIP Lunch Buffet',
+        pic_name: 'Ibu Ratna',
+        phone: '081654321098',
+        email: 'catering@nusantara.com'
+      }
+    ];
+
+    let partnersList = [];
+    let currentPartnerTab = 'all';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      fetchVendorsData(false);
+      setupPartnerSearch();
+    });
+
+    function setupPartnerSearch() {
+      const search = document.getElementById('partnerSearchInput');
+      if (search) search.addEventListener('input', renderPartnersTable);
+    }
+
+    async function fetchVendorsData(showNotify = false) {
+      const refreshIcon = document.getElementById('refreshIcon');
+      if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
+      let loaded = false;
+
+      if (SCRIPT_URL && !SCRIPT_URL.includes('<?=') && SCRIPT_URL.startsWith('http')) {
+        try {
+          const res = await fetch(`${SCRIPT_URL}?action=get_vendors&event_id=${CURRENT_EVENT_ID}`);
+          const json = await res.json();
+          if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+            partnersList = json.data;
+            loaded = true;
+          }
+        } catch (e) {
+          console.warn('Gagal load vendors dari backend, pakai fallback:', e);
+        }
+      }
+
+      if (!loaded) {
+        const local = localStorage.getItem('eventflow_vendors_data');
+        if (local) {
+          try {
+            partnersList = JSON.parse(local);
+            loaded = true;
+          } catch(e) {}
+        }
+      }
+
+      if (!loaded) {
+        partnersList = [...fallbackPartners];
+      }
+
+      if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+
+      renderPartnersTable();
+      if (showNotify) alert('Data Vendor & Sponsor berhasil disinkronkan dengan Google Sheet!');
+    }
+
+    function setPartnerTab(tab) {
+      currentPartnerTab = tab;
+      document.querySelectorAll('.part-tab').forEach(b => {
+        b.classList.remove('bg-surface-lowest', 'text-on-surface', 'shadow-sm');
+        b.classList.add('text-on-surface-variant');
+      });
+
+      const active = document.getElementById('tabPart' + tab.charAt(0).toUpperCase() + tab.slice(1));
+      if (active) {
+        active.classList.add('bg-surface-lowest', 'text-on-surface', 'shadow-sm');
+        active.classList.remove('text-on-surface-variant');
+      }
+
+      renderPartnersTable();
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function renderPartnersTable() {
+      const tbody = document.getElementById('partnersTableBody');
+      const q = (document.getElementById('partnerSearchInput')?.value || '').toLowerCase().trim();
+
+      let filtered = partnersList.filter(p => {
+        const matchTab = (currentPartnerTab === 'all') ||
+          (currentPartnerTab === 'sponsor' && (p.category === 'sponsor' || p.category === 'media_partner')) ||
+          (currentPartnerTab === 'vendor' && p.category === 'vendor');
+
+        const matchQuery = !q ||
+          p.company_name.toLowerCase().includes(q) ||
+          p.pic_name.toLowerCase().includes(q) ||
+          (p.deliverables && p.deliverables.toLowerCase().includes(q));
+
+        return matchTab && matchQuery;
+      });
+
+      document.getElementById('badgePartAll').textContent = partnersList.length;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 text-center text-on-surface-variant">
+              Tidak ada data mitra atau vendor yang sesuai.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        const isSponsor = item.category === 'sponsor';
+        const cleanPhone = (item.phone || '').replace(/[^0-9]/g, '');
+
+        return `
+          <tr class="hover:bg-surface-low transition-colors">
+            <td class="py-3 px-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg ${isSponsor ? 'bg-secondary-container text-secondary' : 'bg-primary-container text-on-primary'} flex items-center justify-center font-bold text-xs">
+                  ${item.company_name.slice(0, 2).toUpperCase()}
+                </div>
+                <div>
+                  <strong class="text-on-surface block leading-tight">${item.company_name}</strong>
+                  <span class="text-[11px] text-outline font-mono">#${item.vendor_id}</span>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-3">
+              <span class="px-2 py-0.5 rounded-full ${isSponsor ? 'bg-secondary-fixed text-on-secondary-fixed font-bold' : 'bg-surface-highest text-on-surface font-semibold'} text-[11px]">
+                ${item.tier || (isSponsor ? 'Sponsor' : 'Vendor')}
+              </span>
+            </td>
+            <td class="py-3 px-3 font-mono font-bold text-on-surface">
+              ${formatRupiah(item.contract_value)}
+            </td>
+            <td class="py-3 px-3">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Aktif
+              </span>
+            </td>
+            <td class="py-3 px-3 text-on-surface-variant max-w-xs truncate" title="${item.deliverables || item.notes || '-'}">
+              ${item.deliverables || item.notes || '-'}
+            </td>
+            <td class="py-3 px-3">
+              <div class="flex items-center gap-1.5">
+                <div>
+                  <span class="block text-on-surface font-medium">${item.pic_name}</span>
+                  <span class="text-[10px] text-outline font-mono">${item.phone || '-'}</span>
+                </div>
+                ${cleanPhone ? `
+                  <a href="https://wa.me/${cleanPhone.startsWith('0') ? '62' + cleanPhone.slice(1) : cleanPhone}" target="_blank" class="p-1 rounded bg-secondary-container/50 text-secondary hover:bg-secondary-container transition-colors" title="Chat WhatsApp PIC">
+                    <span class="material-symbols-outlined text-[15px]">chat</span>
+                  </a>
+                ` : ''}
+              </div>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <button onclick="alert('Rincian kontrak ${item.company_name} siap dicetak/diunduh.')" class="p-1 rounded text-outline hover:text-on-surface transition-colors" title="Rincian Kontrak">
+                <span class="material-symbols-outlined text-[18px]">receipt_long</span>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Modal Operations
+    function openAddPartnerModal() {
+      document.getElementById('partnerFormError').classList.add('hidden');
+      document.getElementById('partnerFormSuccess').classList.add('hidden');
+      document.getElementById('addPartnerForm').reset();
+      document.getElementById('addPartnerModal').classList.remove('hidden');
+      document.getElementById('addPartnerModal').classList.add('flex');
+    }
+
+    function closeAddPartnerModal() {
+      document.getElementById('addPartnerModal').classList.add('hidden');
+      document.getElementById('addPartnerModal').classList.remove('flex');
+    }
+
+    async function handlePartnerSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSavePartner');
+      const errBox = document.getElementById('partnerFormError');
+      const succBox = document.getElementById('partnerFormSuccess');
+
+      errBox.classList.add('hidden');
+      succBox.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan ke Google Sheet...';
+
+      const payload = {
+        event_id: CURRENT_EVENT_ID,
+        company_name: document.getElementById('partnerCompany').value.trim(),
+        category: document.getElementById('partnerCategory').value,
+        contract_value: parseFloat(document.getElementById('partnerContractValue').value) || 0,
+        pic_name: document.getElementById('partnerPic').value.trim(),
+        phone: document.getElementById('partnerPhone').value.trim(),
+        email: document.getElementById('partnerEmail').value.trim(),
+        notes: document.getElementById('partnerNotes').value.trim()
+      };
+
+      try {
+        if (SCRIPT_URL && !SCRIPT_URL.includes('<?=') && SCRIPT_URL.startsWith('http')) {
+          const res = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ action: 'create_vendor', ...payload })
+          });
+          const json = await res.json();
+          if (!json.success) throw new Error(json.error || 'Gagal menyimpan vendor.');
+        }
+
+        const newObj = {
+          vendor_id: 'VND-' + String(partnersList.length + 1).padStart(3, '0'),
+          tier: payload.category === 'sponsor' ? 'Gold Sponsor' : 'Vendor Pendukung',
+          deliverables: payload.notes,
+          ...payload
+        };
+
+        partnersList.unshift(newObj);
+        localStorage.setItem('eventflow_vendors_data', JSON.stringify(partnersList));
+
+        succBox.textContent = `Mitra "${payload.company_name}" berhasil ditambahkan!`;
+        succBox.classList.remove('hidden');
+
+        setTimeout(() => {
+          closeAddPartnerModal();
+          renderPartnersTable();
+          btn.disabled = false;
+          btn.innerHTML = `<span class="material-symbols-outlined text-[18px]">save</span> Simpan Kemitraan`;
+        }, 1000);
+
+      } catch (err) {
+        errBox.textContent = 'Error: ' + err.message;
+        errBox.classList.remove('hidden');
+        btn.disabled = false;
+        btn.innerHTML = `<span class="material-symbols-outlined text-[18px]">save</span> Simpan Kemitraan`;
+      }
+    }
+
+    function exportPartnersCSV() {
+      const headers = ['ID Vendor', 'Perusahaan', 'Kategori', 'Nilai Kontrak', 'PIC', 'No. HP', 'Email', 'Catatan'];
+      const rows = partnersList.map(p => [
+        `"${p.vendor_id}"`,
+        `"${p.company_name}"`,
+        `"${p.category}"`,
+        p.contract_value,
+        `"${p.pic_name}"`,
+        `"${p.phone || ''}"`,
+        `"${p.email || ''}"`,
+        `"${(p.deliverables || p.notes || '').replace(/"/g, '""')}"`
+      ]);
+
+      const csv = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const uri = encodeURI(csv);
+      const link = document.createElement('a');
+      link.setAttribute('href', uri);
+      link.setAttribute('download', `EventFlow_Vendor_Sponsor_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>

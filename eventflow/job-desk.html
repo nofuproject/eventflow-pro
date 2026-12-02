@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="web_dashboard" name="shell-type">
+  <title>EventFlow PRO — Checklist & Job Desk Operasional Divisi</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  
+  <style>
+    @layer base {
+      html, body { margin:0; padding:0; }
+      body { overscroll-behavior:none; }
+      main > :first-child { margin-top:0 !important; }
+      main > :last-child { margin-bottom:0 !important; }
+    }
+    ::-webkit-scrollbar { display:none; }
+    .kanban-col { min-height: 480px; }
+    .dragging { opacity: 0.45; transform: scale(0.98); }
+    .drag-over { background-color: #efeded; outline: 2px dashed #001b44; }
+  </style>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-highest": "#e4e2e1",
+            "primary-container": "#001b44",
+            "outline-variant": "#c4c6d2",
+            "tertiary-fixed": "#ffdfa0",
+            "secondary-container": "#99f2bd",
+            "on-tertiary-fixed": "#261a00",
+            "surface-lowest": "#ffffff",
+            "on-surface-variant": "#434750",
+            "surface-container-low": "#f5f3f2",
+            "on-primary-container": "#7084b3",
+            "on-error-container": "#93000a",
+            "primary": "#00020a",
+            "surface-container": "#efeded",
+            "status-error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed": "#9cf5c0",
+            "outline": "#75777f",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#80d8a5",
+            "on-error": "#ffffff",
+            "on-surface": "#1b1c1c",
+            "on-secondary-container": "#0a7147",
+            "surface-dim": "#dbdad9",
+            "inverse-primary": "#b1c6f9",
+            "tertiary-fixed-dim": "#fbbc01",
+            "on-secondary-fixed": "#002111",
+            "inverse-on-surface": "#f2f0ef",
+            "on-primary-fixed": "#001a42",
+            "surface": "#fbf9f8",
+            "surface-container-high": "#e9e8e7",
+            "inverse-surface": "#303030",
+            "on-primary": "#ffffff",
+            "on-background": "#1b1c1b",
+            "on-secondary-fixed-variant": "#005231",
+            "surface-bright": "#fbf9f8",
+            "surface-highest": "#e4e2e2",
+            "surface-tint": "#495e8a",
+            "on-tertiary-container": "#a97e00",
+            "primary-fixed-dim": "#b1c6f9",
+            "background": "#fbf9f8",
+            "on-tertiary": "#ffffff",
+            "secondary": "#006d43",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "surface-low": "#f5f3f3",
+            "tertiary-container": "#271b00",
+            "on-primary-fixed-variant": "#314671",
+            "surface-variant": "#e4e2e1",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#d8e2ff",
+            "error": "#ba1a1a"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "margin": "2rem"
+          },
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif"],
+            display: ["Manrope", "ui-sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-background font-sans text-on-surface antialiased">
+
+  <!-- ============================================================== -->
+  <!-- SIDEBAR (EventFlow Pro Standard) -->
+  <!-- ============================================================== -->
+  <aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low z-50 flex flex-col justify-between py-space-md px-space-sm shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="flex flex-col gap-space-md">
+      <div class="px-space-sm flex items-center justify-between">
+        <div class="flex items-center gap-space-xs">
+          <div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-display text-lg font-bold shadow-sm">E</div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-display text-base tracking-tight text-on-surface block leading-none font-bold">EventFlow</span>
+              <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary text-[10px] font-bold tracking-wider leading-none">PRO</span>
+            </div>
+            <span class="text-[10px] text-on-surface-variant uppercase tracking-widest block mt-1 font-semibold">ENTERPRISE</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex flex-col gap-1">
+        <a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=dashboard">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span>Dashboard Utama</span>
+        </a>
+        <a class="flex items-center justify-between px-space-md py-2.5 rounded-full text-sm bg-primary-container text-on-primary font-semibold shadow-sm transition-colors" href="?page=job-desk">
+          <div class="flex items-center gap-space-sm">
+            <span class="material-symbols-outlined text-[20px]">group</span>
+            <span>Panitia &amp; Job Desk</span>
+          </div>
+          <span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+        </a>
+        <a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=volunteer">
+          <span class="material-symbols-outlined text-[20px]">front_hand</span>
+          <span>Volunteer &amp; Peserta</span>
+        </a>
+        <a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=tiket">
+          <span class="material-symbols-outlined text-[20px]">confirmation_number</span>
+          <span>Tiket &amp; Registrasi</span>
+        </a>
+        <a class="flex items-center justify-between px-space-md py-2.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=vendor-sponsor">
+          <div class="flex items-center gap-space-sm">
+            <span class="material-symbols-outlined text-[20px]">storefront</span>
+            <span>Vendor &amp; Sponsor</span>
+          </div>
+          <span class="px-1.5 py-0.2 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold">ON</span>
+        </a>
+        <a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=keuangan">
+          <span class="material-symbols-outlined text-[20px]">payments</span>
+          <span>Keuangan &amp; Laporan</span>
+        </a>
+        <a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=whatsapp">
+          <span class="material-symbols-outlined text-[20px]">chat</span>
+          <span>Broadcast WA</span>
+        </a>
+        <a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=galeri">
+          <span class="material-symbols-outlined text-[20px]">photo_library</span>
+          <span>Kartu &amp; Galeri</span>
+        </a>
+        <a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=roles">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+          <span>Role &amp; Pengaturan</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Sidebar Bottom: Sync Status & User Profile -->
+    <div class="flex flex-col gap-3">
+      <div class="p-3 bg-surface-container-lowest rounded-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+        <div class="flex items-center justify-between mb-1.5">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+            <span class="text-xs text-on-surface font-semibold">Cloud Sync</span>
+          </div>
+          <span class="text-xs text-secondary font-bold" id="syncStatus">Aktif</span>
+        </div>
+        <div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mb-1.5">
+          <div class="bg-secondary h-full rounded-full" style="width: 100%"></div>
+        </div>
+        <div class="flex items-center justify-between text-on-surface-variant text-[11px]">
+          <span>GSheet Live</span>
+          <span id="syncTime">Real-time</span>
+        </div>
+      </div>
+
+      <div class="p-2.5 bg-surface-container-lowest rounded-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary shrink-0" id="userAvatar">
+            <span class="material-symbols-outlined text-[18px]">person</span>
+          </div>
+          <div class="overflow-hidden">
+            <span class="block text-sm text-on-surface font-bold leading-tight truncate" id="userName">Panitia</span>
+            <span class="block text-[11px] text-on-surface-variant truncate" id="userRole">Head of Ops</span>
+          </div>
+        </div>
+        <button class="w-7 h-7 rounded-full hover:bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0 transition-colors" type="button" onclick="logout()" title="Keluar">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================================================== -->
+  <!-- MAIN CONTENT AREA -->
+  <!-- ============================================================== -->
+  <div class="pl-64">
+
+    <!-- Topbar Header -->
+    <header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-space-lg flex items-center justify-between gap-space-md">
+      <div class="flex items-center gap-space-sm">
+        <div class="flex items-center gap-2 cursor-pointer bg-surface-container-low px-3 py-1.5 rounded-lg hover:bg-surface-container transition-colors">
+          <span class="material-symbols-outlined text-[20px] text-primary-container">event_available</span>
+          <span class="font-display font-semibold text-sm text-on-surface" id="headerEventTitle">TechConf Indonesia 2025</span>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span>
+        </div>
+        <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">Aktif</span>
+      </div>
+
+      <div class="flex-1 max-w-md mx-space-md">
+        <div class="relative flex items-center w-full">
+          <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px]">search</span>
+          <input class="w-full pl-10 pr-4 py-2 bg-surface-container rounded-full text-xs text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary-container transition-all" id="globalSearchInput" placeholder="Cari tugas, jobdesk, PIC, vendor..." type="text" oninput="handleSearch(this.value)">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-space-md">
+        <button class="flex items-center gap-1.5 px-4 py-2 bg-primary-container text-on-primary rounded-full text-sm hover:bg-primary transition-colors shadow-sm" type="button" onclick="openAddTaskModal()">
+          <span class="material-symbols-outlined text-[18px]">add</span>
+          <span>Aksi Cepat</span>
+        </button>
+        <div class="relative flex items-center cursor-pointer text-on-surface-variant hover:text-on-surface" onclick="openNotificationModal()">
+          <span class="material-symbols-outlined text-[22px]">notifications</span>
+          <span class="absolute top-0 right-0 w-2 h-2 rounded-full bg-status-error" id="notifBadge"></span>
+        </div>
+        <button class="text-on-surface-variant hover:text-on-surface flex items-center" type="button" onclick="location.href='?page=roles'">
+          <span class="material-symbols-outlined text-[22px]">settings</span>
+        </button>
+        <div class="flex items-center gap-2.5 pl-2">
+          <div class="text-right hidden sm:block">
+            <span class="block text-sm text-on-surface font-semibold leading-tight" id="topbarUserName">Rian Pratama</span>
+            <span class="block text-xs text-on-surface-variant" id="topbarUserRole">Project Director / Head of Ops</span>
+          </div>
+          <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-[18px]">person</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="w-full pt-16 bg-background min-h-screen">
+      <div class="flex flex-col w-full">
+
+        <!-- Command Header & Breadcrumb -->
+        <div class="px-space-md lg:px-space-lg pt-6 pb-space-lg">
+          <div class="flex items-center gap-2 mb-3 text-on-surface-variant text-xs tracking-wider uppercase">
+            <span class="hover:text-on-surface cursor-pointer" onclick="location.href='?page=dashboard'">EventFlow</span>
+            <span class="text-outline-variant font-normal">/</span>
+            <span class="hover:text-on-surface cursor-pointer" onclick="location.href='?page=panitia'">Panitia &amp; Job Desk</span>
+            <span class="text-outline-variant font-normal">/</span>
+            <span class="text-primary-container font-semibold" id="breadcrumbActiveView">Checklist &amp; Board Tugas</span>
+          </div>
+
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="max-w-3xl">
+              <h1 class="font-display text-2xl lg:text-3xl font-bold text-on-surface tracking-tight leading-tight">
+                Checklist &amp; Job Desk Operasional Divisi
+              </h1>
+              <p class="text-sm text-on-surface-variant mt-1.5 leading-relaxed">
+                Distribusi tanggung jawab, pelacakan kanban tugas teknis real-time, drag &amp; drop kartu per divisi panitia, dan eskalasi otomatis menjelang Hari-H.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-sm font-medium transition-colors" type="button" onclick="exportWorksheet()">
+                <span class="material-symbols-outlined text-[18px]">ios_share</span>
+                <span>Ekspor Lembar Kerja</span>
+              </button>
+              <button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary-container hover:bg-primary text-on-primary text-sm font-semibold shadow-sm transition-all transform active:scale-95" type="button" onclick="openAddTaskModal()">
+                <span class="material-symbols-outlined text-[18px]">add_task</span>
+                <span>+ Tambah Tugas Divisi</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Operational Sub-Tabs Bar -->
+          <div class="flex items-center gap-2 mt-6 overflow-x-auto pb-1 scrollbar-none">
+            <a class="px-4 py-2 rounded-full text-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors whitespace-nowrap font-medium" href="?page=panitia">
+              Struktur Panitia &amp; Anggota
+            </a>
+            <a class="px-4 py-2 rounded-full text-xs bg-primary-container text-on-primary shadow-sm whitespace-nowrap flex items-center gap-2 font-semibold" href="?page=job-desk">
+              <span>Checklist &amp; Board Tugas</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+            </a>
+            <a class="px-4 py-2 rounded-full text-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors whitespace-nowrap font-medium" href="?page=team-report">
+              Laporan Pekerjaan &amp; Metrik Kinerja
+            </a>
+            <a class="px-4 py-2 rounded-full text-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors whitespace-nowrap flex items-center gap-1.5 font-medium" href="?page=job-desk&filter=critical">
+              <span>Manajemen Kendala (Issue Tracker)</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-error-container text-error text-[10px] font-bold" id="badgeCriticalCount">8 Aktif</span>
+            </a>
+            <a class="px-4 py-2 rounded-full text-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors whitespace-nowrap font-medium" href="?page=audit-log">
+              Audit Log Aktivitas
+            </a>
+          </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="px-space-md lg:px-space-lg pb-space-lg flex flex-col gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <!-- KPI 1 -->
+            <div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)] flex items-center justify-between">
+              <div>
+                <span class="text-xs text-on-surface-variant uppercase tracking-wider block font-medium">Total Checklist</span>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span class="font-display text-2xl font-bold text-on-surface" id="kpiTotalTasks">124</span>
+                  <span class="text-xs text-on-surface-variant">Item Terdata</span>
+                </div>
+              </div>
+              <div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary-container">
+                <span class="material-symbols-outlined text-[22px]">format_list_bulleted</span>
+              </div>
+            </div>
+            <!-- KPI 2 -->
+            <div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)] flex items-center justify-between">
+              <div>
+                <span class="text-xs text-on-surface-variant uppercase tracking-wider block font-medium">Selesai &amp; Terverifikasi</span>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span class="font-display text-2xl font-bold text-secondary" id="kpiDoneTasks">98</span>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold" id="kpiDonePercent">79%</span>
+                </div>
+              </div>
+              <div class="w-10 h-10 rounded-full bg-secondary-container/50 flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+              </div>
+            </div>
+            <!-- KPI 3 -->
+            <div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)] flex items-center justify-between">
+              <div>
+                <span class="text-xs text-on-surface-variant uppercase tracking-wider block font-medium">Sedang Dikerjakan</span>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span class="font-display text-2xl font-bold text-on-surface" id="kpiInProgressTasks">18</span>
+                  <span class="text-xs text-on-surface-variant">Progress Aktif</span>
+                </div>
+              </div>
+              <div class="w-10 h-10 rounded-full bg-primary-fixed/40 flex items-center justify-center text-primary-container">
+                <span class="material-symbols-outlined text-[22px]">hourglass_top</span>
+              </div>
+            </div>
+            <!-- KPI 4 -->
+            <div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)] flex items-center justify-between">
+              <div>
+                <span class="text-xs text-error uppercase tracking-wider block font-semibold">Kritis &amp; H-3 Vendor</span>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span class="font-display text-2xl font-bold text-error" id="kpiCriticalTasks">8</span>
+                  <span class="px-2 py-0.5 rounded-full bg-error-container text-error text-xs font-semibold">Eskalasi Segera</span>
+                </div>
+              </div>
+              <div class="w-10 h-10 rounded-full bg-error-container/70 flex items-center justify-center text-error">
+                <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+              </div>
+            </div>
+            <!-- KPI 5: Bot Automation Card -->
+            <div class="bg-gradient-to-br from-primary-container to-primary p-4 rounded-xl shadow-[0_1px_8px_rgba(0,0,0,0.08)] flex flex-col justify-between text-on-primary">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-primary-fixed-dim uppercase tracking-wider font-semibold">Broadcast Bot</span>
+                <span class="w-2 h-2 rounded-full bg-secondary-fixed animate-ping"></span>
+              </div>
+              <button class="mt-2 w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-full bg-secondary text-on-secondary text-xs font-semibold hover:opacity-95 transition-all shadow-sm" type="button" onclick="openBlastModal()">
+                <span class="material-symbols-outlined text-[16px]">send</span>
+                <span>Blast Reminder WA PIC</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Divisi Filter Pills & View Mode Bar -->
+          <div class="bg-surface-container-lowest p-3 rounded-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)] flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3">
+            
+            <!-- Horizontal Scrollable Department Pills -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 xl:pb-0 scrollbar-none text-on-surface" id="divisionFilterPills">
+              <button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary text-xs whitespace-nowrap font-medium shadow-sm transition-colors" type="button" onclick="filterByDivision('all', this)">
+                Semua Divisi (64)
+              </button>
+              <button class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-xs whitespace-nowrap transition-colors flex items-center gap-2" type="button" onclick="filterByDivision('acara', this)">
+                <span>Acara &amp; Rundown</span>
+                <span class="px-1.5 py-0.2 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold">92%</span>
+              </button>
+              <button class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-xs whitespace-nowrap transition-colors flex items-center gap-2" type="button" onclick="filterByDivision('logistik', this)">
+                <span>Logistik &amp; Rigging</span>
+                <span class="px-1.5 py-0.2 rounded-full bg-error-container text-error text-[10px] font-bold">1 Kritis</span>
+              </button>
+              <button class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-xs whitespace-nowrap transition-colors flex items-center gap-2" type="button" onclick="filterByDivision('konsumsi', this)">
+                <span>Konsumsi</span>
+                <span class="px-1.5 py-0.2 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold">85%</span>
+              </button>
+              <button class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-xs whitespace-nowrap transition-colors flex items-center gap-2" type="button" onclick="filterByDivision('publikasi', this)">
+                <span>Publikasi &amp; Registrasi</span>
+                <span class="px-1.5 py-0.2 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold">80%</span>
+              </button>
+              <button class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-xs whitespace-nowrap transition-colors flex items-center gap-2" type="button" onclick="filterByDivision('sponsor', this)">
+                <span>Sponsor &amp; Expo</span>
+                <span class="px-1.5 py-0.2 rounded-full bg-surface-variant text-on-surface-variant text-[10px] font-bold">68%</span>
+              </button>
+              <button class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-xs whitespace-nowrap transition-colors flex items-center gap-2" type="button" onclick="filterByDivision('keamanan', this)">
+                <span>Keamanan &amp; Legal</span>
+                <span class="px-1.5 py-0.2 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold">90%</span>
+              </button>
+            </div>
+
+            <!-- Controls Right: View Switcher, Search, Filter -->
+            <div class="flex items-center gap-2 shrink-0 self-end xl:self-auto">
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-2.5 text-on-surface-variant text-[18px]">search</span>
+                <input class="w-44 lg:w-56 pl-8 pr-3 py-1.5 bg-surface-container rounded-full text-xs text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary-container transition-all" id="taskSearchInput" placeholder="Filter tugas..." type="text" oninput="handleSearch(this.value)">
+              </div>
+
+              <!-- View Segmented Switch -->
+              <div class="flex items-center bg-surface-container p-1 rounded-full">
+                <button class="p-1 px-3 rounded-full bg-surface-container-lowest shadow-sm text-on-surface text-xs flex items-center gap-1 font-semibold transition-all" id="btnViewList" type="button" onclick="switchView('list')">
+                  <span class="material-symbols-outlined text-[16px]">checklist</span>
+                  <span class="hidden sm:inline">List View</span>
+                </button>
+                <button class="p-1 px-3 rounded-full text-on-surface-variant hover:text-on-surface text-xs flex items-center gap-1 transition-all" id="btnViewKanban" type="button" onclick="switchView('kanban')">
+                  <span class="material-symbols-outlined text-[16px]">view_kanban</span>
+                  <span class="hidden sm:inline">Kanban</span>
+                </button>
+                <button class="p-1 px-3 rounded-full text-on-surface-variant hover:text-on-surface text-xs flex items-center gap-1 transition-all" id="btnViewH0" type="button" onclick="switchView('h0')">
+                  <span class="material-symbols-outlined text-[16px]">schedule</span>
+                  <span class="hidden sm:inline">H-0 Run</span>
+                </button>
+              </div>
+
+              <button class="p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" type="button" onclick="toggleFilterDrawer()" title="Filter Tambahan">
+                <span class="material-symbols-outlined text-[20px]">tune</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- VIEW 1: CHECKLIST / LIST VIEW (Accordion + Context Sidebar) -->
+        <!-- ========================================================== -->
+        <div class="px-space-md lg:px-space-lg pb-space-xl" id="viewListContainer">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- LEFT: Checklist Accordions (8 of 12) -->
+            <div class="lg:col-span-8 flex flex-col gap-6" id="checklistGroupsContainer">
+              
+              <!-- Accordion Group 1: Acara & Rundown -->
+              <div class="bg-surface-container-lowest rounded-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)] overflow-hidden division-group" data-division="acara">
+                <div class="p-4 lg:p-5 bg-surface-container-low/60 flex items-center justify-between gap-4 cursor-pointer" onclick="toggleAccordion('acc-acara')">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-display text-sm font-bold">
+                      01
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <h2 class="font-display text-sm font-bold text-on-surface">Divisi Acara &amp; Rundown</h2>
+                        <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">92% Siap</span>
+                      </div>
+                      <div class="flex items-center gap-2 mt-0.5 text-on-surface-variant text-xs">
+                        <span>PIC: <strong>Anisa Rahma</strong> (Show Director)</span>
+                        <span>•</span>
+                        <span>4 Checklist Operasional</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button class="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface transition-colors" type="button" onclick="event.stopPropagation(); openAddTaskModal('Divisi Acara & Rundown')">
+                      <span class="material-symbols-outlined text-[18px]">add</span>
+                    </button>
+                    <button class="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface transition-colors" type="button">
+                      <span class="material-symbols-outlined text-[18px]" id="acc-icon-acc-acara">expand_less</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="p-4 lg:p-5 flex flex-col gap-3" id="acc-acara">
+                  <!-- Row 1.1: Done -->
+                  <div class="p-3.5 rounded-xl bg-surface-container-low/40 hover:bg-surface-container-low transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 task-item" data-task-id="t1" data-title="Finalisasi Rundown Gladi Bersih & Cue Sheet MC">
+                    <div class="flex items-start gap-3">
+                      <input checked="" class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer accent-primary-container" type="checkbox" onchange="toggleTaskDone('t1', this.checked)">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm font-semibold text-on-surface line-through opacity-75 task-title">Finalisasi Rundown Gladi Bersih &amp; Cue Sheet MC</span>
+                          <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">Selesai</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mt-0.5">Semua timing per menit telah dikunci bersama MC Daniel &amp; Raisa. PDF cue sheet terdistribusi ke FoH.</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pl-7 sm:pl-0">
+                      <div class="flex items-center gap-1.5 text-on-surface-variant text-xs">
+                        <span class="material-symbols-outlined text-[16px]">attach_file</span>
+                        <span class="text-primary-container font-medium hover:underline cursor-pointer" onclick="showToast('Mengunduh CueSheet_Rev4.pdf...')">CueSheet_Rev4.pdf</span>
+                      </div>
+                      <div class="flex items-center gap-1">
+                        <a class="w-7 h-7 rounded-full bg-secondary-container/60 hover:bg-secondary-container text-on-secondary-container flex items-center justify-center transition-colors" title="Hubungi via WA" href="https://wa.me/6281234567890?text=Halo%20Anisa,%20koordinasi%20rundown%20gladi%20bersih" target="_blank">
+                          <span class="material-symbols-outlined text-[15px]">chat</span>
+                        </a>
+                        <button class="w-7 h-7 rounded-full hover:bg-surface-container text-on-surface-variant flex items-center justify-center" type="button" onclick="openTaskDetailModal('t1')">
+                          <span class="material-symbols-outlined text-[16px]">more_vert</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Row 1.2: Done -->
+                  <div class="p-3.5 rounded-xl bg-surface-container-low/40 hover:bg-surface-container-low transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 task-item" data-task-id="t2" data-title="Briefing Keynote Speaker Google Cloud & Tokopedia">
+                    <div class="flex items-start gap-3">
+                      <input checked="" class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer accent-primary-container" type="checkbox" onchange="toggleTaskDone('t2', this.checked)">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm font-semibold text-on-surface line-through opacity-75 task-title">Briefing Keynote Speaker Google Cloud &amp; Tokopedia</span>
+                          <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">Selesai</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mt-0.5">Penyesuaian slide presentasi 16:9, audio video embed, dan pointer test di Holding Room.</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pl-7 sm:pl-0">
+                      <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-full bg-primary-container text-on-primary text-[10px] flex items-center justify-center font-bold">AR</div>
+                        <span class="text-xs text-on-surface">Anisa R.</span>
+                      </div>
+                      <div class="flex items-center gap-1">
+                        <button class="w-7 h-7 rounded-full hover:bg-surface-container text-on-surface-variant flex items-center justify-center" type="button" onclick="openTaskDetailModal('t2')">
+                          <span class="material-symbols-outlined text-[16px]">more_vert</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Row 1.3: In Progress -->
+                  <div class="p-3.5 rounded-xl bg-surface-container-lowest shadow-[0_1px_4px_rgba(0,0,0,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 task-item" data-task-id="t3" data-title="Sinkronisasi Timecode Lighting & Opening Video Mapping">
+                    <div class="flex items-start gap-3">
+                      <input class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer accent-primary-container" type="checkbox" onchange="toggleTaskDone('t3', this.checked)">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm font-semibold text-on-surface task-title">Sinkronisasi Timecode Lighting &amp; Opening Video Mapping</span>
+                          <span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-semibold">Dalam Proses</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mt-0.5">Integrasi grandMA3 console ke Resolume server. Dry-run dijadwalkan malam ini pukul 21:00 WIB.</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pl-7 sm:pl-0">
+                      <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-xs font-medium">H-2 • 21:00 WIB</span>
+                      <div class="flex items-center gap-1.5">
+                        <div class="w-6 h-6 rounded-full bg-primary text-on-primary text-[10px] flex items-center justify-center font-bold">DM</div>
+                        <a class="w-7 h-7 rounded-full bg-secondary-container/60 hover:bg-secondary-container text-on-secondary-container flex items-center justify-center transition-colors" title="Hubungi Dimas via WA" href="https://wa.me/6281234567891" target="_blank">
+                          <span class="material-symbols-outlined text-[15px]">chat</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Row 1.4: Done -->
+                  <div class="p-3.5 rounded-xl bg-surface-container-low/40 hover:bg-surface-container-low transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 task-item" data-task-id="t4" data-title="Konfirmasi Konsumsi VIP Backstage Artis & Speaker">
+                    <div class="flex items-start gap-3">
+                      <input checked="" class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer accent-primary-container" type="checkbox" onchange="toggleTaskDone('t4', this.checked)">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm font-semibold text-on-surface line-through opacity-75 task-title">Konfirmasi Konsumsi VIP Backstage Artis &amp; Speaker</span>
+                          <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">Selesai</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mt-0.5">Dietary requirements disetujui (3 vegetarian, 1 gluten-free) berkoordinasi dengan Div. Konsumsi.</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pl-7 sm:pl-0">
+                      <span class="text-xs text-secondary font-medium">Terverifikasi</span>
+                      <button class="w-7 h-7 rounded-full hover:bg-surface-container text-on-surface-variant flex items-center justify-center" type="button" onclick="openTaskDetailModal('t4')">
+                        <span class="material-symbols-outlined text-[16px]">more_vert</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Accordion Group 2: Logistik, Sound & IT Rigging -->
+              <div class="bg-surface-container-lowest rounded-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)] overflow-hidden division-group" data-division="logistik">
+                <div class="p-4 lg:p-5 bg-surface-container-low/60 flex items-center justify-between gap-4 cursor-pointer" onclick="toggleAccordion('acc-logistik')">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center font-display text-sm font-bold">
+                      02
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <h2 class="font-display text-sm font-bold text-on-surface">Divisi Logistik, Sound &amp; IT Rigging</h2>
+                        <span class="px-2 py-0.5 rounded-full bg-error-container text-error text-xs font-semibold">Perlu Tindakan (1 Kritis)</span>
+                      </div>
+                      <div class="flex items-center gap-2 mt-0.5 text-on-surface-variant text-xs">
+                        <span>PIC: <strong>Fajar Pratama</strong> (Tech Director)</span>
+                        <span>•</span>
+                        <span>4 Checklist Operasional</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button class="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface transition-colors" type="button" onclick="event.stopPropagation(); openAddTaskModal('Divisi Logistik & Sound')">
+                      <span class="material-symbols-outlined text-[18px]">add</span>
+                    </button>
+                    <button class="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface transition-colors" type="button">
+                      <span class="material-symbols-outlined text-[18px]" id="acc-icon-acc-logistik">expand_less</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="p-4 lg:p-5 flex flex-col gap-3" id="acc-logistik">
+                  <!-- Row 2.1: CRITICAL -->
+                  <div class="p-4 rounded-xl bg-error-container/20 border border-error/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 task-item" data-task-id="t5" data-title="Uji Beban Listrik Hall A 60 kVA & Genset Sinkron">
+                    <div class="flex items-start gap-3">
+                      <input class="mt-1 w-4 h-4 rounded text-error focus:ring-0 cursor-pointer accent-error" type="checkbox" onchange="toggleTaskDone('t5', this.checked)">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm font-bold text-on-surface task-title">Uji Beban Listrik Hall A 60 kVA &amp; Genset Sinkron</span>
+                          <span class="px-2.5 py-0.5 rounded-full bg-error text-on-error text-xs font-bold animate-pulse">KRITIS</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mt-0.5">Surat izin operasional daya tambahan dari pengelola venue belum tervalidasi. Uji beban wajib selesai besok.</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pl-7 sm:pl-0">
+                      <span class="text-error text-xs font-bold">Deadline: Besok 10:00</span>
+                      <a class="px-3 py-1.5 rounded-full bg-error text-on-error text-xs font-semibold hover:opacity-90 transition-opacity flex items-center gap-1 shadow-sm" href="https://wa.me/6281298765432?text=URGENT%20Koordinasi%20Uji%20Beban%20Listrik" target="_blank">
+                        <span class="material-symbols-outlined text-[14px]">call</span>
+                        <span>Follow-up PLN</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- Row 2.2: In Progress 60% -->
+                  <div class="p-3.5 rounded-xl bg-surface-container-lowest shadow-[0_1px_4px_rgba(0,0,0,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 task-item" data-task-id="t6" data-title="Pemasangan LED Screen Plenary 16x5 meter">
+                    <div class="flex items-start gap-3">
+                      <input class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer accent-primary-container" type="checkbox" onchange="toggleTaskDone('t6', this.checked)">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm font-semibold text-on-surface task-title">Pemasangan LED Screen Plenary 16x5 meter (Pitch 2.6mm)</span>
+                          <span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-semibold">60% Terpasang</span>
+                        </div>
+                        <div class="w-48 bg-surface-container h-1.5 rounded-full mt-2 overflow-hidden">
+                          <div class="bg-primary-container h-full rounded-full" style="width: 60%"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pl-7 sm:pl-0">
+                      <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface text-[10px] flex items-center justify-center font-bold">BY</div>
+                        <span class="text-xs text-on-surface">Bayu (Vendor Rig)</span>
+                      </div>
+                      <a class="w-7 h-7 rounded-full bg-secondary-container/60 hover:bg-secondary-container text-on-secondary-container flex items-center justify-center" href="https://wa.me/6281234567892" target="_blank">
+                        <span class="material-symbols-outlined text-[15px]">chat</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- Row 2.3: Done -->
+                  <div class="p-3.5 rounded-xl bg-surface-container-low/40 hover:bg-surface-container-low transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 task-item" data-task-id="t7" data-title="Pengecekan 12 Channel Mic Wireless Shure">
+                    <div class="flex items-start gap-3">
+                      <input checked="" class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer accent-primary-container" type="checkbox" onchange="toggleTaskDone('t7', this.checked)">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm font-semibold text-on-surface line-through opacity-75 task-title">Pengecekan 12 Channel Mic Wireless Shure &amp; Audio Interface</span>
+                          <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">Selesai</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mt-0.5">RF spectrum sweep bebas interferensi. Baterai cadangan Lithium 24 unit telah siap di FoH.</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pl-7 sm:pl-0">
+                      <span class="text-xs text-on-surface-variant">Terverifikasi FoH</span>
+                      <button class="w-7 h-7 rounded-full hover:bg-surface-container text-on-surface-variant flex items-center justify-center" type="button" onclick="openTaskDetailModal('t7')">
+                        <span class="material-symbols-outlined text-[16px]">more_vert</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Row 2.4: Waiting Vendor -->
+                  <div class="p-3.5 rounded-xl bg-surface-container-lowest shadow-[0_1px_4px_rgba(0,0,0,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 task-item" data-task-id="t8" data-title="Setup Jalur Backup Internet Dedicated 1 Gbps FO">
+                    <div class="flex items-start gap-3">
+                      <input class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer accent-primary-container" type="checkbox" onchange="toggleTaskDone('t8', this.checked)">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm font-semibold text-on-surface task-title">Setup Jalur Backup Internet Dedicated 1 Gbps FO</span>
+                          <span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant text-xs font-semibold">Menunggu Teknisi Telkom</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mt-0.5">Router mikrotik failover sudah standby, menunggu tarikan kabel dropcore patch panel JCC Hall A.</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pl-7 sm:pl-0">
+                      <span class="text-xs text-on-surface-variant">Est. Tiba 16:00 WIB</span>
+                      <a class="w-7 h-7 rounded-full bg-secondary-container/60 hover:bg-secondary-container text-on-secondary-container flex items-center justify-center" href="https://wa.me/6281234567893" target="_blank">
+                        <span class="material-symbols-outlined text-[15px]">chat</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Accordion Group 3: Publikasi, Media & Registrasi -->
+              <div class="bg-surface-container-lowest rounded-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)] overflow-hidden division-group" data-division="publikasi">
+                <div class="p-4 lg:p-5 bg-surface-container-low/60 flex items-center justify-between gap-4 cursor-pointer" onclick="toggleAccordion('acc-publikasi')">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center font-display text-sm font-bold">
+                      03
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <h2 class="font-display text-sm font-bold text-on-surface">Divisi Publikasi, Media &amp; Registrasi</h2>
+                        <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">80% Selesai</span>
+                      </div>
+                      <div class="flex items-center gap-2 mt-0.5 text-on-surface-variant text-xs">
+                        <span>PIC: <strong>Kevin Sanjaya</strong> (Growth Lead)</span>
+                        <span>•</span>
+                        <span>3 Checklist Utama</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button class="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface transition-colors" type="button" onclick="event.stopPropagation(); openAddTaskModal('Divisi Publikasi & Registrasi')">
+                      <span class="material-symbols-outlined text-[18px]">add</span>
+                    </button>
+                    <button class="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface transition-colors" type="button">
+                      <span class="material-symbols-outlined text-[18px]" id="acc-icon-acc-publikasi">expand_less</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="p-4 lg:p-5 flex flex-col gap-3" id="acc-publikasi">
+                  <!-- Row 3.1: Done -->
+                  <div class="p-3.5 rounded-xl bg-surface-container-low/40 hover:bg-surface-container-low transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 task-item" data-task-id="t9" data-title="Cetak 1.000 Lanyard ID Card & Barcode QR Scanner">
+                    <div class="flex items-start gap-3">
+                      <input checked="" class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer accent-primary-container" type="checkbox" onchange="toggleTaskDone('t9', this.checked)">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm font-semibold text-on-surface line-through opacity-75 task-title">Cetak 1.000 Lanyard ID Card &amp; Barcode QR Scanner</span>
+                          <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">Paket Tiba di JCC</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mt-0.5">Sudah disortir berdasarkan kategori VIP, Delegate, Speaker, dan Kru di meja registrasi Gate 1.</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pl-7 sm:pl-0">
+                      <span class="text-xs text-secondary font-semibold">1.000 / 1.000 Pcs</span>
+                      <button class="w-7 h-7 rounded-full hover:bg-surface-container text-on-surface-variant flex items-center justify-center" type="button" onclick="openTaskDetailModal('t9')">
+                        <span class="material-symbols-outlined text-[16px]">more_vert</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Row 3.2: Done -->
+                  <div class="p-3.5 rounded-xl bg-surface-container-low/40 hover:bg-surface-container-low transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 task-item" data-task-id="t10" data-title="Setup 6 Gate Scanner Tiket QR On-site">
+                    <div class="flex items-start gap-3">
+                      <input checked="" class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer accent-primary-container" type="checkbox" onchange="toggleTaskDone('t10', this.checked)">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm font-semibold text-on-surface line-through opacity-75 task-title">Setup 6 Gate Scanner Tiket QR On-site &amp; Tablet Check-in</span>
+                          <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">Selesai</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mt-0.5">Sinkronisasi database tiket real-time dengan server EventFlow Cloud telah lolos stress test.</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pl-7 sm:pl-0">
+                      <span class="text-xs text-on-surface-variant">Gate A - F Aktif</span>
+                      <button class="w-7 h-7 rounded-full hover:bg-surface-container text-on-surface-variant flex items-center justify-center" type="button" onclick="openTaskDetailModal('t10')">
+                        <span class="material-symbols-outlined text-[16px]">more_vert</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Row 3.3: Automated Broadcast -->
+                  <div class="p-3.5 rounded-xl bg-surface-container-lowest shadow-[0_1px_4px_rgba(0,0,0,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 task-item" data-task-id="t11" data-title="Blast WA H-3 Panduan Parkir, Barcode E-Tiket">
+                    <div class="flex items-start gap-3">
+                      <input class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer accent-primary-container" type="checkbox" onchange="toggleTaskDone('t11', this.checked)">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm font-semibold text-on-surface task-title">Blast WA H-3 Panduan Parkir, Barcode E-Tiket &amp; Do's &amp; Don'ts</span>
+                          <span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-semibold">Jadwal Otomatis</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mt-0.5">Template WhatsApp Cloud API telah disetujui Meta. Siap trigger ke 850 peserta terdaftar.</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pl-7 sm:pl-0">
+                      <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-xs font-medium">Besok 09:00 WIB</span>
+                      <button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-xs transition-colors" type="button" onclick="previewWAMessage()">
+                        Pratinjau Pesan
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Accordion Group 4: Konsumsi & Hospitality -->
+              <div class="bg-surface-container-lowest rounded-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)] overflow-hidden division-group" data-division="konsumsi">
+                <div class="p-4 lg:p-5 bg-surface-container-low/60 flex items-center justify-between gap-4 cursor-pointer" onclick="toggleAccordion('acc-konsumsi')">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center font-display text-sm font-bold">
+                      04
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <h2 class="font-display text-sm font-bold text-on-surface">Divisi Konsumsi &amp; Hospitality</h2>
+                        <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">85% Terpenuhi</span>
+                      </div>
+                      <div class="flex items-center gap-2 mt-0.5 text-on-surface-variant text-xs">
+                        <span>PIC: <strong>Bagas Prakoso</strong> (Lead Hospitality)</span>
+                        <span>•</span>
+                        <span>2 Checklist Utama</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button class="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface transition-colors" type="button" onclick="event.stopPropagation(); openAddTaskModal('Divisi Konsumsi')">
+                      <span class="material-symbols-outlined text-[18px]">add</span>
+                    </button>
+                    <button class="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface transition-colors" type="button">
+                      <span class="material-symbols-outlined text-[18px]" id="acc-icon-acc-konsumsi">expand_less</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="p-4 lg:p-5 flex flex-col gap-3" id="acc-konsumsi">
+                  <!-- Row 4.1: Done -->
+                  <div class="p-3.5 rounded-xl bg-surface-container-low/40 hover:bg-surface-container-low transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 task-item" data-task-id="t12" data-title="Food Tasting Catering VIP & Box Kru 1.200 Pax">
+                    <div class="flex items-start gap-3">
+                      <input checked="" class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer accent-primary-container" type="checkbox" onchange="toggleTaskDone('t12', this.checked)">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm font-semibold text-on-surface line-through opacity-75 task-title">Food Tasting Catering VIP &amp; Box Kru 1.200 Pax</span>
+                          <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">Disetujui</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mt-0.5">PO &amp; SPK Vendor Katering Utama telah ditandatangani oleh Tim Finance.</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pl-7 sm:pl-0">
+                      <span class="text-xs text-on-surface-variant">Vendor: Resto Royal Kitchen</span>
+                      <button class="w-7 h-7 rounded-full hover:bg-surface-container text-on-surface-variant flex items-center justify-center" type="button" onclick="openTaskDetailModal('t12')">
+                        <span class="material-symbols-outlined text-[16px]">more_vert</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Row 4.2: In Progress -->
+                  <div class="p-3.5 rounded-xl bg-surface-container-lowest shadow-[0_1px_4px_rgba(0,0,0,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 task-item" data-task-id="t13" data-title="Distribusi Air Mineral & Snack Corner Ruang Rapat">
+                    <div class="flex items-start gap-3">
+                      <input class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer accent-primary-container" type="checkbox" onchange="toggleTaskDone('t13', this.checked)">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm font-semibold text-on-surface task-title">Distribusi Air Mineral &amp; Snack Corner Ruang Rapat</span>
+                          <span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant text-xs font-semibold">Dipersiapkan</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mt-0.5">Dropping logistik air mineral galon dan dispenser ke 4 holding room pada H-1 jam 14:00.</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pl-7 sm:pl-0">
+                      <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-xs font-medium">H-1 14:00 WIB</span>
+                      <a class="w-7 h-7 rounded-full bg-secondary-container/60 hover:bg-secondary-container text-on-secondary-container flex items-center justify-center" href="https://wa.me/6281234567894" target="_blank">
+                        <span class="material-symbols-outlined text-[15px]">chat</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- RIGHT: Context Sidebar (4 of 12) -->
+            <div class="lg:col-span-4 flex flex-col gap-6">
+
+              <!-- Card 1: Critical Tasks (< 24 Hours) -->
+              <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.03)]">
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-error animate-pulse"></span>
+                    <h3 class="font-display font-bold text-sm text-on-surface">Mendekati Deadline</h3>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-error-container text-error text-xs font-semibold">&lt; 24 Jam</span>
+                </div>
+                <div class="flex flex-col gap-3">
+                  <div class="p-3 rounded-lg bg-surface-container-low flex flex-col gap-2">
+                    <div class="flex items-center justify-between">
+                      <span class="px-2 py-0.5 rounded-full bg-error text-on-error text-[10px] font-bold">URGENT</span>
+                      <span class="text-xs text-error font-semibold">Besok 10:00</span>
+                    </div>
+                    <p class="text-xs font-medium text-on-surface">Uji Beban Listrik Hall A 60 kVA</p>
+                    <div class="flex items-center justify-between pt-1">
+                      <span class="text-xs text-on-surface-variant">Div. Logistik &amp; Sound</span>
+                      <span class="text-xs font-semibold text-primary-container">Fajar P.</span>
+                    </div>
+                  </div>
+
+                  <div class="p-3 rounded-lg bg-surface-container-low flex flex-col gap-2">
+                    <div class="flex items-center justify-between">
+                      <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface text-[10px] font-semibold">H-2 MALAM</span>
+                      <span class="text-xs text-on-surface-variant">Hari ini 21:00</span>
+                    </div>
+                    <p class="text-xs font-medium text-on-surface">Sinkronisasi Timecode Lighting &amp; Video Mapping</p>
+                    <div class="flex items-center justify-between pt-1">
+                      <span class="text-xs text-on-surface-variant">Div. Acara</span>
+                      <span class="text-xs font-semibold text-primary-container">Dimas P.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="mt-4 w-full py-2.5 px-4 rounded-full bg-surface-container hover:bg-surface-container-high text-error text-xs font-semibold flex items-center justify-center gap-2 transition-colors" type="button" onclick="triggerEscalationModal()">
+                  <span class="material-symbols-outlined text-[18px]">bolt</span>
+                  <span>Eskalasi ke Head of Ops</span>
+                </button>
+              </div>
+
+              <!-- Card 2: PIC Contacts Quick Deck -->
+              <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.03)]">
+                <div class="flex items-center justify-between mb-4">
+                  <h3 class="font-display font-bold text-sm text-on-surface">PIC Penanggung Jawab</h3>
+                  <span class="text-xs text-on-surface-variant">7 Ketua Divisi</span>
+                </div>
+                <div class="flex flex-col gap-3">
+                  <!-- PIC 1 -->
+                  <div class="flex items-center justify-between py-1.5 hover:bg-surface-container-low px-2 rounded-lg transition-colors">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-xs">
+                        AR
+                      </div>
+                      <div>
+                        <h4 class="text-xs font-semibold text-on-surface leading-tight">Anisa Rahma</h4>
+                        <span class="text-[11px] text-on-surface-variant">Ketua Divisi Acara</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <a class="w-8 h-8 rounded-full bg-secondary-container/60 hover:bg-secondary-container text-on-secondary-container flex items-center justify-center transition-colors" href="https://wa.me/6281234567890" target="_blank" title="WhatsApp Anisa">
+                        <span class="material-symbols-outlined text-[16px]">chat</span>
+                      </a>
+                      <a class="w-8 h-8 rounded-full hover:bg-surface-container text-on-surface-variant flex items-center justify-center" href="tel:+6281234567890" title="Telepon Anisa">
+                        <span class="material-symbols-outlined text-[16px]">phone</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- PIC 2 -->
+                  <div class="flex items-center justify-between py-1.5 hover:bg-surface-container-low px-2 rounded-lg transition-colors">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-xs">
+                        FP
+                      </div>
+                      <div>
+                        <h4 class="text-xs font-semibold text-on-surface leading-tight">Fajar Pratama</h4>
+                        <span class="text-[11px] text-on-surface-variant">Ketua Divisi Logistik &amp; Sound</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <a class="w-8 h-8 rounded-full bg-secondary-container/60 hover:bg-secondary-container text-on-secondary-container flex items-center justify-center transition-colors" href="https://wa.me/6281298765432" target="_blank">
+                        <span class="material-symbols-outlined text-[16px]">chat</span>
+                      </a>
+                      <a class="w-8 h-8 rounded-full hover:bg-surface-container text-on-surface-variant flex items-center justify-center" href="tel:+6281298765432">
+                        <span class="material-symbols-outlined text-[16px]">phone</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- PIC 3 -->
+                  <div class="flex items-center justify-between py-1.5 hover:bg-surface-container-low px-2 rounded-lg transition-colors">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-xs">
+                        KS
+                      </div>
+                      <div>
+                        <h4 class="text-xs font-semibold text-on-surface leading-tight">Kevin Sanjaya</h4>
+                        <span class="text-[11px] text-on-surface-variant">Ketua Divisi Media &amp; Registrasi</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <a class="w-8 h-8 rounded-full bg-secondary-container/60 hover:bg-secondary-container text-on-secondary-container flex items-center justify-center transition-colors" href="https://wa.me/6281234567895" target="_blank">
+                        <span class="material-symbols-outlined text-[16px]">chat</span>
+                      </a>
+                      <a class="w-8 h-8 rounded-full hover:bg-surface-container text-on-surface-variant flex items-center justify-center" href="tel:+6281234567895">
+                        <span class="material-symbols-outlined text-[16px]">phone</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- PIC 4 -->
+                  <div class="flex items-center justify-between py-1.5 hover:bg-surface-container-low px-2 rounded-lg transition-colors">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-xs">
+                        BP
+                      </div>
+                      <div>
+                        <h4 class="text-xs font-semibold text-on-surface leading-tight">Bagas Prakoso</h4>
+                        <span class="text-[11px] text-on-surface-variant">Ketua Divisi Hospitality</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <a class="w-8 h-8 rounded-full bg-secondary-container/60 hover:bg-secondary-container text-on-secondary-container flex items-center justify-center transition-colors" href="https://wa.me/6281234567894" target="_blank">
+                        <span class="material-symbols-outlined text-[16px]">chat</span>
+                      </a>
+                      <a class="w-8 h-8 rounded-full hover:bg-surface-container text-on-surface-variant flex items-center justify-center" href="tel:+6281234567894">
+                        <span class="material-symbols-outlined text-[16px]">phone</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="mt-4 w-full py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface text-xs font-semibold transition-colors" type="button" onclick="location.href='?page=panitia'">
+                  Lihat Seluruh 42 Panitia
+                </button>
+              </div>
+
+              <!-- Card 3: Venue Layout Visual Card -->
+              <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.03)] flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-display font-bold text-sm text-on-surface">Denah Lokasi &amp; FoH</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">JCC Hall A</span>
+                </div>
+                <p class="text-xs text-on-surface-variant">
+                  Peta teknis peletakan panggung, genset luar, gate masuk, dan booth sponsor.
+                </p>
+                <div class="w-full h-36 rounded-lg overflow-hidden relative group">
+                  <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=60" alt="Venue Plan">
+                  <div class="absolute inset-0 bg-primary-container/20 flex items-center justify-center">
+                    <button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur text-on-surface text-xs font-semibold shadow hover:bg-surface-container-lowest transition-colors flex items-center gap-1.5" type="button" onclick="openInteractiveMap()">
+                      <span class="material-symbols-outlined text-[16px]">open_in_full</span>
+                      <span>Buka Denah Interaktif</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- VIEW 2: KANBAN BOARD VIEW (4 Draggable Columns) -->
+        <!-- ========================================================== -->
+        <div class="px-space-md lg:px-space-lg pb-space-xl hidden" id="viewKanbanContainer">
+          <div class="overflow-x-auto pb-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md min-w-[1050px] items-start">
+
+              <!-- COLUMN 1: BELUM DIMULAI (TODO) -->
+              <div class="bg-surface-low rounded-xl p-space-sm flex flex-col gap-space-sm kanban-col" id="col-TODO" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="drop(event, 'TODO')">
+                <div class="flex items-center justify-between pb-1 border-b-2 border-outline-variant/40">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+                    <span class="font-display font-semibold text-xs text-on-surface uppercase tracking-tight">Belum Dimulai</span>
+                    <span class="text-xs bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-full font-semibold col-count" id="count-TODO">3</span>
+                  </div>
+                  <button class="text-on-surface-variant hover:text-on-surface p-1 rounded hover:bg-surface-container" type="button" onclick="openAddTaskModal(null, 'TODO')">
+                    <span class="material-symbols-outlined text-[18px]">add</span>
+                  </button>
+                </div>
+
+                <button class="w-full py-2 px-3 rounded-lg bg-surface-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-left text-xs inline-flex items-center justify-between transition-colors shadow-[0_1px_4px_rgba(0,0,0,0.02)]" type="button" onclick="openAddTaskModal(null, 'TODO')">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px]">add</span>
+                    <span>Tambah Kartu Baru</span>
+                  </span>
+                  <span class="text-[10px] text-outline">N</span>
+                </button>
+
+                <div class="flex flex-col gap-space-sm cards-wrapper" id="cards-TODO">
+                  <!-- Kanban Card 1.1 -->
+                  <div class="bg-surface-lowest rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow group relative cursor-grab kanban-card" draggable="true" ondragstart="drag(event)" id="kcard-t5" data-task-id="t5" data-status="TODO">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2 py-0.5 rounded text-on-surface-variant bg-surface-container text-xs">Divisi Logistik &amp; Sound</span>
+                      <span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-xs font-semibold inline-flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[13px]">warning</span>
+                        <span>KRITIS (H-3)</span>
+                      </span>
+                    </div>
+                    <h3 class="font-display font-semibold text-sm text-on-surface group-hover:text-primary-container transition-colors">
+                      Uji Beban Listrik Hall A 60 kVA &amp; Genset Sinkron
+                    </h3>
+                    <p class="text-xs text-on-surface-variant mt-1.5 line-clamp-2">
+                      Surat izin operasional daya tambahan dari pengelola venue JCC belum tervalidasi. Perlu uji beban dengan teknisi PLN.
+                    </p>
+                    <div class="flex items-center justify-between mt-3 pt-2 text-on-surface-variant text-xs">
+                      <span class="inline-flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[16px]">checklist</span>
+                        <span>0/3 subtask</span>
+                      </span>
+                      <span class="inline-flex items-center gap-1 text-status-error font-medium">
+                        <span class="material-symbols-outlined text-[14px]">schedule</span>
+                        <span>Besok 10:00 WIB</span>
+                      </span>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-3 bg-surface-low -mx-space-md -mb-space-md p-space-sm rounded-b-xl">
+                      <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-[10px]">FP</div>
+                        <span class="text-xs text-on-surface font-medium truncate max-w-[100px]">Fajar Pratama</span>
+                      </div>
+                      <div class="flex items-center gap-1">
+                        <a class="p-1 rounded text-secondary hover:bg-surface-container-high transition-colors" href="https://wa.me/6281298765432" target="_blank" title="Chat PIC via WhatsApp">
+                          <span class="material-symbols-outlined text-[16px]">chat</span>
+                        </a>
+                        <button class="p-1 rounded text-status-error hover:bg-surface-container-high transition-colors" onclick="openTaskDetailModal('t5')" title="Detail Tugas" type="button">
+                          <span class="material-symbols-outlined text-[16px]">more_vert</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Kanban Card 1.2 -->
+                  <div class="bg-surface-lowest rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow group relative cursor-grab kanban-card" draggable="true" ondragstart="drag(event)" id="kcard-t11" data-task-id="t11" data-status="TODO">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2 py-0.5 rounded text-on-surface-variant bg-surface-container text-xs">Divisi Publikasi &amp; Registrasi</span>
+                      <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-xs">NORMAL</span>
+                    </div>
+                    <h3 class="font-display font-semibold text-sm text-on-surface group-hover:text-primary-container transition-colors">
+                      Blast WA H-3 Panduan Parkir, Barcode E-Tiket &amp; Do's &amp; Don'ts
+                    </h3>
+                    <p class="text-xs text-on-surface-variant mt-1.5 line-clamp-2">
+                      Template WA Cloud API sudah disetujui Meta. Siap di-trigger otomatis ke 850 peserta terdaftar.
+                    </p>
+                    <div class="flex items-center justify-between mt-3 pt-2 text-on-surface-variant text-xs">
+                      <span class="inline-flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[16px]">checklist</span>
+                        <span>1/2 subtask</span>
+                      </span>
+                      <span class="inline-flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">calendar_today</span>
+                        <span>22 Okt, 09:00 WIB</span>
+                      </span>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-3 bg-surface-low -mx-space-md -mb-space-md p-space-sm rounded-b-xl">
+                      <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-full bg-surface-highest text-on-surface flex items-center justify-center text-[10px]">KS</div>
+                        <span class="text-xs text-on-surface font-medium truncate max-w-[120px]">Kevin Sanjaya</span>
+                      </div>
+                      <span class="material-symbols-outlined text-outline text-[16px]">drag_indicator</span>
+                    </div>
+                  </div>
+
+                  <!-- Kanban Card 1.3 -->
+                  <div class="bg-surface-lowest rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow group relative cursor-grab kanban-card" draggable="true" ondragstart="drag(event)" id="kcard-t13" data-task-id="t13" data-status="TODO">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2 py-0.5 rounded text-on-surface-variant bg-surface-container text-xs">Divisi Konsumsi</span>
+                      <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-xs">SEDANG</span>
+                    </div>
+                    <h3 class="font-display font-semibold text-sm text-on-surface group-hover:text-primary-container transition-colors">
+                      Distribusi Air Mineral &amp; Snack Corner Ruang Rapat Panitia
+                    </h3>
+                    <p class="text-xs text-on-surface-variant mt-1.5 line-clamp-2">
+                      Dropping 4 galon air dispenser dan coffee maker di 3 holding room panitia &amp; ruang artis.
+                    </p>
+                    <div class="flex items-center justify-between mt-3 pt-2 text-on-surface-variant text-xs">
+                      <span class="inline-flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[16px]">checklist</span>
+                        <span>0/2 subtask</span>
+                      </span>
+                      <span class="inline-flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">event</span>
+                        <span>H-1 14:00 WIB</span>
+                      </span>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-3 bg-surface-low -mx-space-md -mb-space-md p-space-sm rounded-b-xl">
+                      <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-full bg-surface-highest text-on-surface flex items-center justify-center text-[10px]">BP</div>
+                        <span class="text-xs text-on-surface font-medium truncate max-w-[120px]">Bagas P.</span>
+                      </div>
+                      <span class="material-symbols-outlined text-outline text-[16px]">drag_indicator</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- COLUMN 2: SEDANG DIKERJAKAN (IN_PROGRESS) -->
+              <div class="bg-surface-low rounded-xl p-space-sm flex flex-col gap-space-sm kanban-col" id="col-IN_PROGRESS" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="drop(event, 'IN_PROGRESS')">
+                <div class="flex items-center justify-between pb-1 border-b-2 border-primary-container">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+                    <span class="font-display font-semibold text-xs text-on-surface uppercase tracking-tight">Sedang Dikerjakan</span>
+                    <span class="text-xs bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded-full font-semibold col-count" id="count-IN_PROGRESS">3</span>
+                  </div>
+                  <button class="text-on-surface-variant hover:text-on-surface p-1 rounded hover:bg-surface-container" type="button" onclick="openAddTaskModal(null, 'IN_PROGRESS')">
+                    <span class="material-symbols-outlined text-[18px]">add</span>
+                  </button>
+                </div>
+
+                <button class="w-full py-2 px-3 rounded-lg bg-surface-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-left text-xs inline-flex items-center justify-between transition-colors shadow-[0_1px_4px_rgba(0,0,0,0.02)]" type="button" onclick="openAddTaskModal(null, 'IN_PROGRESS')">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px]">add</span>
+                    <span>Tambah Kartu Baru</span>
+                  </span>
+                  <span class="text-[10px] text-outline">N</span>
+                </button>
+
+                <div class="flex flex-col gap-space-sm cards-wrapper" id="cards-IN_PROGRESS">
+                  <!-- Kanban Card 2.1 -->
+                  <div class="bg-surface-lowest rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow group relative cursor-grab kanban-card" draggable="true" ondragstart="drag(event)" id="kcard-t3" data-task-id="t3" data-status="IN_PROGRESS">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2 py-0.5 rounded text-on-primary-container bg-surface-container-high text-xs">Divisi Acara &amp; Rundown</span>
+                      <span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-xs font-semibold">TINGGI</span>
+                    </div>
+                    <h3 class="font-display font-semibold text-sm text-on-surface group-hover:text-primary-container transition-colors">
+                      Sinkronisasi Timecode Lighting &amp; Opening Video Mapping
+                    </h3>
+                    <p class="text-xs text-on-surface-variant mt-1.5 line-clamp-2">
+                      Integrasi grandMA3 console ke Resolume server. Dry-run dijadwalkan malam ini pukul 21:00 WIB.
+                    </p>
+                    <div class="mt-3">
+                      <div class="flex items-center justify-between text-xs text-on-surface-variant mb-1">
+                        <span>Progress Teknis (2/3 Subtask)</span>
+                        <span class="font-semibold text-primary">65%</span>
+                      </div>
+                      <div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-primary-container h-full rounded-full" style="width: 65%"></div>
+                      </div>
+                    </div>
+                    <div class="mt-3 flex items-center gap-2 bg-surface-low px-2 py-1.5 rounded-lg text-on-surface-variant text-xs">
+                      <span class="material-symbols-outlined text-[16px]">attach_file</span>
+                      <span class="truncate">CueSheet_Rev4.pdf</span>
+                      <span class="ml-auto text-outline text-[10px]">1.8 MB</span>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-3 bg-surface-low -mx-space-md -mb-space-md p-space-sm rounded-b-xl">
+                      <div class="flex items-center -space-x-1.5">
+                        <div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-[10px]" title="Dimas Prasetyo (PIC)">DP</div>
+                        <div class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-[10px]" title="Anisa Rahma (Co-PIC)">AR</div>
+                      </div>
+                      <span class="text-xs text-on-surface-variant font-medium">Hari ini 21:00</span>
+                    </div>
+                  </div>
+
+                  <!-- Kanban Card 2.2 -->
+                  <div class="bg-surface-lowest rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow group relative cursor-grab kanban-card" draggable="true" ondragstart="drag(event)" id="kcard-t6" data-task-id="t6" data-status="IN_PROGRESS">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2 py-0.5 rounded text-on-surface-variant bg-surface-container text-xs">Divisi Logistik &amp; Rigging</span>
+                      <span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-xs font-semibold">TINGGI</span>
+                    </div>
+                    <h3 class="font-display font-semibold text-sm text-on-surface group-hover:text-primary-container transition-colors">
+                      Pemasangan LED Screen Plenary 16x5 meter (Pitch 2.6mm)
+                    </h3>
+                    <p class="text-xs text-on-surface-variant mt-1.5 line-clamp-2">
+                      Struktur truss rigging selesai 100%. Modul LED kabinet terpasang 60% oleh tim vendor rig.
+                    </p>
+                    <div class="mt-3">
+                      <div class="flex items-center justify-between text-xs text-on-surface-variant mb-1">
+                        <span>Modul Terpasang</span>
+                        <span class="font-semibold text-primary">60%</span>
+                      </div>
+                      <div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-primary-container h-full rounded-full" style="width: 60%"></div>
+                      </div>
+                    </div>
+                    <div class="mt-2.5 inline-flex items-center gap-1.5 text-xs text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">
+                      <span class="material-symbols-outlined text-[14px]">apartment</span>
+                      <span>Vendor: Bayu Rigging</span>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-3 bg-surface-low -mx-space-md -mb-space-md p-space-sm rounded-b-xl">
+                      <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-[10px]">FP</div>
+                        <span class="text-xs text-on-surface font-medium truncate max-w-[120px]">Fajar Pratama</span>
+                      </div>
+                      <span class="text-xs text-status-error font-medium">Sore ini 17:00</span>
+                    </div>
+                  </div>
+
+                  <!-- Kanban Card 2.3 -->
+                  <div class="bg-surface-lowest rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow group relative cursor-grab kanban-card" draggable="true" ondragstart="drag(event)" id="kcard-t8" data-task-id="t8" data-status="IN_PROGRESS">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2 py-0.5 rounded text-on-surface-variant bg-surface-container text-xs">Divisi Logistik &amp; IT</span>
+                      <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-xs">NORMAL</span>
+                    </div>
+                    <h3 class="font-display font-semibold text-sm text-on-surface group-hover:text-primary-container transition-colors">
+                      Setup Jalur Backup Internet Dedicated 1 Gbps FO Telkom
+                    </h3>
+                    <p class="text-xs text-on-surface-variant mt-1.5 line-clamp-2">
+                      Router mikrotik failover standby. Teknisi sedang menarik dropcore FO dari Hall B ke FoH Hall A.
+                    </p>
+                    <div class="mt-3">
+                      <div class="flex items-center justify-between text-xs text-on-surface-variant mb-1">
+                        <span>Penarikan Kabel &amp; Splice</span>
+                        <span class="font-semibold text-primary">40%</span>
+                      </div>
+                      <div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-primary-container h-full rounded-full" style="width: 40%"></div>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-3 bg-surface-low -mx-space-md -mb-space-md p-space-sm rounded-b-xl">
+                      <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-[10px]">FP</div>
+                        <span class="text-xs text-on-surface font-medium truncate max-w-[120px]">Fajar P.</span>
+                      </div>
+                      <span class="text-xs text-on-surface-variant">16:00 WIB</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- COLUMN 3: REVIEW & VERIFIKASI (REVIEW) -->
+              <div class="bg-surface-low rounded-xl p-space-sm flex flex-col gap-space-sm kanban-col" id="col-REVIEW" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="drop(event, 'REVIEW')">
+                <div class="flex items-center justify-between pb-1 border-b-2 border-tertiary-fixed-dim">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim"></span>
+                    <span class="font-display font-semibold text-xs text-on-surface uppercase tracking-tight">Review &amp; Verifikasi</span>
+                    <span class="text-xs bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded-full font-semibold col-count" id="count-REVIEW">2</span>
+                  </div>
+                  <button class="text-on-surface-variant hover:text-on-surface p-1 rounded hover:bg-surface-container" type="button" onclick="openAddTaskModal(null, 'REVIEW')">
+                    <span class="material-symbols-outlined text-[18px]">add</span>
+                  </button>
+                </div>
+
+                <button class="w-full py-2 px-3 rounded-lg bg-surface-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-left text-xs inline-flex items-center justify-between transition-colors shadow-[0_1px_4px_rgba(0,0,0,0.02)]" type="button" onclick="openAddTaskModal(null, 'REVIEW')">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px]">add</span>
+                    <span>Tambah Kartu Baru</span>
+                  </span>
+                  <span class="text-[10px] text-outline">N</span>
+                </button>
+
+                <div class="flex flex-col gap-space-sm cards-wrapper" id="cards-REVIEW">
+                  <!-- Kanban Card 3.1 -->
+                  <div class="bg-surface-lowest rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow group relative cursor-grab kanban-card" draggable="true" ondragstart="drag(event)" id="kcard-t2" data-task-id="t2" data-status="REVIEW">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2 py-0.5 rounded text-on-surface-variant bg-surface-container text-xs">Divisi Acara &amp; Rundown</span>
+                      <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-xs">NORMAL</span>
+                    </div>
+                    <h3 class="font-display font-semibold text-sm text-on-surface group-hover:text-primary-container transition-colors">
+                      Briefing Keynote Speaker Google Cloud &amp; Tokopedia
+                    </h3>
+                    <p class="text-xs text-on-surface-variant mt-1.5 line-clamp-2">
+                      Penyusunan slide presentasi 16:9, audio video embed, dan pointer test di holding room VIP.
+                    </p>
+                    <div class="mt-3 inline-flex items-center gap-1.5 bg-tertiary-fixed/40 text-on-tertiary-fixed-variant px-2.5 py-1 rounded-full text-xs">
+                      <span class="material-symbols-outlined text-[14px]">pending_actions</span>
+                      <span>Menunggu Approval Show Director</span>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-3 bg-surface-low -mx-space-md -mb-space-md p-space-sm rounded-b-xl">
+                      <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-[10px]">AR</div>
+                        <span class="text-xs text-on-surface font-medium truncate max-w-[120px]">Anisa Rahma</span>
+                      </div>
+                      <span class="text-xs text-on-surface-variant">Selesai Gladi</span>
+                    </div>
+                  </div>
+
+                  <!-- Kanban Card 3.2 -->
+                  <div class="bg-surface-lowest rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow group relative cursor-grab kanban-card" draggable="true" ondragstart="drag(event)" id="kcard-t10" data-task-id="t10" data-status="REVIEW">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2 py-0.5 rounded text-on-surface-variant bg-surface-container text-xs">Divisi Publikasi &amp; Registrasi</span>
+                      <span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-xs font-semibold">TINGGI</span>
+                    </div>
+                    <h3 class="font-display font-semibold text-sm text-on-surface group-hover:text-primary-container transition-colors">
+                      Setup 6 Gate Scanner Tiket QR On-site &amp; Tablet Check-in
+                    </h3>
+                    <p class="text-xs text-on-surface-variant mt-1.5 line-clamp-2">
+                      Sinkronisasi database tiket real-time dengan server EventFlow Cloud telah lolos stress test 5.000 req/min.
+                    </p>
+                    <div class="mt-3 inline-flex items-center gap-1.5 bg-primary-fixed text-on-primary-fixed-variant px-2.5 py-1 rounded-full text-xs">
+                      <span class="material-symbols-outlined text-[14px]">verified</span>
+                      <span>Verifikasi Tim IT Cloud</span>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-3 bg-surface-low -mx-space-md -mb-space-md p-space-sm rounded-b-xl">
+                      <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-full bg-surface-highest text-on-surface flex items-center justify-center text-[10px]">KS</div>
+                        <span class="text-xs text-on-surface font-medium truncate max-w-[120px]">Kevin Sanjaya</span>
+                      </div>
+                      <span class="text-xs text-secondary font-medium">Gate A-F Aktif</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- COLUMN 4: SELESAI & VALID (DONE) -->
+              <div class="bg-surface-low rounded-xl p-space-sm flex flex-col gap-space-sm kanban-col" id="col-DONE" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="drop(event, 'DONE')">
+                <div class="flex items-center justify-between pb-1 border-b-2 border-secondary">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+                    <span class="font-display font-semibold text-xs text-on-surface uppercase tracking-tight">Selesai &amp; Valid</span>
+                    <span class="text-xs bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full font-semibold col-count" id="count-DONE">4</span>
+                  </div>
+                  <button class="text-on-surface-variant hover:text-on-surface p-1 rounded hover:bg-surface-container" type="button" onclick="openAddTaskModal(null, 'DONE')">
+                    <span class="material-symbols-outlined text-[18px]">add</span>
+                  </button>
+                </div>
+
+                <button class="w-full py-2 px-3 rounded-lg bg-surface-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-left text-xs inline-flex items-center justify-between transition-colors shadow-[0_1px_4px_rgba(0,0,0,0.02)]" type="button" onclick="openAddTaskModal(null, 'DONE')">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px]">add</span>
+                    <span>Tambah Kartu Selesai</span>
+                  </span>
+                  <span class="text-[10px] text-outline">N</span>
+                </button>
+
+                <div class="flex flex-col gap-space-sm cards-wrapper" id="cards-DONE">
+                  <!-- Kanban Card 4.1 -->
+                  <div class="bg-surface-lowest rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow group relative cursor-grab kanban-card" draggable="true" ondragstart="drag(event)" id="kcard-t1" data-task-id="t1" data-status="DONE">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2 py-0.5 rounded text-on-surface-variant bg-surface-container text-xs">Divisi Acara &amp; Rundown</span>
+                      <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold inline-flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[13px]">check_circle</span>
+                        <span>SELESAI (100%)</span>
+                      </span>
+                    </div>
+                    <h3 class="font-display font-semibold text-sm text-on-surface group-hover:text-primary-container transition-colors">
+                      Finalisasi Rundown Gladi Bersih &amp; Cue Sheet MC
+                    </h3>
+                    <p class="text-xs text-on-surface-variant mt-1.5 line-clamp-2">
+                      Semua timing per menit telah dikunci bersama MC Daniel &amp; Raisa. PDF cue sheet terdistribusi ke FoH.
+                    </p>
+                    <div class="mt-3 flex items-center gap-2 text-secondary text-xs">
+                      <span class="material-symbols-outlined text-[16px]">task_alt</span>
+                      <span class="font-medium">5/5 Checklist Validated</span>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-3 bg-surface-low -mx-space-md -mb-space-md p-space-sm rounded-b-xl">
+                      <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-[10px]">AR</div>
+                        <span class="text-xs text-on-surface font-medium truncate max-w-[120px]">Anisa Rahma</span>
+                      </div>
+                      <span class="text-[11px] text-on-secondary-container font-medium">Head of Ops OK</span>
+                    </div>
+                  </div>
+
+                  <!-- Kanban Card 4.2 -->
+                  <div class="bg-surface-lowest rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow group relative cursor-grab kanban-card" draggable="true" ondragstart="drag(event)" id="kcard-t7" data-task-id="t7" data-status="DONE">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2 py-0.5 rounded text-on-surface-variant bg-surface-container text-xs">Divisi Logistik &amp; Sound</span>
+                      <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">TERVERIFIKASI FOH</span>
+                    </div>
+                    <h3 class="font-display font-semibold text-sm text-on-surface group-hover:text-primary-container transition-colors">
+                      Pengecekan 12 Channel Mic Wireless Shure &amp; Audio Interface
+                    </h3>
+                    <p class="text-xs text-on-surface-variant mt-1.5 line-clamp-2">
+                      RF spectrum sweep bebas interferensi. Baterai cadangan Lithium 24 unit telah siap di FoH desk.
+                    </p>
+                    <div class="mt-3 flex items-center gap-2 text-secondary text-xs">
+                      <span class="material-symbols-outlined text-[16px]">task_alt</span>
+                      <span class="font-medium">4/4 Selesai &amp; Lolos Noise Test</span>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-3 bg-surface-low -mx-space-md -mb-space-md p-space-sm rounded-b-xl">
+                      <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-[10px]">FP</div>
+                        <span class="text-xs text-on-surface font-medium truncate max-w-[120px]">Fajar Pratama</span>
+                      </div>
+                      <span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+                    </div>
+                  </div>
+
+                  <!-- Kanban Card 4.3 -->
+                  <div class="bg-surface-lowest rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow group relative cursor-grab kanban-card" draggable="true" ondragstart="drag(event)" id="kcard-t9" data-task-id="t9" data-status="DONE">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2 py-0.5 rounded text-on-surface-variant bg-surface-container text-xs">Divisi Publikasi &amp; Registrasi</span>
+                      <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">PAKET TIBA DI JCC</span>
+                    </div>
+                    <h3 class="font-display font-semibold text-sm text-on-surface group-hover:text-primary-container transition-colors">
+                      Cetak 1.000 Lanyard ID Card &amp; Barcode QR Scanner
+                    </h3>
+                    <p class="text-xs text-on-surface-variant mt-1.5 line-clamp-2">
+                      Sudah disortir berdasarkan kategori VIP, Delegate, Speaker, dan Kru di meja registrasi Gate 1.
+                    </p>
+                    <div class="mt-3 flex items-center justify-between text-on-surface-variant text-xs">
+                      <span class="bg-surface-container px-2 py-0.5 rounded text-on-surface font-medium">1.000 / 1.000 Pcs</span>
+                      <span class="text-secondary font-medium">Lengkap</span>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-3 bg-surface-low -mx-space-md -mb-space-md p-space-sm rounded-b-xl">
+                      <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-full bg-surface-highest text-on-surface flex items-center justify-center text-[10px]">KS</div>
+                        <span class="text-xs text-on-surface font-medium truncate max-w-[120px]">Kevin Sanjaya</span>
+                      </div>
+                      <span class="material-symbols-outlined text-outline text-[16px]">inventory_2</span>
+                    </div>
+                  </div>
+
+                  <!-- Kanban Card 4.4 -->
+                  <div class="bg-surface-lowest rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow group relative cursor-grab kanban-card" draggable="true" ondragstart="drag(event)" id="kcard-t12" data-task-id="t12" data-status="DONE">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2 py-0.5 rounded text-on-surface-variant bg-surface-container text-xs">Divisi Konsumsi</span>
+                      <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">DISETUJUI</span>
+                    </div>
+                    <h3 class="font-display font-semibold text-sm text-on-surface group-hover:text-primary-container transition-colors">
+                      Food Tasting Catering VIP &amp; Box Kru 1.200 Pax
+                    </h3>
+                    <p class="text-xs text-on-surface-variant mt-1.5 line-clamp-2">
+                      PO &amp; SPK Vendor Katering Utama telah diverifikasi Tim Finance. Menunggu konfirmasi menu final.
+                    </p>
+                    <div class="mt-3 flex items-center gap-2 text-secondary text-xs">
+                      <span class="material-symbols-outlined text-[16px]">done_all</span>
+                      <span class="font-medium">Disetujui Div. Acara</span>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-3 bg-surface-low -mx-space-md -mb-space-md p-space-sm rounded-b-xl">
+                      <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-full bg-surface-highest text-on-surface flex items-center justify-center text-[10px]">BP</div>
+                        <span class="text-xs text-on-surface font-medium truncate max-w-[120px]">Bagas P.</span>
+                      </div>
+                      <span class="text-xs text-outline truncate max-w-[110px]">Resto Royal Kitchen</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Operational Quick Bar -->
+        <div class="px-space-md lg:px-space-lg py-space-sm bg-surface-lowest/90 backdrop-blur-md sticky bottom-0 border-t border-outline-variant/15 flex items-center justify-between text-on-surface-variant text-xs z-30 shadow-lg">
+          <div class="flex items-center gap-space-md">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-secondary"></span>
+              <span>Auto-sync Cloud: <strong class="text-on-surface">Aktif (Real-time GSheet)</strong></span>
+            </span>
+            <span class="hidden md:inline-block text-outline">|</span>
+            <span class="hidden md:inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px] text-tertiary-fixed-dim">speed</span>
+              <span>Lead Time Rata-rata: <strong>4.2 Jam per Task</strong></span>
+            </span>
+          </div>
+          <div class="flex items-center gap-space-sm">
+            <span class="text-[11px] text-outline uppercase tracking-wider hidden sm:inline">Tips:</span>
+            <span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-xs">Drag Kartu ke Kolom Lain</span>
+            <span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-xs">Ketik / untuk cari</span>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: TAMBAH / BUAT TUGAS BARU -->
+  <!-- ============================================================== -->
+  <div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" id="modalAddTask">
+    <div class="bg-surface-lowest rounded-2xl max-w-xl w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-surface-container">
+        <div>
+          <h3 class="font-display font-bold text-lg text-on-surface">Tambah Tugas / Job Desk Baru</h3>
+          <p class="text-xs text-on-surface-variant">Buat tugas teknis dan delegasikan ke PIC divisi terkait</p>
+        </div>
+        <button class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant" type="button" onclick="closeModal('modalAddTask')">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <form class="flex flex-col gap-4 mt-4" id="formAddTask" onsubmit="handleFormAddTask(event)">
+        <div>
+          <label class="block text-xs font-semibold text-on-surface mb-1">Judul Tugas / Checklist *</label>
+          <input class="w-full px-3.5 py-2 rounded-xl bg-surface-container-low border border-transparent focus:border-primary-container focus:bg-surface-lowest text-sm text-on-surface focus:outline-none transition-all" id="inputTaskTitle" placeholder="Misal: Uji Genset Sinkron 60 kVA" required type="text">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Divisi Penanggung Jawab *</label>
+            <select class="w-full px-3.5 py-2 rounded-xl bg-surface-container-low border border-transparent focus:border-primary-container focus:bg-surface-lowest text-sm text-on-surface focus:outline-none transition-all" id="inputTaskDivision" required>
+              <option value="Divisi Acara & Rundown">Divisi Acara &amp; Rundown</option>
+              <option value="Divisi Logistik & Sound">Divisi Logistik, Sound &amp; IT</option>
+              <option value="Divisi Publikasi & Registrasi">Divisi Publikasi &amp; Registrasi</option>
+              <option value="Divisi Konsumsi">Divisi Konsumsi &amp; Hospitality</option>
+              <option value="Divisi Sponsor & Expo">Divisi Sponsor &amp; Expo</option>
+              <option value="Divisi Keamanan & Legal">Divisi Keamanan &amp; Medis</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Prioritas *</label>
+            <select class="w-full px-3.5 py-2 rounded-xl bg-surface-container-low border border-transparent focus:border-primary-container focus:bg-surface-lowest text-sm text-on-surface focus:outline-none transition-all" id="inputTaskPriority" required>
+              <option value="LOW">Rendah (Low)</option>
+              <option selected value="MEDIUM">Normal (Medium)</option>
+              <option value="HIGH">Tinggi (High)</option>
+              <option value="URGENT">Kritis / Urgent (H-3)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Nama PIC / Penanggung Jawab</label>
+            <input class="w-full px-3.5 py-2 rounded-xl bg-surface-container-low border border-transparent focus:border-primary-container focus:bg-surface-lowest text-sm text-on-surface focus:outline-none transition-all" id="inputTaskAssignee" placeholder="Misal: Fajar Pratama" type="text">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Deadline / Waktu Selesai</label>
+            <input class="w-full px-3.5 py-2 rounded-xl bg-surface-container-low border border-transparent focus:border-primary-container focus:bg-surface-lowest text-sm text-on-surface focus:outline-none transition-all" id="inputTaskDueDate" type="datetime-local">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-on-surface mb-1">Deskripsi Teknis / Instruksi Kerja</label>
+          <textarea class="w-full px-3.5 py-2 rounded-xl bg-surface-container-low border border-transparent focus:border-primary-container focus:bg-surface-lowest text-sm text-on-surface focus:outline-none transition-all resize-none" id="inputTaskDesc" placeholder="Jelaskan kebutuhan koordinasi vendor, dokumen yang harus dilampirkan, dll..." rows="3"></textarea>
+        </div>
+
+        <input type="hidden" id="inputTaskDefaultStatus" value="TODO">
+
+        <div class="flex items-center justify-end gap-3 pt-3 border-t border-surface-container">
+          <button class="px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-xs font-semibold text-on-surface transition-colors" type="button" onclick="closeModal('modalAddTask')">
+            Batal
+          </button>
+          <button class="px-5 py-2 rounded-full bg-primary-container hover:bg-primary text-xs font-semibold text-on-primary shadow-sm transition-all" id="btnSubmitTask" type="submit">
+            Simpan Tugas
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: BLAST REMINDER WA PIC -->
+  <!-- ============================================================== -->
+  <div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" id="modalBlastWA">
+    <div class="bg-surface-lowest rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+      <div class="flex items-center justify-between pb-4 border-b border-surface-container">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-secondary-container text-secondary flex items-center justify-center font-bold">
+            <span class="material-symbols-outlined text-[20px]">campaign</span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-base text-on-surface">Broadcast Reminder WA PIC</h3>
+            <p class="text-xs text-on-surface-variant">Kirim peringatan tugas yang mendekati deadline</p>
+          </div>
+        </div>
+        <button class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant" type="button" onclick="closeModal('modalBlastWA')">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-4 mt-4">
+        <div>
+          <label class="block text-xs font-semibold text-on-surface mb-1">Target Pengiriman</label>
+          <select class="w-full px-3.5 py-2 rounded-xl bg-surface-container-low border border-transparent focus:border-primary-container focus:bg-surface-lowest text-sm text-on-surface focus:outline-none transition-all" id="blastTarget">
+            <option value="critical">PIC dengan Tugas Kritis (8 PIC)</option>
+            <option value="pending">Seluruh PIC dengan Tugas Belum Selesai (24 PIC)</option>
+            <option value="all">Semua Ketua Divisi (7 PIC)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-on-surface mb-1">Pratinjau Pesan WA</label>
+          <div class="p-3 bg-secondary-container/20 border border-secondary-container rounded-xl text-xs text-on-surface font-mono leading-relaxed">
+            [EVENTFLOW REMINDER - TECHCONF 2025]<br><br>
+            Halo *{{pic_name}}*,<br>
+            Tugas Anda: *{{task_title}}* (Divisi: {{division}})<br>
+            Status: *{{status}}* | Batas Waktu: *{{due_date}}*<br><br>
+            Mohon segera update progress di Dashboard EventFlow Pro sebelum H-2. Terima kasih!
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-3 border-t border-surface-container">
+          <button class="px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-xs font-semibold text-on-surface transition-colors" type="button" onclick="closeModal('modalBlastWA')">
+            Tutup
+          </button>
+          <button class="px-5 py-2 rounded-full bg-secondary hover:bg-on-secondary-container text-xs font-semibold text-on-secondary shadow-sm transition-all flex items-center gap-1.5" type="button" onclick="executeWABlast()">
+            <span class="material-symbols-outlined text-[16px]">send</span>
+            <span>Kirim Broadcast Sekarang</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="fixed bottom-6 right-6 z-50 bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-xs font-medium transform translate-y-24 opacity-0 transition-all duration-300" id="toastBox">
+    <span class="material-symbols-outlined text-secondary-fixed" id="toastIcon">check_circle</span>
+    <span id="toastMsg">Operasi berhasil diselesaikan.</span>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- SCRIPT LOGIC (API Connection, Kanban DnD, Filter, Modals) -->
+  <!-- ============================================================== -->
+  <script>
+    const SCRIPT_URL = '<?= ScriptApp.getService().getUrl() ?>';
+    let currentEventId = localStorage.getItem('ef_event_id') || 'EVENT_TECHCONF_2025';
+    let userToken = localStorage.getItem('ef_token') || 'DEMO_TOKEN';
+    let draggedCardId = null;
+
+    // Inisialisasi saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      loadUserInfo();
+      fetchDashboardData();
+      setupKeyboardShortcuts();
+    });
+
+    // 1. User & Event Info
+    function loadUserInfo() {
+      const storedUser = localStorage.getItem('ef_user');
+      if (storedUser) {
+        try {
+          const user = JSON.parse(storedUser);
+          document.getElementById('userName').textContent = user.name || 'Panitia';
+          document.getElementById('userRole').textContent = user.role || 'Staff';
+          document.getElementById('topbarUserName').textContent = user.name || 'Panitia';
+          document.getElementById('topbarUserRole').textContent = user.role || 'Head of Ops';
+        } catch(e) {}
+      }
+    }
+
+    // 2. Fetch Tasks dari Backend
+    async function fetchDashboardData() {
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'get_tasks',
+            token: userToken,
+            event_id: currentEventId
+          })
+        });
+        const result = await res.json();
+        if (result && result.success && result.data && result.data.length > 0) {
+          renderTasksFromBackend(result.data);
+        }
+      } catch (err) {
+        console.log('Using standard initialized task state.');
+      }
+    }
+
+    function renderTasksFromBackend(tasks) {
+      // Hitung KPI
+      const total = tasks.length;
+      const done = tasks.filter(t => t.status === 'DONE').length;
+      const inProgress = tasks.filter(t => t.status === 'IN_PROGRESS').length;
+      const critical = tasks.filter(t => t.priority === 'URGENT' && t.status !== 'DONE').length;
+      const donePct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('kpiTotalTasks').textContent = total;
+      document.getElementById('kpiDoneTasks').textContent = done;
+      document.getElementById('kpiDonePercent').textContent = donePct + '%';
+      document.getElementById('kpiInProgressTasks').textContent = inProgress;
+      document.getElementById('kpiCriticalTasks').textContent = critical;
+      document.getElementById('badgeCriticalCount').textContent = critical + ' Aktif';
+    }
+
+    // 3. View Switcher (List vs Kanban vs H-0)
+    function switchView(viewName) {
+      const listView = document.getElementById('viewListContainer');
+      const kanbanView = document.getElementById('viewKanbanContainer');
+      const btnList = document.getElementById('btnViewList');
+      const btnKanban = document.getElementById('btnViewKanban');
+      const btnH0 = document.getElementById('btnViewH0');
+      const breadcrumb = document.getElementById('breadcrumbActiveView');
+
+      // Reset buttons
+      [btnList, btnKanban, btnH0].forEach(b => {
+        b.className = 'p-1 px-3 rounded-full text-on-surface-variant hover:text-on-surface text-xs flex items-center gap-1 transition-all';
+      });
+
+      if (viewName === 'kanban') {
+        listView.classList.add('hidden');
+        kanbanView.classList.remove('hidden');
+        btnKanban.className = 'p-1 px-3 rounded-full bg-surface-container-lowest shadow-sm text-on-surface text-xs flex items-center gap-1 font-semibold transition-all';
+        breadcrumb.textContent = 'Kanban Board Tugas';
+      } else if (viewName === 'h0') {
+        showToast('Mode H-0 Run Sheet diaktifkan: Menampilkan timeline menit-per-menit.');
+        btnH0.className = 'p-1 px-3 rounded-full bg-surface-container-lowest shadow-sm text-on-surface text-xs flex items-center gap-1 font-semibold transition-all';
+        listView.classList.remove('hidden');
+        kanbanView.classList.add('hidden');
+        breadcrumb.textContent = 'H-0 Run Sheet';
+      } else {
+        listView.classList.remove('hidden');
+        kanbanView.classList.add('hidden');
+        btnList.className = 'p-1 px-3 rounded-full bg-surface-container-lowest shadow-sm text-on-surface text-xs flex items-center gap-1 font-semibold transition-all';
+        breadcrumb.textContent = 'Checklist & Board Tugas';
+      }
+    }
+
+    // 4. Accordion Toggle
+    function toggleAccordion(contentId) {
+      const content = document.getElementById(contentId);
+      const icon = document.getElementById('acc-icon-' + contentId);
+      if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        if (icon) icon.textContent = 'expand_less';
+      } else {
+        content.classList.add('hidden');
+        if (icon) icon.textContent = 'expand_more';
+      }
+    }
+
+    // 5. Checklist Task Done Toggle
+    async function toggleTaskDone(taskId, isChecked) {
+      const newStatus = isChecked ? 'DONE' : 'IN_PROGRESS';
+      const taskRow = document.querySelector(`[data-task-id="${taskId}"]`);
+      if (taskRow) {
+        const titleSpan = taskRow.querySelector('.task-title');
+        if (titleSpan) {
+          if (isChecked) {
+            titleSpan.classList.add('line-through', 'opacity-75');
+          } else {
+            titleSpan.classList.remove('line-through', 'opacity-75');
+          }
+        }
+      }
+
+      // Sync ke kartu kanban jika ada
+      const kanbanCard = document.getElementById('kcard-' + taskId);
+      if (kanbanCard) {
+        const targetCol = isChecked ? document.getElementById('cards-DONE') : document.getElementById('cards-IN_PROGRESS');
+        if (targetCol) {
+          targetCol.appendChild(kanbanCard);
+          updateColumnCounts();
+        }
+      }
+
+      showToast(isChecked ? 'Tugas ditandai SELESAI' : 'Tugas dikembalikan ke proses aktif');
+
+      // Call Backend
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'update_task_status',
+            token: userToken,
+            task_id: taskId,
+            new_status: newStatus
+          })
+        });
+      } catch(e) {}
+    }
+
+    // 6. Kanban Drag & Drop
+    function drag(ev) {
+      draggedCardId = ev.currentTarget.id;
+      ev.dataTransfer.setData('text/plain', draggedCardId);
+      ev.currentTarget.classList.add('dragging');
+    }
+
+    function allowDrop(ev) {
+      ev.preventDefault();
+      const col = ev.currentTarget;
+      if (!col.classList.contains('drag-over')) {
+        col.classList.add('drag-over');
+      }
+    }
+
+    function dragLeave(ev) {
+      ev.currentTarget.classList.remove('drag-over');
+    }
+
+    async function drop(ev, newStatus) {
+      ev.preventDefault();
+      const col = ev.currentTarget;
+      col.classList.remove('drag-over');
+
+      const card = document.getElementById(draggedCardId);
+      if (card) {
+        card.classList.remove('dragging');
+        const cardsWrapper = col.querySelector('.cards-wrapper');
+        cardsWrapper.appendChild(card);
+        card.setAttribute('data-status', newStatus);
+        
+        updateColumnCounts();
+        showToast(`Status tugas diubah ke: ${newStatus}`);
+
+        const taskId = card.getAttribute('data-task-id');
+        try {
+          await fetch(SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'update_task_status',
+              token: userToken,
+              task_id: taskId,
+              new_status: newStatus
+            })
+          });
+        } catch(e) {}
+      }
+    }
+
+    function updateColumnCounts() {
+      ['TODO', 'IN_PROGRESS', 'REVIEW', 'DONE'].forEach(status => {
+        const wrapper = document.getElementById(`cards-${status}`);
+        const countSpan = document.getElementById(`count-${status}`);
+        if (wrapper && countSpan) {
+          countSpan.textContent = wrapper.children.length;
+        }
+      });
+    }
+
+    // 7. Filter by Division
+    function filterByDivision(divKey, btn) {
+      // Toggle button style
+      const pills = document.querySelectorAll('#divisionFilterPills button');
+      pills.forEach(p => {
+        p.className = 'px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-xs whitespace-nowrap transition-colors flex items-center gap-2';
+      });
+      btn.className = 'px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary text-xs whitespace-nowrap font-medium shadow-sm transition-colors';
+
+      const groups = document.querySelectorAll('.division-group');
+      groups.forEach(g => {
+        if (divKey === 'all') {
+          g.classList.remove('hidden');
+        } else {
+          const divAttr = g.getAttribute('data-division');
+          if (divAttr && divAttr.includes(divKey)) {
+            g.classList.remove('hidden');
+          } else {
+            g.classList.add('hidden');
+          }
+        }
+      });
+    }
+
+    // 8. Search Filter
+    function handleSearch(query) {
+      const q = query.toLowerCase().trim();
+      const taskItems = document.querySelectorAll('.task-item');
+      taskItems.forEach(item => {
+        const title = (item.getAttribute('data-title') || '').toLowerCase();
+        const text = item.textContent.toLowerCase();
+        if (!q || title.includes(q) || text.includes(q)) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      const kanbanCards = document.querySelectorAll('.kanban-card');
+      kanbanCards.forEach(k => {
+        const text = k.textContent.toLowerCase();
+        if (!q || text.includes(q)) {
+          k.classList.remove('hidden');
+        } else {
+          k.classList.add('hidden');
+        }
+      });
+    }
+
+    // 9. Modals Management
+    function openAddTaskModal(divisionName = null, defaultStatus = 'TODO') {
+      if (divisionName) {
+        document.getElementById('inputTaskDivision').value = divisionName;
+      }
+      document.getElementById('inputTaskDefaultStatus').value = defaultStatus;
+      document.getElementById('modalAddTask').classList.remove('hidden');
+    }
+
+    function openBlastModal() {
+      document.getElementById('modalBlastWA').classList.remove('hidden');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    async function handleFormAddTask(e) {
+      e.preventDefault();
+      const title = document.getElementById('inputTaskTitle').value.trim();
+      const division = document.getElementById('inputTaskDivision').value;
+      const priority = document.getElementById('inputTaskPriority').value;
+      const assignee = document.getElementById('inputTaskAssignee').value.trim();
+      const dueDate = document.getElementById('inputTaskDueDate').value;
+      const desc = document.getElementById('inputTaskDesc').value.trim();
+      const status = document.getElementById('inputTaskDefaultStatus').value || 'TODO';
+
+      if (!title) return;
+
+      const btn = document.getElementById('btnSubmitTask');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="inline-block animate-spin mr-1">↻</span> Menyimpan...';
+
+      // Insert ke UI List & Kanban
+      const tempId = 't_' + Date.now();
+      addNewTaskToUI({
+        task_id: tempId,
+        title,
+        division,
+        priority,
+        assignee_name: assignee,
+        due_date: dueDate,
+        description: desc,
+        status
+      });
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'create_task',
+            token: userToken,
+            event_id: currentEventId,
+            division_id: division,
+            title,
+            priority,
+            assignee_name: assignee,
+            due_date: dueDate,
+            description: desc
+          })
+        });
+      } catch(err) {}
+
+      btn.disabled = false;
+      btn.textContent = 'Simpan Tugas';
+      document.getElementById('formAddTask').reset();
+      closeModal('modalAddTask');
+      showToast('Tugas baru berhasil ditambahkan!');
+    }
+
+    function addNewTaskToUI(task) {
+      // Add to Kanban column
+      const targetCol = document.getElementById('cards-' + task.status) || document.getElementById('cards-TODO');
+      if (targetCol) {
+        const cardEl = document.createElement('div');
+        cardEl.className = 'bg-surface-lowest rounded-xl p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] hover:shadow-md transition-shadow group relative cursor-grab kanban-card';
+        cardEl.draggable = true;
+        cardEl.id = 'kcard-' + task.task_id;
+        cardEl.setAttribute('data-task-id', task.task_id);
+        cardEl.setAttribute('data-status', task.status);
+        cardEl.ondragstart = drag;
+
+        cardEl.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 rounded text-on-surface-variant bg-surface-container text-xs">${task.division}</span>
+            <span class="px-2 py-0.5 rounded-full ${task.priority === 'URGENT' ? 'bg-error-container text-error font-semibold' : 'bg-surface-container-high text-on-surface-variant'} text-xs">${task.priority}</span>
+          </div>
+          <h3 class="font-display font-semibold text-sm text-on-surface group-hover:text-primary-container transition-colors">${task.title}</h3>
+          <p class="text-xs text-on-surface-variant mt-1.5 line-clamp-2">${task.description || 'Tidak ada catatan tambahan.'}</p>
+          <div class="flex items-center justify-between mt-3 pt-3 bg-surface-low -mx-space-md -mb-space-md p-space-sm rounded-b-xl">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-[10px]">PIC</div>
+              <span class="text-xs text-on-surface font-medium truncate max-w-[120px]">${task.assignee_name || 'Belum di-assign'}</span>
+            </div>
+            <span class="text-xs text-on-surface-variant">${task.due_date ? 'Deadline tertera' : 'Hari-H'}</span>
+          </div>
+        `;
+        targetCol.prepend(cardEl);
+        updateColumnCounts();
+      }
+    }
+
+    // 10. Actions & Notifications
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastMsg');
+      text.textContent = msg;
+      box.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        box.classList.add('translate-y-24', 'opacity-0');
+      }, 3500);
+    }
+
+    function executeWABlast() {
+      closeModal('modalBlastWA');
+      showToast('Broadcast WA terkirim ke 8 PIC penanggung jawab tugas!');
+    }
+
+    function exportWorksheet() {
+      showToast('Mengekspor lembar kerja ke Excel / PDF...');
+    }
+
+    function triggerEscalationModal() {
+      showToast('Notifikasi darurat telah dikirimkan ke Head of Ops via WhatsApp!');
+    }
+
+    function openInteractiveMap() {
+      showToast('Membuka denah interaktif JCC Hall A...');
+    }
+
+    function previewWAMessage() {
+      alert("Pratinjau Pesan WA:\n\n[TECHCONF 2025]\nHalo Rekan Panitia,\nHarap segera menindaklanjuti tugas sebelum H-2.");
+    }
+
+    function openTaskDetailModal(id) {
+      showToast(`Membuka panel edit tugas ${id}`);
+    }
+
+    function openNotificationModal() {
+      showToast('Semua notifikasi operasional termonitor.');
+    }
+
+    function setupKeyboardShortcuts() {
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal('modalAddTask');
+          closeModal('modalBlastWA');
+        }
+        if (e.key === 'n' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+          openAddTaskModal();
+        }
+      });
+    }
+
+    function logout() {
+      if (confirm('Keluar dari sesi EventFlow PRO?')) {
+        localStorage.removeItem('ef_token');
+        localStorage.removeItem('ef_user');
+        window.location.href = '?page=login';
+      }
+    }
+  </script>
+</body>
+</html>

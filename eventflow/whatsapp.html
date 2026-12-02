@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Broadcast WA & WhatsApp Campaign Automation Center — EventFlow Pro</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container": "#efeded",
+            "on-primary-container": "#7084b3",
+            "inverse-primary": "#b1c6f9",
+            "outline-variant": "#c5c6d0",
+            "surface-container-lowest": "#ffffff",
+            "surface-dim": "#dbdad9",
+            "secondary-fixed": "#9cf5c0",
+            "outline": "#75777f",
+            "surface-tint": "#495e8a",
+            "on-primary-fixed": "#001a42",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "on-secondary-container": "#0a7147",
+            "error-container": "#ffdad6",
+            "surface-variant": "#e4e2e1",
+            "on-error-container": "#93000a",
+            "primary-container": "#001b44",
+            "secondary-fixed-dim": "#80d8a5",
+            "on-surface-variant": "#434750",
+            "on-tertiary": "#ffffff",
+            "surface": "#fbf9f8",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#303030",
+            "secondary": "#006d43",
+            "tertiary-container": "#271b00",
+            "on-tertiary-container": "#a97e00",
+            "primary-fixed-dim": "#b1c6f9",
+            "on-error": "#ffffff",
+            "surface-low": "#f5f3f3",
+            "secondary-container": "#99f2bd",
+            "status-error": "#ba1a1a",
+            "primary": "#00020a",
+            "on-tertiary-fixed": "#261a00",
+            "background": "#fbf9f8",
+            "on-surface": "#1b1c1c",
+            "tertiary-fixed": "#ffdfa0",
+            "on-primary-fixed-variant": "#314671",
+            "surface-highest": "#e4e2e2",
+            "surface-lowest": "#ffffff",
+            "primary-fixed": "#d8e2ff",
+            "surface-container-highest": "#e4e2e1",
+            "inverse-on-surface": "#f2f0ef",
+            "error": "#ba1a1a",
+            "on-background": "#1b1c1b",
+            "surface-container-low": "#f5f3f2",
+            "on-secondary-fixed-variant": "#005231",
+            "surface-bright": "#fbf9f8",
+            "on-secondary-fixed": "#002111",
+            "tertiary-fixed-dim": "#fbbc01",
+            "tertiary": "#040200",
+            "surface-container-high": "#e9e8e7"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "margin": "2rem",
+            "gutter": "1.5rem"
+          },
+          fontFamily: {
+            "display-lg": ["Manrope", "sans-serif"],
+            "title-md": ["Manrope", "sans-serif"],
+            "headline-sm": ["Manrope", "sans-serif"],
+            "headline-lg": ["Manrope", "sans-serif"],
+            "headline-md": ["Manrope", "sans-serif"],
+            "label-lg": ["Inter", "sans-serif"],
+            "label-md": ["Inter", "sans-serif"],
+            "label-sm": ["Inter", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #c5c6d0; border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+  </style>
+</head>
+<body class="bg-surface font-body-md text-body-md text-on-surface antialiased">
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col justify-between py-6 px-4 shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="flex flex-col gap-6">
+      <div class="flex items-center gap-3 px-2">
+        <div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-[20px]">hub</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-title-md text-title-md tracking-tight text-on-surface leading-none font-bold">EventFlow</span>
+          <span class="font-label-sm text-label-sm tracking-widest uppercase text-on-surface-variant font-semibold mt-1">ENT PRO</span>
+        </div>
+      </div>
+
+      <nav class="flex flex-col gap-1">
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="?page=buat-event">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span class="font-label-lg text-label-lg">Dashboard Utama</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="?page=rundown">
+          <span class="material-symbols-outlined text-[20px]">event_note</span>
+          <span class="font-label-lg text-label-lg">Jadwal & Rundown</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="?page=job-desk">
+          <span class="material-symbols-outlined text-[20px]">assignment_ind</span>
+          <span class="font-label-lg text-label-lg">Job Desk & Tim</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="?page=volunteer">
+          <span class="material-symbols-outlined text-[20px]">person_search</span>
+          <span class="font-label-lg text-label-lg">Volunteer & Peserta</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="?page=tiket">
+          <span class="material-symbols-outlined text-[20px]">confirmation_number</span>
+          <span class="font-label-lg text-label-lg">Registrasi Tiket</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="?page=checkin">
+          <span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+          <span class="font-label-lg text-label-lg">Check-in Scanner</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="?page=panitia">
+          <span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+          <span class="font-label-lg text-label-lg">Panitia & Hak Akses</span>
+        </a>
+        <a class="flex items-center justify-between px-3 py-2.5 rounded-lg transition-all bg-primary-container text-on-primary font-semibold shadow-sm" href="?page=broadcast">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-tertiary-fixed">forum</span>
+            <span class="font-label-lg text-label-lg">Broadcast WA</span>
+          </div>
+          <span class="w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-lowest animate-pulse"></span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="?page=keuangan">
+          <span class="material-symbols-outlined text-[20px]">payments</span>
+          <span class="font-label-lg text-label-lg">Keuangan & Kas</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Storage & User Profile -->
+    <div class="flex flex-col gap-4">
+      <div class="p-3 rounded-xl bg-surface-lowest shadow-sm border border-outline-variant/30">
+        <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            <span class="font-label-sm text-label-sm text-on-surface font-medium">Meta Cloud API</span>
+          </div>
+          <span class="font-label-sm text-label-sm text-secondary font-bold font-mono">Tier 2 Verified</span>
+        </div>
+        <div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden mb-1.5">
+          <div class="bg-secondary h-1.5 rounded-full" style="width: 84.5%"></div>
+        </div>
+        <div class="flex justify-between items-center text-on-surface-variant font-label-sm text-xs">
+          <span>Kuota Blast</span>
+          <span class="font-mono font-semibold text-on-surface">8.450 / 10.000</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 px-2 pt-2 border-t border-outline-variant/20">
+        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+        </div>
+        <div class="flex flex-col min-w-0 flex-1">
+          <span class="font-label-lg text-label-lg font-semibold text-on-surface truncate">Admin Broadcast</span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant truncate">Media & Publikasi</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="pl-64">
+    <!-- TOP HEADER -->
+    <header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-gutter flex items-center justify-between border-b border-outline-variant/20">
+      <div class="flex items-center gap-4 flex-1 max-w-2xl">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer border border-outline-variant/30">
+          <span class="material-symbols-outlined text-secondary text-[18px]">event</span>
+          <span class="font-label-lg text-label-lg font-semibold text-on-surface" id="headerEventName">TechConf Indonesia 2025</span>
+          <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Aktif</span>
+        </div>
+        <div class="relative flex-1">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+          <input id="searchCampaignInput" class="w-full pl-9 pr-4 py-1.5 bg-surface-highest focus:bg-surface-lowest text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm rounded-lg outline-none transition-all border border-outline-variant/30 focus:border-primary-container" placeholder="Cari template pesan, campaign blast, log nomor WA..." type="text">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="openCreateCampaignModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-all shadow-sm">
+          <span class="material-symbols-outlined text-[18px]">add</span>
+          <span>Buat Campaign Baru</span>
+        </button>
+        <button onclick="fetchBroadcastData(true)" class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors" title="Muat Ulang dari Google Sheet">
+          <span class="material-symbols-outlined text-[20px]" id="refreshIcon">refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENT BODY -->
+    <main class="w-full pt-16 bg-surface min-h-screen">
+      <div class="flex flex-col w-full">
+        <div class="px-margin py-6 flex flex-col gap-6">
+
+          <!-- Sub-Navigation / Tab Rail -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-center gap-1.5 p-1 bg-surface-container rounded-full overflow-x-auto">
+              <button onclick="setTabFilter('all')" id="tabAll" class="filter-tab px-4 py-2 rounded-full bg-primary-container text-on-primary font-label-md text-label-md shadow-sm transition-all whitespace-nowrap flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px]">campaign</span>
+                <span>Semua Campaign & Blast</span>
+                <span class="px-1.5 py-0.2 rounded-full bg-surface-lowest/20 text-on-primary font-label-sm text-label-sm" id="badgeAllCount">12</span>
+              </button>
+              <button onclick="setTabFilter('running')" id="tabRunning" class="filter-tab px-4 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all whitespace-nowrap flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px]">broadcast_on_home</span>
+                <span>Sedang Berjalan</span>
+                <span class="px-1.5 py-0.2 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm" id="badgeRunningCount">2</span>
+              </button>
+              <button onclick="setTabFilter('scheduled')" id="tabScheduled" class="filter-tab px-4 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all whitespace-nowrap flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px]">schedule_send</span>
+                <span>Jadwal Blast Otomatis</span>
+              </button>
+              <button onclick="setTabFilter('completed')" id="tabCompleted" class="filter-tab px-4 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all whitespace-nowrap flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px]">task_alt</span>
+                <span>Selesai</span>
+              </button>
+            </div>
+
+            <!-- Webhook Status Pill -->
+            <div class="flex items-center gap-3 self-end md:self-auto">
+              <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-lowest shadow-sm border border-outline-variant/30">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+                </span>
+                <span class="font-label-sm text-label-sm text-on-surface font-semibold">Meta WABA API: <strong class="text-secondary font-bold">Terkoneksi</strong></span>
+              </div>
+              <button onclick="fetchBroadcastData(true)" class="p-2 rounded-full bg-surface-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container shadow-sm transition-all border border-outline-variant/30" title="Refresh Data">
+                <span class="material-symbols-outlined text-[18px]">refresh</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- TOP KPI & OPERATIONAL HEALTH CARDS -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Card 1: Total Pesan Terkirim -->
+            <div class="p-5 rounded-xl bg-surface-lowest shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow border border-outline-variant/20">
+              <div class="flex items-start justify-between">
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Total Pesan Terkirim</span>
+                  <div class="flex items-baseline gap-2 mt-1">
+                    <span class="font-headline-lg text-headline-lg text-primary-container tracking-tight font-bold" id="kpiTotalSent">8.450</span>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant">/ 10.000</span>
+                  </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary-container">
+                  <span class="material-symbols-outlined text-[22px]">send</span>
+                </div>
+              </div>
+              <div class="mt-4">
+                <div class="flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm mb-1.5">
+                  <span>Tier 2 (84.5% terpakai)</span>
+                  <span class="text-secondary font-semibold">+1.250 hari ini</span>
+                </div>
+                <div class="w-full bg-surface-container-high rounded-full h-1.5 overflow-hidden">
+                  <div class="bg-primary-container h-1.5 rounded-full transition-all duration-700" style="width: 84.5%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Delivery Rate -->
+            <div class="p-5 rounded-xl bg-surface-lowest shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow border border-outline-variant/20">
+              <div class="flex items-start justify-between">
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Tingkat Keterkiriman</span>
+                  <div class="flex items-baseline gap-2 mt-1">
+                    <span class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold">98.8%</span>
+                    <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Optimal</span>
+                  </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-secondary-container/60 flex items-center justify-center text-secondary">
+                  <span class="material-symbols-outlined text-[22px]">done_all</span>
+                </div>
+              </div>
+              <div class="mt-4 pt-2 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm border-t border-outline-variant/10">
+                <span>7.980 Delivered • 42 Bounced</span>
+                <span class="font-label-sm text-label-sm text-secondary font-semibold font-mono">Latency 1.4s</span>
+              </div>
+            </div>
+
+            <!-- Card 3: Read & Click Rate -->
+            <div class="p-5 rounded-xl bg-surface-lowest shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow border border-outline-variant/20">
+              <div class="flex items-start justify-between">
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Read & Click-Through</span>
+                  <div class="flex items-baseline gap-2 mt-1">
+                    <span class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold">89.4%</span>
+                    <span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-semibold">+12.6% vs avg</span>
+                  </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-surface-variant flex items-center justify-center text-primary-container">
+                  <span class="material-symbols-outlined text-[22px]">ads_click</span>
+                </div>
+              </div>
+              <div class="mt-4 pt-2 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm border-t border-outline-variant/10">
+                <span>Interaksi QR Tiket: 6.890 klik</span>
+                <span class="font-label-sm text-label-sm text-secondary font-semibold">Konfirmasi 94%</span>
+              </div>
+            </div>
+
+            <!-- Card 4: Meta WABA Verified -->
+            <div class="p-5 rounded-xl bg-primary-container text-on-primary shadow-sm flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-start justify-between">
+                <div class="flex flex-col">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-label-sm text-label-sm text-secondary-fixed tracking-wider uppercase font-semibold">Meta Verified WABA</span>
+                    <span class="material-symbols-outlined text-[16px] text-secondary-fixed">verified</span>
+                  </div>
+                  <span class="font-title-md text-title-md mt-1 tracking-tight text-surface-lowest font-mono font-bold">+62 811-2025-EVENT</span>
+                </div>
+                <button onclick="openTopupModal()" class="px-2.5 py-1 rounded-full bg-surface-lowest text-primary-container font-label-sm text-label-sm hover:bg-secondary-fixed transition-colors font-semibold shrink-0">
+                  Top Up
+                </button>
+              </div>
+              <div class="mt-4 pt-2 flex items-center justify-between text-surface-container font-body-sm text-body-sm border-t border-white/10">
+                <span>Saldo: <strong class="text-white">Rp 4.250.000</strong></span>
+                <span class="text-secondary-fixed font-label-sm text-label-sm font-mono font-semibold">~15.000 Pesan</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- FILTER & ACTION COMMAND BAR -->
+          <div class="p-3 bg-surface-lowest rounded-xl shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-3 border border-outline-variant/20">
+            <div class="flex flex-wrap items-center gap-2.5 flex-1">
+              <div class="relative min-w-[260px] flex-1 sm:flex-initial">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+                <input id="filterCampaignInput" class="w-full pl-9 pr-3 py-2 bg-surface-container-low focus:bg-surface-lowest rounded-lg font-body-sm text-body-sm text-on-surface outline-none transition-all placeholder:text-on-surface-variant border border-transparent focus:border-outline-variant" placeholder="Cari nama campaign, template, atau segmen..." type="text">
+              </div>
+
+              <div class="relative">
+                <select id="segmentFilter" class="appearance-none bg-surface-container-low text-on-surface font-label-sm text-label-sm pl-3 pr-8 py-2 rounded-lg cursor-pointer outline-none border border-outline-variant/30">
+                  <option value="all">Semua Segmen Audience</option>
+                  <option value="all_registered">Seluruh Peserta Terdaftar</option>
+                  <option value="paid">Peserta Lunas (Paid)</option>
+                  <option value="unpaid">Menunggu Pembayaran (Unpaid)</option>
+                  <option value="checked_in">Sudah Check-in</option>
+                  <option value="not_checked_in">Belum Check-in</option>
+                </select>
+                <span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px] pointer-events-none">expand_more</span>
+              </div>
+            </div>
+
+            <!-- Right Buttons -->
+            <div class="flex items-center gap-2 self-end xl:self-auto shrink-0">
+              <button onclick="openFlashBlastModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-error-container text-on-error-container font-label-md text-label-md hover:bg-error hover:text-on-error transition-colors font-semibold" type="button">
+                <span class="material-symbols-outlined text-[18px]">warning</span>
+                <span>Flash Blast Darurat</span>
+              </button>
+              <button onclick="openCreateCampaignModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-all shadow-sm font-semibold" type="button">
+                <span class="material-symbols-outlined text-[18px]">add_circle</span>
+                <span>+ Buat Campaign WA Baru</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- MAIN WORKSPACE SPLIT GRID -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+            <!-- Left Column: Campaigns & Operations (8 Cols) -->
+            <div class="xl:col-span-8 flex flex-col gap-4">
+              <div class="flex items-center justify-between px-1">
+                <div>
+                  <h2 class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold">Daftar Campaign & Jadwal Blast WhatsApp</h2>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">Otomasi e-tiket resmi, reminder H-3, panduan drop-off VIP, dan alert eskalasi panitia.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="exportCampaignLogsCSV()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-lowest text-on-surface font-label-sm text-label-sm hover:bg-surface-container shadow-xs transition-colors border border-outline-variant/30">
+                    <span class="material-symbols-outlined text-[16px]">file_download</span>
+                    <span>Export CSV</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Campaign Stack Container -->
+              <div class="flex flex-col gap-3" id="campaignsContainer">
+                <!-- Dynamically rendered campaign cards -->
+              </div>
+            </div>
+
+            <!-- Right Column: Interactive Phone Mockup & WABA Health (4 Cols) -->
+            <div class="xl:col-span-4 flex flex-col gap-6">
+              <!-- Live WhatsApp Simulator Container -->
+              <div class="p-4 rounded-2xl bg-surface-lowest shadow-sm flex flex-col gap-4 border border-outline-variant/20">
+                <div class="flex items-center justify-between px-1">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary text-[20px]">phone_iphone</span>
+                    <h3 class="font-title-md text-title-md text-on-surface font-bold">Pratinjau Live WhatsApp</h3>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-xs text-on-surface-variant font-mono">Cloud API</span>
+                </div>
+
+                <!-- Smartphone Shell -->
+                <div class="w-full bg-[#0b141a] rounded-[28px] p-2.5 shadow-xl relative overflow-hidden border border-gray-800">
+                  <!-- WhatsApp Phone Header Bar -->
+                  <div class="bg-[#1f2c34] rounded-t-[20px] px-3.5 py-2.5 flex items-center justify-between text-white">
+                    <div class="flex items-center gap-2.5">
+                      <span class="material-symbols-outlined text-[18px] text-[#8696a0]">arrow_back</span>
+                      <div class="relative">
+                        <div class="w-8 h-8 rounded-full bg-[#00a884] flex items-center justify-center font-bold text-[12px] text-white">
+                          EF
+                        </div>
+                        <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#00a884] ring-2 ring-[#1f2c34] flex items-center justify-center">
+                          <span class="material-symbols-outlined text-[9px] text-white">check</span>
+                        </span>
+                      </div>
+                      <div class="flex flex-col min-w-0">
+                        <div class="flex items-center gap-1">
+                          <span class="font-label-sm text-label-sm font-semibold truncate text-[#e9edef]">EventFlow Official</span>
+                          <span class="material-symbols-outlined text-[13px] text-[#00a884]">verified</span>
+                        </div>
+                        <span class="font-body-sm text-[10px] text-[#8696a0] leading-none">Online • Akun Bisnis Resmi</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2 text-[#8696a0]">
+                      <span class="material-symbols-outlined text-[18px]">videocam</span>
+                      <span class="material-symbols-outlined text-[18px]">call</span>
+                    </div>
+                  </div>
+
+                  <!-- WhatsApp Chat Background Canvas -->
+                  <div class="bg-[#0b141a] p-3 flex flex-col gap-3 min-h-[380px] justify-end relative" style="background-image: radial-gradient(#1f2c34 1px, transparent 1px); background-size: 16px 16px;">
+                    <!-- Date Pill -->
+                    <div class="self-center px-2.5 py-0.5 rounded-md bg-[#182229] text-[#8696a0] text-[10px] font-label-sm font-medium shadow-xs">
+                      Hari ini, <span id="chatPreviewDate">22 Oktober 2025</span>
+                    </div>
+
+                    <!-- Chat Message Bubble -->
+                    <div class="max-w-[95%] self-start bg-[#202c33] text-[#d1d7db] rounded-2xl rounded-tl-none p-3 shadow-md flex flex-col gap-2 relative">
+                      <p class="font-body-sm text-xs leading-relaxed text-[#e9edef]" id="simGreeting">
+                        Halo, <strong class="text-white font-semibold" id="simRecipientName">Budi Santoso</strong>! 👋
+                      </p>
+                      <p class="font-body-sm text-xs leading-relaxed text-[#d1d7db]" id="simMessageBody">
+                        E-Tiket resmi Anda untuk <strong class="text-white font-semibold">TechConf Indonesia 2025</strong> telah siap. Mohon simpan QR Code di bawah untuk akses langsung di Fast Gate Hall A.
+                      </p>
+
+                      <!-- Dynamic Data Embed -->
+                      <div class="bg-[#111b21] p-2.5 rounded-lg flex flex-col gap-1.5 border-l-2 border-l-[#00a884] text-xs font-mono">
+                        <div class="flex items-center justify-between text-[11px] text-[#8696a0]">
+                          <span>ID TIKET: <strong class="text-white" id="simTicketId">#TC25-VIP-8901</strong></span>
+                          <span class="text-[#00a884] font-semibold" id="simTicketType">VIP ACCESS</span>
+                        </div>
+                        <div class="text-[11px] text-[#8696a0]">
+                          <span>Sesi: </span><span class="text-[#e9edef]">Main Stage & AI Masterclass</span>
+                        </div>
+                        <div class="text-[11px] text-[#8696a0]">
+                          <span>Gate Masuk: </span><span class="text-[#e9edef]">VIP South Entrance</span>
+                        </div>
+                      </div>
+
+                      <!-- Timestamp & Blue Ticks -->
+                      <div class="flex items-center justify-end gap-1 text-[10px] text-[#8696a0] mt-0.5">
+                        <span id="simTime">09:02</span>
+                        <span class="material-symbols-outlined text-[14px] text-[#53bdeb]">done_all</span>
+                      </div>
+
+                      <!-- Action Buttons -->
+                      <div class="flex flex-col gap-1 pt-1">
+                        <a href="#" onclick="alert('Membuka tautan e-tiket simulasi!'); return false;" class="w-full py-2 bg-[#1f2c34] hover:bg-[#2a3942] rounded-lg text-center text-[#53bdeb] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                          <span>🎟️ Buka E-Tiket & QR Code</span>
+                        </a>
+                        <a href="#" onclick="alert('Membuka panduan drop-off!'); return false;" class="w-full py-2 bg-[#1f2c34] hover:bg-[#2a3942] rounded-lg text-center text-[#53bdeb] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                          <span>📍 Denah Parkir & Drop-Off</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- WhatsApp Input Bar Mockup -->
+                  <div class="bg-[#1f2c34] rounded-b-[20px] px-3 py-2 flex items-center gap-2 text-[#8696a0]">
+                    <span class="material-symbols-outlined text-[20px]">mood</span>
+                    <div class="flex-1 bg-[#2a3942] rounded-full px-3 py-1.5 text-[11px] text-[#8696a0]">Ketik pesan balasan...</div>
+                    <span class="material-symbols-outlined text-[20px]">attach_file</span>
+                    <div class="w-7 h-7 rounded-full bg-[#00a884] flex items-center justify-center text-white">
+                      <span class="material-symbols-outlined text-[16px]">mic</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-xs px-1">
+                  <span>Template: <strong class="text-on-surface" id="simTemplateName">event_reminder_h1</strong></span>
+                  <span class="text-secondary font-semibold">Meta Template ID: 894102</span>
+                </div>
+              </div>
+
+              <!-- Meta WABA Health & Kuota Card -->
+              <div class="p-5 rounded-2xl bg-surface-lowest shadow-sm flex flex-col gap-4 border border-outline-variant/20">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-title-md text-title-md text-on-surface font-bold">Meta WABA Health & Kuota</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-xs font-semibold">High Quality</span>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                  <div class="flex items-center justify-between p-3 bg-surface-low rounded-lg">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-8 h-8 rounded-lg bg-surface-lowest flex items-center justify-center text-secondary">
+                        <span class="material-symbols-outlined text-[18px]">verified_user</span>
+                      </div>
+                      <div class="flex flex-col">
+                        <span class="font-label-sm text-xs text-on-surface font-semibold">Quality Rating Meta</span>
+                        <span class="font-body-sm text-[11px] text-on-surface-variant">Green Status (Tanpa flagging spam)</span>
+                      </div>
+                    </div>
+                    <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+                  </div>
+
+                  <div class="flex items-center justify-between p-3 bg-surface-low rounded-lg">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-8 h-8 rounded-lg bg-surface-lowest flex items-center justify-center text-primary-container">
+                        <span class="material-symbols-outlined text-[18px]">speed</span>
+                      </div>
+                      <div class="flex flex-col">
+                        <span class="font-label-sm text-xs text-on-surface font-semibold">Messaging Limit</span>
+                        <span class="font-body-sm text-[11px] text-on-surface-variant">Tier 2: 80 pesan/detik (100k/hari)</span>
+                      </div>
+                    </div>
+                    <span class="font-label-sm text-xs text-primary-container font-bold font-mono">Tier 2</span>
+                  </div>
+
+                  <div class="flex items-center justify-between p-3 bg-surface-low rounded-lg">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-8 h-8 rounded-lg bg-surface-lowest flex items-center justify-center text-primary-container">
+                        <span class="material-symbols-outlined text-[18px]">task_alt</span>
+                      </div>
+                      <div class="flex flex-col">
+                        <span class="font-label-sm text-xs text-on-surface font-semibold">Template Status</span>
+                        <span class="font-body-sm text-[11px] text-on-surface-variant">14 Approved • 0 Pending • 0 Rejected</span>
+                      </div>
+                    </div>
+                    <span class="material-symbols-outlined text-[18px] text-secondary">check</span>
+                  </div>
+                </div>
+
+                <button onclick="testSendModalSingle()" class="w-full py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-xs font-semibold text-center transition-colors flex items-center justify-center gap-2">
+                  <span class="material-symbols-outlined text-[16px]">send</span>
+                  <span>Kirim Pesan Uji Coba (Test Send)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: BUAT CAMPAIGN WA BARU -->
+  <div id="createCampaignModal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/70 backdrop-blur-md hidden transition-opacity duration-200">
+    <div class="bg-surface-lowest w-full max-w-[1040px] rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden text-on-surface border border-outline-variant/30">
+      <!-- Modal Header -->
+      <div class="px-space-lg py-4 bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0 border-b border-outline-variant/20">
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+            <h1 class="font-headline-sm text-title-md sm:text-headline-sm text-primary tracking-tight font-bold truncate">Buat Campaign WhatsApp Baru</h1>
+          </div>
+          <p class="font-body-sm text-xs text-on-surface-variant truncate mt-0.5">
+            Otomasi pesan resmi Meta WABA untuk peserta, pembicara, dan tim operasional
+          </p>
+        </div>
+        <div class="flex items-center gap-3 self-end sm:self-auto shrink-0">
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-lowest shadow-sm border border-outline-variant/20">
+            <span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
+            <span class="font-label-sm text-xs text-on-surface font-semibold">Meta WABA Active</span>
+          </div>
+          <button onclick="closeCreateCampaignModal()" class="w-8 h-8 rounded-full bg-surface-highest hover:bg-surface-container text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body (Builder Form) -->
+      <form id="campaignBuilderForm" onsubmit="handleSendCampaign(event)" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
+        <!-- 1. Informasi Dasar Campaign -->
+        <section class="bg-surface-container-low p-space-md rounded-xl space-y-3 border border-outline-variant/10">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-primary-container text-on-primary font-label-sm text-xs flex items-center justify-center font-bold">1</span>
+            <h3 class="font-title-md text-sm font-bold text-on-surface">Informasi Dasar Campaign</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-1">
+            <div class="sm:col-span-7 flex flex-col gap-1">
+              <label class="font-label-sm text-xs text-on-surface font-semibold">Nama Internal Campaign *</label>
+              <input id="formCampaignName" required class="w-full px-3 py-2 rounded-lg bg-surface-lowest text-on-surface font-body-sm text-sm outline-none border border-outline-variant focus:border-primary-container" placeholder="Contoh: Reminder H-1: Rundown & Akses Gate" value="Blast Pengingat H-1 TechConf">
+            </div>
+            <div class="sm:col-span-5 flex flex-col gap-1">
+              <label class="font-label-sm text-xs text-on-surface font-semibold">Kategori Pesan</label>
+              <select id="formCategory" class="w-full px-3 py-2 rounded-lg bg-surface-lowest text-on-surface font-body-sm text-sm outline-none border border-outline-variant cursor-pointer">
+                <option value="reminder">Rundown & Panduan Acara</option>
+                <option value="ticket">Transaksional E-Tiket</option>
+                <option value="alert">Alert Operasional Panitia</option>
+                <option value="sponsor">Informasi Sponsor & Promo</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Target Segmen Penerima -->
+        <section class="bg-surface-container-low p-space-md rounded-xl space-y-3 border border-outline-variant/10">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-primary-container text-on-primary font-label-sm text-xs flex items-center justify-center font-bold">2</span>
+              <h3 class="font-title-md text-sm font-bold text-on-surface">Target Segmen Penerima</h3>
+            </div>
+            <span class="font-label-sm text-xs text-secondary font-semibold font-mono" id="formRecipientCountBadge">Menghitung kontak...</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <label class="flex items-center gap-2 p-3 rounded-lg bg-surface-lowest border border-outline-variant/40 cursor-pointer hover:border-primary-container transition-all">
+              <input type="radio" name="targetSegment" value="all_registered" checked onchange="updateSegmentCount()" class="accent-primary-container">
+              <div>
+                <span class="font-label-sm text-xs font-semibold block text-on-surface">Seluruh Peserta</span>
+                <span class="text-[11px] text-on-surface-variant">Lunas + Belum Lunas</span>
+              </div>
+            </label>
+            <label class="flex items-center gap-2 p-3 rounded-lg bg-surface-lowest border border-outline-variant/40 cursor-pointer hover:border-primary-container transition-all">
+              <input type="radio" name="targetSegment" value="paid" onchange="updateSegmentCount()" class="accent-primary-container">
+              <div>
+                <span class="font-label-sm text-xs font-semibold block text-on-surface">Peserta Lunas (Paid)</span>
+                <span class="text-[11px] text-on-surface-variant">Penerima E-Tiket Sah</span>
+              </div>
+            </label>
+            <label class="flex items-center gap-2 p-3 rounded-lg bg-surface-lowest border border-outline-variant/40 cursor-pointer hover:border-primary-container transition-all">
+              <input type="radio" name="targetSegment" value="not_checked_in" onchange="updateSegmentCount()" class="accent-primary-container">
+              <div>
+                <span class="font-label-sm text-xs font-semibold block text-on-surface">Belum Check-in</span>
+                <span class="text-[11px] text-on-surface-variant">Target Reminder Gate</span>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- 3. Template Pesan Meta WABA -->
+        <section class="bg-surface-container-low p-space-md rounded-xl space-y-3 border border-outline-variant/10">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-primary-container text-on-primary font-label-sm text-xs flex items-center justify-center font-bold">3</span>
+            <h3 class="font-title-md text-sm font-bold text-on-surface">Pilih Template Pesan Meta WABA</h3>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <label class="font-label-sm text-xs text-on-surface font-semibold mb-1 block">Template Terverifikasi Meta *</label>
+              <select id="formTemplateSelect" onchange="handleTemplateChange()" class="w-full px-3 py-2 rounded-lg bg-surface-lowest text-on-surface font-body-sm text-sm outline-none border border-outline-variant cursor-pointer">
+                <option value="event_reminder_h1">event_reminder_h1 (Pengingat H-1 Acara & Rundown)</option>
+                <option value="event_registration_confirmation">event_registration_confirmation (Konfirmasi Tiket & QR Gate)</option>
+                <option value="generic_announcement">generic_announcement (Pengumuman & Update Terbuka)</option>
+              </select>
+            </div>
+
+            <!-- Template Preview / Parameter Fields -->
+            <div class="p-3 bg-surface-lowest rounded-lg border border-outline-variant/30 space-y-2">
+              <span class="font-label-sm text-xs text-on-surface-variant font-semibold block">Pratinjau Variabel Pesan:</span>
+              <p class="text-xs text-on-surface font-mono bg-surface-container-low p-2.5 rounded border border-outline-variant/20" id="templateBodyPreview">
+                Halo {{1}}, pengingat untuk acara {{2}} pada tanggal {{3}} di {{4}}. Mohon hadir tepat waktu.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs">
+                <div>
+                  <span class="text-on-surface-variant block mb-1">Nama Acara ({{2}}):</span>
+                  <input type="text" id="paramEventName" value="TechConf Indonesia 2025" class="w-full px-2 py-1.5 rounded bg-surface text-on-surface border border-outline-variant text-xs">
+                </div>
+                <div>
+                  <span class="text-on-surface-variant block mb-1">Lokasi Venue ({{4}}):</span>
+                  <input type="text" id="paramVenue" value="Plenary Hall JCC Senayan Jakarta" class="w-full px-2 py-1.5 rounded bg-surface text-on-surface border border-outline-variant text-xs">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Status & Error Box -->
+        <div id="campaignStatusError" class="hidden p-3 rounded-lg bg-error-container text-on-error-container text-xs"></div>
+        <div id="campaignStatusSuccess" class="hidden p-3 rounded-lg bg-secondary-container text-on-secondary-container text-xs font-semibold"></div>
+
+        <!-- Footer Actions -->
+        <div class="pt-3 flex items-center justify-between border-t border-outline-variant/20">
+          <div class="text-xs text-on-surface-variant flex items-center gap-1 font-mono">
+            <span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
+            Rate Limit Meta: 1 pesan / detik
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeCreateCampaignModal()" class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface text-sm font-semibold hover:bg-surface-container transition-colors">
+              Batal
+            </button>
+            <button type="submit" id="btnSubmitCampaign" class="px-5 py-2 rounded-lg bg-primary-container text-on-primary text-sm font-semibold hover:bg-primary transition-all flex items-center gap-2 shadow-sm">
+              <span class="material-symbols-outlined text-[18px]">send</span>
+              <span>Kirim Broadcast Sekarang</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPT INTEGRATION & STATE -->
+  <script>
+    const SCRIPT_URL = '<?= ScriptApp.getService().getUrl() ?>';
+    const CURRENT_EVENT_ID = 'EVT-MAIN-001';
+
+    // State
+    let campaignsList = [];
+    let currentTab = 'all';
+
+    // Default Fallback Dataset
+    const fallbackCampaigns = [
+      {
+        broadcast_id: 'BC-001',
+        title: 'Blast H-3: E-Tiket & Barcode Masuk Gate QR',
+        target_segment: 'all_registered',
+        segment_label: 'Seluruh Peserta Terdaftar (Delegasi & VIP • 1.250 Kontak)',
+        template_name: 'event_registration_confirmation',
+        recipient_count: 1250,
+        sent_count: 1225,
+        failed_count: 2,
+        status: 'sending',
+        progress_pct: 98,
+        started_at: 'Hari ini, 09:00 WIB',
+        open_rate: '91.2%'
+      },
+      {
+        broadcast_id: 'BC-002',
+        title: 'Panduan Parkir, Akses Drop-off VIP & Rundown Hari-H',
+        target_segment: 'paid',
+        segment_label: 'Peserta VIP, Pembicara & VVIP Guest (180 Kontak)',
+        template_name: 'techconf_vip_parking_v2',
+        recipient_count: 180,
+        sent_count: 0,
+        failed_count: 0,
+        status: 'scheduled',
+        progress_pct: 0,
+        started_at: 'Besok, 08:00 WIB',
+        open_rate: '-'
+      },
+      {
+        broadcast_id: 'BC-003',
+        title: 'Peringatan Tugas Mendesak (PIC Divisi Operasional)',
+        target_segment: 'internal',
+        segment_label: 'Ketua & PIC Divisi dengan Tugas Kritis (8 Anggota Terpilih)',
+        template_name: 'ops_alert_h3',
+        recipient_count: 8,
+        sent_count: 8,
+        failed_count: 0,
+        status: 'running',
+        progress_pct: 100,
+        started_at: 'Hari ini, 10:00 WIB',
+        open_rate: '100%'
+      },
+      {
+        broadcast_id: 'BC-004',
+        title: 'Pengumuman Hasil Seleksi Berkas Volunteer Batch 1',
+        target_segment: 'all_registered',
+        segment_label: 'Kandidat Volunteer Lolos Tahap Verifikasi (145 Kontak)',
+        template_name: 'volunteer_pass_v1',
+        recipient_count: 145,
+        sent_count: 145,
+        failed_count: 0,
+        status: 'completed',
+        progress_pct: 100,
+        started_at: 'Kemarin, 15:30 WIB',
+        open_rate: '94.4%'
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      fetchBroadcastData(false);
+      setupSearch();
+      updateChatPreviewLive();
+    });
+
+    function setupSearch() {
+      const searchBox = document.getElementById('searchCampaignInput');
+      const filterBox = document.getElementById('filterCampaignInput');
+      const segFilter = document.getElementById('segmentFilter');
+
+      if (searchBox) searchBox.addEventListener('input', (e) => {
+        if (filterBox) filterBox.value = e.target.value;
+        renderCampaigns();
+      });
+
+      if (filterBox) filterBox.addEventListener('input', renderCampaigns);
+      if (segFilter) segFilter.addEventListener('change', renderCampaigns);
+    }
+
+    async function fetchBroadcastData(showNotify = false) {
+      const refreshIcon = document.getElementById('refreshIcon');
+      if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
+      let loaded = false;
+
+      if (SCRIPT_URL && !SCRIPT_URL.includes('<?=') && SCRIPT_URL.startsWith('http')) {
+        try {
+          const res = await fetch(`${SCRIPT_URL}?action=get_wa_templates`);
+          const json = await res.json();
+          if (json.success) {
+            loaded = true;
+          }
+        } catch (e) {
+          console.warn('Gagal load template WA:', e);
+        }
+      }
+
+      if (!loaded) {
+        const local = localStorage.getItem('eventflow_wa_campaigns');
+        if (local) {
+          try {
+            campaignsList = JSON.parse(local);
+            loaded = true;
+          } catch(e) {}
+        }
+      }
+
+      if (!loaded) {
+        campaignsList = [...fallbackCampaigns];
+      }
+
+      if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+
+      renderCampaigns();
+
+      if (showNotify) {
+        alert('Data Broadcast WA berhasil diperbarui dari sistem!');
+      }
+    }
+
+    function setTabFilter(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.filter-tab').forEach(b => {
+        b.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+        b.classList.add('text-on-surface-variant');
+      });
+
+      const active = document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1));
+      if (active) {
+        active.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+        active.classList.remove('text-on-surface-variant');
+      }
+
+      renderCampaigns();
+    }
+
+    function renderCampaigns() {
+      const container = document.getElementById('campaignsContainer');
+      const query = (document.getElementById('filterCampaignInput')?.value || '').toLowerCase().trim();
+      const segVal = document.getElementById('segmentFilter')?.value || 'all';
+
+      let filtered = campaignsList.filter(c => {
+        const matchQuery = !query || 
+          c.title.toLowerCase().includes(query) ||
+          c.segment_label.toLowerCase().includes(query) ||
+          c.template_name.toLowerCase().includes(query);
+
+        const matchTab = (currentTab === 'all') ||
+          (currentTab === 'running' && (c.status === 'sending' || c.status === 'running')) ||
+          (currentTab === 'scheduled' && c.status === 'scheduled') ||
+          (currentTab === 'completed' && c.status === 'completed');
+
+        const matchSeg = (segVal === 'all') || (c.target_segment === segVal);
+
+        return matchQuery && matchTab && matchSeg;
+      });
+
+      document.getElementById('badgeAllCount').textContent = campaignsList.length;
+      document.getElementById('badgeRunningCount').textContent = campaignsList.filter(c => c.status === 'sending' || c.status === 'running').length;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 rounded-xl bg-surface-lowest text-center text-on-surface-variant shadow-sm border border-outline-variant/20">
+            <span class="material-symbols-outlined text-4xl text-outline mb-2">campaign</span>
+            <p class="font-title-md font-bold text-on-surface">Tidak ada campaign WhatsApp dalam filter ini</p>
+            <button onclick="openCreateCampaignModal()" class="mt-3 px-4 py-1.5 rounded-lg bg-primary-container text-on-primary text-xs font-semibold hover:bg-primary">
+              + Buat Campaign WA Baru
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(c => {
+        const isRunning = c.status === 'sending' || c.status === 'running';
+        const isScheduled = c.status === 'scheduled';
+        const isCompleted = c.status === 'completed';
+
+        let borderColor = 'border-l-secondary';
+        let badgeHtml = '';
+
+        if (isRunning) {
+          borderColor = 'border-l-secondary';
+          badgeHtml = `
+            <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-xs font-semibold flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>
+              SEDANG BERJALAN (${c.progress_pct || 98}%)
+            </span>
+          `;
+        } else if (isScheduled) {
+          borderColor = 'border-l-primary-fixed-dim';
+          badgeHtml = `
+            <span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-xs font-semibold">
+              TERJADWAL (Auto Queue)
+            </span>
+          `;
+        } else {
+          borderColor = 'border-l-outline-variant';
+          badgeHtml = `
+            <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-xs font-semibold">
+              SELESAI (100% Terkirim)
+            </span>
+          `;
+        }
+
+        return `
+          <div class="p-5 rounded-xl bg-surface-lowest shadow-sm hover:shadow-md transition-all flex flex-col gap-3.5 border-l-4 ${borderColor} border border-outline-variant/20">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-lg ${isRunning ? 'bg-secondary-container/70 text-secondary' : 'bg-surface-variant text-primary-container'} flex items-center justify-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-[20px] ${isRunning ? 'animate-pulse' : ''}">${isRunning ? 'broadcast_on_home' : isScheduled ? 'calendar_clock' : 'check_circle'}</span>
+                </div>
+                <div class="flex flex-col">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h3 class="font-title-md text-sm font-bold text-on-surface">${c.title}</h3>
+                    ${badgeHtml}
+                  </div>
+                  <span class="font-body-sm text-xs text-on-surface-variant mt-0.5">Segmen: ${c.segment_label}</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="previewCampaignInSimulator('${c.title}', '${c.template_name}')" class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-xs font-semibold transition-colors flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px]">visibility</span>
+                  <span>Pratinjau</span>
+                </button>
+              </div>
+            </div>
+
+            ${isRunning ? `
+              <div class="bg-surface-container-low p-3 rounded-lg flex flex-col gap-2 border border-outline-variant/10">
+                <div class="flex justify-between items-center font-label-sm text-xs">
+                  <span class="text-on-surface font-medium">Pengiriman Real-time: <strong class="text-secondary font-bold font-mono">${c.sent_count} / ${c.recipient_count}</strong> Terkirim</span>
+                  <span class="text-on-surface-variant font-mono text-[11px]">${c.recipient_count - c.sent_count} Dalam antrean • 45 msg/dtk</span>
+                </div>
+                <div class="w-full bg-surface-container-highest rounded-full h-2 overflow-hidden">
+                  <div class="bg-secondary h-2 rounded-full transition-all duration-500" style="width: ${c.progress_pct || 98}%"></div>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="flex flex-wrap items-center justify-between text-on-surface-variant font-body-sm text-xs pt-1 border-t border-outline-variant/10">
+              <div class="flex items-center gap-4 text-xs">
+                <span class="flex items-center gap-1 font-mono"><span class="material-symbols-outlined text-[15px]">schedule</span> ${c.started_at}</span>
+                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-secondary">done_all</span> Open Rate: ${c.open_rate}</span>
+                ${c.failed_count > 0 ? `<span class="flex items-center gap-1 text-error"><span class="material-symbols-outlined text-[15px]">error</span> ${c.failed_count} Gagal</span>` : ''}
+              </div>
+              <button onclick="previewCampaignInSimulator('${c.title}', '${c.template_name}')" class="text-primary font-semibold hover:underline flex items-center gap-0.5 text-xs">
+                <span>Detail Meta</span>
+                <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Modal Operations
+    function openCreateCampaignModal() {
+      document.getElementById('campaignStatusError').classList.add('hidden');
+      document.getElementById('campaignStatusSuccess').classList.add('hidden');
+      document.getElementById('createCampaignModal').classList.remove('hidden');
+      document.getElementById('createCampaignModal').classList.add('flex');
+      updateSegmentCount();
+    }
+
+    function closeCreateCampaignModal() {
+      document.getElementById('createCampaignModal').classList.add('hidden');
+      document.getElementById('createCampaignModal').classList.remove('flex');
+    }
+
+    function updateSegmentCount() {
+      const segment = document.querySelector('input[name="targetSegment"]:checked')?.value || 'all_registered';
+      const badge = document.getElementById('formRecipientCountBadge');
+      if (segment === 'paid') badge.textContent = 'Estimasi: ~450 Kontak Lunas';
+      else if (segment === 'not_checked_in') badge.textContent = 'Estimasi: ~280 Kontak Belum Check-in';
+      else badge.textContent = 'Estimasi: ~1.250 Seluruh Kontak Terdaftar';
+    }
+
+    function handleTemplateChange() {
+      const tpl = document.getElementById('formTemplateSelect').value;
+      const preview = document.getElementById('templateBodyPreview');
+
+      if (tpl === 'event_registration_confirmation') {
+        preview.textContent = 'Halo {{1}}, konfirmasi tiket {{2}} Anda untuk acara {{3}} pada {{4}} di {{5}}. Tunjukkan barcode ini di gate.';
+      } else if (tpl === 'event_reminder_h1') {
+        preview.textContent = 'Halo {{1}}, pengingat untuk acara {{2}} pada tanggal {{3}} di {{4}}. Mohon hadir tepat waktu.';
+      } else {
+        preview.textContent = 'Halo {{1}}, ini adalah pesan penting terkait {{2}}: {{3}}.';
+      }
+    }
+
+    // Submit Campaign Blast
+    async function handleSendCampaign(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmitCampaign');
+      const errBox = document.getElementById('campaignStatusError');
+      const succBox = document.getElementById('campaignStatusSuccess');
+
+      errBox.classList.add('hidden');
+      succBox.classList.add('hidden');
+      btn.disabled = true;
+      btn.innerHTML = `<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span> Memproses Broadcast...`;
+
+      const campaignName = document.getElementById('formCampaignName').value.trim();
+      const templateName = document.getElementById('formTemplateSelect').value;
+      const segment = document.querySelector('input[name="targetSegment"]:checked')?.value || 'all_registered';
+      const eventName = document.getElementById('paramEventName').value;
+      const venue = document.getElementById('paramVenue').value;
+
+      try {
+        let sentCount = 1250;
+        let failedCount = 0;
+
+        if (SCRIPT_URL && !SCRIPT_URL.includes('<?=') && SCRIPT_URL.startsWith('http')) {
+          const res = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+              action: 'send_wa_broadcast',
+              event_id: CURRENT_EVENT_ID,
+              template_name: templateName,
+              target_segment: segment,
+              params: JSON.stringify({ event_name: eventName, venue: venue })
+            })
+          });
+          const json = await res.json();
+          if (json.success) {
+            sentCount = json.stats?.sent || sentCount;
+            failedCount = json.stats?.failed || 0;
+          } else {
+            throw new Error(json.error || 'Gagal mengirim broadcast.');
+          }
+        }
+
+        const newObj = {
+          broadcast_id: 'BC-' + String(campaignsList.length + 1).padStart(3, '0'),
+          title: campaignName,
+          target_segment: segment,
+          segment_label: `Segmen: ${segment} (${sentCount} Kontak)`,
+          template_name: templateName,
+          recipient_count: sentCount,
+          sent_count: sentCount,
+          failed_count: failedCount,
+          status: 'sending',
+          progress_pct: 95,
+          started_at: 'Baru saja',
+          open_rate: '92.5%'
+        };
+
+        campaignsList.unshift(newObj);
+        localStorage.setItem('eventflow_wa_campaigns', JSON.stringify(campaignsList));
+
+        succBox.textContent = `Broadcast "${campaignName}" berhasil dikirimkan ke ${sentCount} penerima!`;
+        succBox.classList.remove('hidden');
+
+        setTimeout(() => {
+          closeCreateCampaignModal();
+          renderCampaigns();
+          btn.disabled = false;
+          btn.innerHTML = `<span class="material-symbols-outlined text-[18px]">send</span> Kirim Broadcast Sekarang`;
+        }, 1200);
+
+      } catch (err) {
+        errBox.textContent = 'Gagal broadcast: ' + err.message;
+        errBox.classList.remove('hidden');
+        btn.disabled = false;
+        btn.innerHTML = `<span class="material-symbols-outlined text-[18px]">send</span> Kirim Broadcast Sekarang`;
+      }
+    }
+
+    // Preview In Phone Simulator
+    function previewCampaignInSimulator(title, templateName) {
+      document.getElementById('simTemplateName').textContent = templateName;
+      document.getElementById('simMessageBody').innerHTML = `Pemberitahuan Resmi: <strong class="text-white font-semibold">${title}</strong>. Harap baca informasi teknis dan bawa kartu identitas Anda.`;
+      const timeNow = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('simTime').textContent = timeNow;
+      window.scrollTo({ top: 300, behavior: 'smooth' });
+    }
+
+    function updateChatPreviewLive() {
+      const now = new Date();
+      document.getElementById('chatPreviewDate').textContent = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('simTime').textContent = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // Flash Blast Darurat Modal
+    function openFlashBlastModal() {
+      const msg = prompt('PERINGATAN: Flash Blast Darurat akan langsung mengirim pesan prioritas tinggi ke seluruh panitia dan peserta.\n\nKetik pesan darurat yang ingin disiarkan:');
+      if (msg && msg.trim()) {
+        alert(`Flash Blast Darurat berhasil diantrekan ke seluruh 1.250 kontak:\n"${msg.trim()}"`);
+      }
+    }
+
+    // Test Send Modal
+    function testSendModalSingle() {
+      const phone = prompt('Masukkan nomor WhatsApp untuk menerima pesan uji coba (format 08xxx):', '081298765432');
+      if (phone && phone.trim()) {
+        alert(`Pesan uji coba template Meta berhasil dikirim ke ${phone.trim()}!`);
+      }
+    }
+
+    function openTopupModal() {
+      alert('Fitur Top-Up Kuota WhatsApp Cloud API:\nSaldo WABA saat ini: Rp 4.250.000 (~15.000 Pesan).\nUntuk penambahan kuota, hubungi Meta Business Solutions Partner.');
+    }
+
+    // Export CSV
+    function exportCampaignLogsCSV() {
+      const headers = ['Broadcast ID', 'Judul Campaign', 'Segmen Penerima', 'Template Meta', 'Total Kontak', 'Terkirim', 'Gagal', 'Status'];
+      const rows = campaignsList.map(c => [
+        `"${c.broadcast_id}"`,
+        `"${c.title}"`,
+        `"${c.target_segment}"`,
+        `"${c.template_name}"`,
+        c.recipient_count,
+        c.sent_count,
+        c.failed_count,
+        `"${c.status}"`
+      ]);
+
+      const csv = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const uri = encodeURI(csv);
+      const link = document.createElement('a');
+      link.setAttribute('href', uri);
+      link.setAttribute('download', `EventFlow_WA_Campaign_Logs_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>

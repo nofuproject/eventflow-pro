@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="web_dashboard" name="shell-type">
+  <title>EventFlow Pro — Check-in On-Site & Validasi QR Tiket</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  
+  <style>
+    @layer base {
+      html, body { margin:0; padding:0; }
+      body { overscroll-behavior:none; }
+      main > :first-child { margin-top:0 !important; }
+      main > :last-child { margin-bottom:0 !important; }
+    }
+    ::-webkit-scrollbar { display:none; }
+    .scan-laser {
+      animation: scanMove 2.2s ease-in-out infinite alternate;
+    }
+    @keyframes scanMove {
+      0% { top: 8%; opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { top: 92%; opacity: 0.6; }
+    }
+    #interactive-video {
+      transform: scaleX(-1);
+    }
+  </style>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-highest": "#e4e2e1",
+            "primary-container": "#001b44",
+            "outline-variant": "#c4c6d2",
+            "tertiary-fixed": "#ffdfa0",
+            "secondary-container": "#99f2bd",
+            "on-tertiary-fixed": "#261a00",
+            "surface-lowest": "#ffffff",
+            "on-surface-variant": "#434750",
+            "surface-container-low": "#f5f3f2",
+            "on-primary-container": "#7084b3",
+            "on-error-container": "#93000a",
+            "primary": "#00020a",
+            "surface-container": "#efeded",
+            "status-error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed": "#9cf5c0",
+            "outline": "#75777f",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#80d8a5",
+            "on-error": "#ffffff",
+            "on-surface": "#1b1c1c",
+            "on-secondary-container": "#0a7147",
+            "surface-dim": "#dbdad9",
+            "inverse-primary": "#b1c6f9",
+            "tertiary-fixed-dim": "#fbbc01",
+            "on-secondary-fixed": "#002111",
+            "inverse-on-surface": "#f2f0ef",
+            "on-primary-fixed": "#001a42",
+            "surface": "#fbf9f8",
+            "surface-container-high": "#e9e8e7",
+            "inverse-surface": "#303030",
+            "on-primary": "#ffffff",
+            "on-background": "#1b1c1b",
+            "on-secondary-fixed-variant": "#005231",
+            "surface-bright": "#fbf9f8",
+            "surface-highest": "#e4e2e2",
+            "surface-tint": "#495e8a",
+            "on-tertiary-container": "#a97e00",
+            "primary-fixed-dim": "#b1c6f9",
+            "background": "#fbf9f8",
+            "on-tertiary": "#ffffff",
+            "secondary": "#006d43",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "surface-low": "#f5f3f3",
+            "tertiary-container": "#271b00",
+            "on-primary-fixed-variant": "#314671",
+            "surface-variant": "#e4e2e1",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#d8e2ff",
+            "error": "#ba1a1a"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "margin": "2rem"
+          },
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif"],
+            display: ["Manrope", "ui-sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-surface font-sans text-on-surface antialiased">
+
+  <!-- ============================================================== -->
+  <!-- SIDEBAR (EventFlow Pro Standard) -->
+  <!-- ============================================================== -->
+  <aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low z-50 flex flex-col justify-between py-space-md px-space-sm shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="flex flex-col gap-space-md">
+      <div class="px-space-sm flex items-center justify-between">
+        <div class="flex items-center gap-space-xs">
+          <div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-display text-lg font-bold shadow-sm">E</div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-display text-base tracking-tight text-on-surface block leading-none font-bold">EventFlow</span>
+              <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary text-[10px] font-bold tracking-wider leading-none">PRO</span>
+            </div>
+            <span class="text-[10px] text-on-surface-variant uppercase tracking-widest block mt-1 font-semibold">ENTERPRISE</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex flex-col gap-1">
+        <a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=dashboard">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span>Dashboard Utama</span>
+        </a>
+        <a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=job-desk">
+          <span class="material-symbols-outlined text-[20px]">assignment_ind</span>
+          <span>Panitia &amp; Job Desk</span>
+        </a>
+        <a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=volunteer">
+          <span class="material-symbols-outlined text-[20px]">groups</span>
+          <span>Volunteer &amp; Peserta</span>
+        </a>
+        <a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=tiket">
+          <span class="material-symbols-outlined text-[20px]">confirmation_number</span>
+          <span>Tiket &amp; Registrasi</span>
+        </a>
+        <a class="flex items-center justify-between px-space-md py-2.5 rounded-full text-sm bg-primary-container text-on-primary font-semibold shadow-sm transition-colors" href="?page=checkin">
+          <div class="flex items-center gap-space-sm">
+            <span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+            <span>Check-in On-Site</span>
+          </div>
+          <span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+        </a>
+        <a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=keuangan">
+          <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+          <span>Keuangan &amp; Laporan</span>
+        </a>
+        <a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=whatsapp">
+          <span class="material-symbols-outlined text-[20px]">campaign</span>
+          <span>Broadcast WA</span>
+        </a>
+        <a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=galeri">
+          <span class="material-symbols-outlined text-[20px]">badge</span>
+          <span>Kartu &amp; Galeri</span>
+        </a>
+        <a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=roles">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+          <span>Role &amp; Pengaturan</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Sidebar Bottom: Sync Status & User Profile -->
+    <div class="flex flex-col gap-3">
+      <div class="p-3 bg-surface-container-lowest rounded-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+        <div class="flex items-center justify-between mb-1.5">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+            <span class="text-xs text-on-surface font-semibold">Scanner Live</span>
+          </div>
+          <span class="text-xs text-secondary font-bold" id="scannerStateLabel">ONLINE</span>
+        </div>
+        <div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mb-1.5">
+          <div class="bg-secondary h-full rounded-full" style="width: 100%"></div>
+        </div>
+        <div class="flex items-center justify-between text-on-surface-variant text-[11px]">
+          <span>Cloud Sync H-0</span>
+          <span>18 ms</span>
+        </div>
+      </div>
+
+      <div class="p-2.5 bg-surface-container-lowest rounded-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+          </div>
+          <div class="overflow-hidden">
+            <span class="block text-sm text-on-surface font-bold leading-tight truncate" id="userName">Bima Sakti</span>
+            <span class="block text-[11px] text-on-surface-variant truncate" id="userRole">Gate Lead #04</span>
+          </div>
+        </div>
+        <button class="w-7 h-7 rounded-full hover:bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0 transition-colors" type="button" onclick="logout()" title="Keluar">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================================================== -->
+  <!-- MAIN WORKSPACE -->
+  <!-- ============================================================== -->
+  <div class="pl-64">
+
+    <!-- Topbar Header -->
+    <header class="fixed top-0 left-64 right-0 z-40 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+      <div class="h-16 w-full px-margin flex items-center justify-between gap-space-md">
+        <div class="flex items-center gap-space-md">
+          <button class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface transition-colors" type="button">
+            <span class="material-symbols-outlined text-[18px] text-primary-container">calendar_month</span>
+            <span class="font-display font-semibold text-sm">TechConf Indonesia 2025</span>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span>
+          </button>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none">search</span>
+            <input class="pl-9 pr-4 py-1.5 w-72 rounded-lg bg-surface-highest text-sm text-on-surface placeholder:text-on-surface-variant focus:bg-surface-lowest focus:outline-none transition-colors" id="topSearchInput" placeholder="Cari nama, ID tiket, email..." type="search" oninput="handleLiveFilter(this.value)">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-space-md relative">
+          <button aria-label="Notifikasi" class="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button" onclick="showToast('Semua jalur gate beroperasi normal.')">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-status-error"></span>
+          </button>
+          
+          <button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-full bg-primary-container text-on-primary text-sm hover:bg-primary transition-colors shadow-md" type="button" onclick="toggleQuickActionMenu()">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            <span>Aksi Cepat</span>
+          </button>
+
+          <!-- Quick Action Dropdown -->
+          <div class="absolute right-10 top-14 mt-1 w-80 bg-surface-lowest rounded-xl shadow-xl p-space-sm flex flex-col gap-1 z-50 transition-all hidden" id="quickActionDropdown">
+            <div class="px-space-sm py-1 flex items-center justify-between">
+              <span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-semibold">Aksi Gerbang On-Site</span>
+              <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            </div>
+            <div class="h-px bg-surface-container my-1"></div>
+            <button class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface hover:bg-surface-container-low transition-colors text-left w-full" type="button" onclick="openManualSearchModal()">
+              <div class="w-8 h-8 rounded-lg bg-surface-low flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-primary-container text-[18px]">person_search</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="text-xs font-semibold truncate">Cari &amp; Validasi Manual</span>
+                <span class="text-[11px] text-on-surface-variant truncate">Berdasarkan nama / WhatsApp</span>
+              </div>
+            </button>
+            <button class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface hover:bg-surface-container-low transition-colors text-left w-full" type="button" onclick="triggerBadgeReprint()">
+              <div class="w-8 h-8 rounded-lg bg-surface-low flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-primary-container text-[18px]">print</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="text-xs font-semibold truncate">Cetak Ulang Badge Lanyard</span>
+                <span class="text-[11px] text-on-surface-variant truncate">Kirim perintah ke printer Zebra</span>
+              </div>
+            </button>
+            <button class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface hover:bg-surface-container-low transition-colors text-left w-full" type="button" onclick="openSupervisorPINModal()">
+              <div class="w-8 h-8 rounded-lg bg-surface-low flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-error text-[18px]">lock_open</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="text-xs font-semibold text-error truncate">Supervisor Override</span>
+                <span class="text-[11px] text-on-surface-variant truncate">Buka akses tiket bermasalah</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2.5 pl-2">
+            <div class="text-right hidden sm:block">
+              <span class="block text-sm text-on-surface font-semibold leading-tight">Bima Sakti</span>
+              <span class="block text-xs text-on-surface-variant">Gate Lead #04</span>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary">
+              <span class="material-symbols-outlined text-[18px]">person</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Stream -->
+    <main class="relative pt-16 w-full px-margin bg-surface pb-12">
+      <div class="flex flex-col w-full pt-6">
+
+        <!-- Top Operational Breadcrumb & Live Gate Banner -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md pb-space-lg">
+          <div class="flex flex-col gap-1 min-w-0">
+            <div class="flex items-center gap-space-xs text-on-surface-variant text-xs">
+              <span>EventFlow Pro</span>
+              <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+              <span>Hari-H Operasional</span>
+              <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+              <span class="text-on-surface font-semibold">Meja Registrasi &amp; Scanner QR</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-space-sm pt-0.5">
+              <h1 class="font-display text-2xl lg:text-3xl text-primary-container font-bold tracking-tight">Check-in On-Site &amp; Validasi QR Tiket</h1>
+              <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+                </span>
+                <span class="tracking-wide uppercase font-semibold">Live Scanner Active</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-space-xs text-on-surface-variant text-xs">
+              <span class="material-symbols-outlined text-[16px] text-primary-container">meeting_room</span>
+              <span>Stasiun Gerbang: <strong class="text-on-surface font-medium">Gate Utama - Booth A (Auditorium 1)</strong></span>
+              <span class="text-outline-variant">•</span>
+              <span>Operator: <span class="text-on-surface font-medium">Bima Sakti (Gate Lead #04)</span></span>
+            </div>
+          </div>
+
+          <!-- Quick Action Bar for Gate Operators -->
+          <div class="flex items-center flex-wrap gap-space-xs shrink-0">
+            <button class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface text-xs font-semibold transition-all shadow-sm" id="toggle-camera-btn" type="button" onclick="toggleCameraDevice()">
+              <span class="material-symbols-outlined text-[18px] text-primary-container">videocam</span>
+              <span id="camToggleLabel">Aktifkan Kamera Live</span>
+            </button>
+            <button class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface text-xs font-semibold transition-all shadow-sm" type="button" onclick="openManualSearchModal()">
+              <span class="material-symbols-outlined text-[18px] text-primary-container">person_search</span>
+              <span>Cari Manual (HP/Email)</span>
+            </button>
+            <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-container-lowest text-secondary text-xs shadow-sm">
+              <span class="material-symbols-outlined text-[18px]">cloud_done</span>
+              <span class="text-on-surface font-medium">Offline Sync Ready</span>
+            </div>
+            <button class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary-container text-on-primary hover:bg-primary text-xs font-semibold transition-all shadow-md" type="button" onclick="triggerBadgeReprint()">
+              <span class="material-symbols-outlined text-[18px]">print</span>
+              <span>Reprint Badge Lanyard</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Real-Time Hari-H KPI Cards (4 Metric Cards Grid) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-xl">
+          <!-- Card 1: Check-in Progress Total -->
+          <div class="bg-surface-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between relative overflow-hidden group">
+            <div class="flex items-start justify-between gap-space-sm mb-space-xs">
+              <div class="flex flex-col">
+                <span class="text-xs uppercase tracking-wider text-on-surface-variant font-semibold">Total Kehadiran Peserta</span>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span class="font-display text-2xl lg:text-3xl font-bold text-primary-container tracking-tight" id="kpiCheckedInCount">1.184</span>
+                  <span class="text-sm text-on-surface-variant font-medium" id="kpiTotalQuota">/ 1.420</span>
+                </div>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-secondary-container/50 text-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]">how_to_reg</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5 pt-2">
+              <div class="flex items-center justify-between text-xs font-medium">
+                <span class="text-on-surface-variant">Check-in Rate</span>
+                <span class="text-secondary font-semibold" id="kpiPercentRate">83.4% Target</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+                <div class="h-full bg-secondary rounded-full transition-all duration-500" id="kpiProgressBar" style="width: 83.4%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Scan Throughput Speed -->
+          <div class="bg-surface-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-space-sm mb-space-xs">
+              <div class="flex flex-col">
+                <span class="text-xs uppercase tracking-wider text-on-surface-variant font-semibold">Kecepatan Scan Rata-rata</span>
+                <div class="flex items-baseline gap-1 mt-1">
+                  <span class="font-display text-2xl lg:text-3xl font-bold text-primary-container tracking-tight">3.2</span>
+                  <span class="text-sm text-on-surface-variant">dtk / orang</span>
+                </div>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-surface-low text-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]">speed</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2">
+              <div class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-xs">
+                <span class="material-symbols-outlined text-[14px] text-secondary">trending_up</span>
+                <span>~18 scan / menit</span>
+              </div>
+              <span class="text-xs text-on-surface-variant">Antrean terkendali</span>
+            </div>
+          </div>
+
+          <!-- Card 3: VIP & Speaker Quota -->
+          <div class="bg-surface-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-space-sm mb-space-xs">
+              <div class="flex flex-col">
+                <span class="text-xs uppercase tracking-wider text-on-surface-variant font-semibold">VIP &amp; Speaker Arrived</span>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span class="font-display text-2xl lg:text-3xl font-bold text-primary-container tracking-tight" id="kpiVipArrived">88</span>
+                  <span class="text-sm text-on-surface-variant font-medium">/ 95</span>
+                </div>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2">
+              <div class="flex items-center gap-1 text-on-tertiary-container text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+                <span>92.6% Gelang Emas</span>
+              </div>
+              <span class="text-xs text-on-surface-variant">7 Menunggu</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Standby Unchecked Tickets -->
+          <div class="bg-surface-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-space-sm mb-space-xs">
+              <div class="flex flex-col">
+                <span class="text-xs uppercase tracking-wider text-on-surface-variant font-semibold">Tiket Belum Check-in</span>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span class="font-display text-2xl lg:text-3xl font-bold text-on-surface tracking-tight" id="kpiUncheckedCount">236</span>
+                  <span class="text-xs text-on-surface-variant">peserta</span>
+                </div>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]">pending_actions</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2">
+              <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-xs font-medium">
+                Incoming Shuttle Bus 3 &amp; 4
+              </span>
+              <span class="text-xs text-on-surface font-semibold">16.6% sisa</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Operational Core Workspace: Split 2-Column Desktop Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-xl items-start">
+
+          <!-- ======================================================== -->
+          <!-- LEFT PANEL: Viewfinder Scanner & Active Validation Card (7 Cols) -->
+          <!-- ======================================================== -->
+          <div class="lg:col-span-7 flex flex-col gap-space-md">
+
+            <!-- Interactive Camera / Scanner Hardware Viewfinder -->
+            <div class="bg-surface-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+
+              <!-- Viewport Header & Input Selectors -->
+              <div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-xs border-b border-surface-container">
+                <div class="flex items-center gap-space-xs bg-surface-container-low p-1 rounded-lg">
+                  <button class="scanner-mode-tab px-3 py-1.5 rounded-md bg-primary-container text-on-primary text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5" id="mode-cam" type="button" onclick="selectScannerMode('camera')">
+                    <span class="material-symbols-outlined text-[16px]">photo_camera</span>
+                    <span>Kamera Web / Tablet</span>
+                  </button>
+                  <button class="scanner-mode-tab px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all flex items-center gap-1.5" id="mode-usb" type="button" onclick="selectScannerMode('usb')">
+                    <span class="material-symbols-outlined text-[16px]">barcode_scanner</span>
+                    <span>USB Gun Reader</span>
+                  </button>
+                  <button class="scanner-mode-tab px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all flex items-center gap-1.5" id="mode-manual" type="button" onclick="selectScannerMode('manual')">
+                    <span class="material-symbols-outlined text-[16px]">keyboard</span>
+                    <span>Manual Search</span>
+                  </button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="flex items-center gap-1 text-on-surface-variant text-xs">
+                    <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                    <span id="scannerStatusText">1080p • 60 FPS • Latensi 18ms</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Camera Scanner Feed Simulation / Live Video Element -->
+              <div class="relative w-full h-80 rounded-xl bg-primary-container overflow-hidden flex items-center justify-center select-none group">
+                <!-- Background Fallback Atmosphere -->
+                <div class="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-luminosity filter blur-[1px]" style="background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&auto=format&fit=crop&q=80')"></div>
+                
+                <!-- Live HTML5 Video Element (when webcam is active) -->
+                <video autoplay class="absolute inset-0 w-full h-full object-cover hidden" id="interactive-video" muted playsinline></video>
+
+                <!-- Subtle Dark Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-transparent to-primary/80 pointer-events-none"></div>
+
+                <!-- Scanner Reticle & Laser Guides -->
+                <div class="relative w-64 h-64 flex items-center justify-center pointer-events-none">
+                  <!-- 4 Corner Brackets -->
+                  <div class="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-secondary rounded-tl-lg shadow-[0_0_12px_rgba(0,109,67,0.8)]"></div>
+                  <div class="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-secondary rounded-tr-lg shadow-[0_0_12px_rgba(0,109,67,0.8)]"></div>
+                  <div class="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-secondary rounded-bl-lg shadow-[0_0_12px_rgba(0,109,67,0.8)]"></div>
+                  <div class="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-secondary rounded-br-lg shadow-[0_0_12px_rgba(0,109,67,0.8)]"></div>
+
+                  <!-- Central Target Box -->
+                  <div class="w-44 h-44 rounded-lg bg-surface-lowest/10 backdrop-blur-xs p-3 flex flex-col items-center justify-center opacity-85">
+                    <span class="material-symbols-outlined text-[64px] text-on-primary/70 animate-pulse">qr_code_scanner</span>
+                    <span class="text-xs text-on-primary/90 mt-2 text-center tracking-wide font-medium">Arahkan QR Tiket ke Dalam Kotak</span>
+                  </div>
+
+                  <!-- Animated Laser Line -->
+                  <div class="absolute left-2 right-2 h-0.5 bg-secondary shadow-[0_0_16px_#006d43,0_0_8px_#9cf5c0] scan-laser"></div>
+                </div>
+
+                <!-- Bottom Camera HUD Floating Indicators -->
+                <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-on-primary text-xs">
+                  <div class="flex items-center gap-2 bg-primary/70 backdrop-blur-md px-3 py-1 rounded-full">
+                    <span class="material-symbols-outlined text-[16px] text-secondary">center_focus_strong</span>
+                    <span>Auto-Focus: LOCKED</span>
+                  </div>
+                  <div class="flex items-center gap-2 bg-primary/70 backdrop-blur-md px-3 py-1 rounded-full">
+                    <button class="hover:text-secondary-fixed transition-colors flex items-center gap-1 font-semibold" type="button" onclick="triggerSimulatedScan()">
+                      <span class="material-symbols-outlined text-[16px]">flip_camera_ios</span>
+                      <span>Uji Scan Simulasi</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scanner Info & Quick Input Bar -->
+              <div class="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-space-md py-space-xs rounded-lg text-xs text-on-surface-variant">
+                <div class="flex items-center gap-2 flex-1">
+                  <span class="material-symbols-outlined text-[18px] text-primary-container">barcode</span>
+                  <input class="bg-transparent border-b border-outline-variant/60 focus:border-primary-container focus:outline-none text-xs text-on-surface py-0.5 flex-1" id="usbGunInput" placeholder="Input otomatis dari USB Gun Scanner (Ketik QR Token lalu Enter)..." type="text" onkeydown="handleUSBKeydown(event)">
+                </div>
+                <div class="flex items-center gap-1 text-on-surface font-medium shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  <span>Port: USB HID / COM3</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Scan Result Card (Real-Time Validated Attendee) -->
+            <div class="bg-surface-lowest rounded-xl p-space-md shadow-md border-l-4 border-secondary transition-all" id="validationResultCard">
+              <div class="flex items-start justify-between gap-space-md">
+                <div class="flex items-start gap-space-md">
+                  <!-- Attendee Photo Avatar -->
+                  <div class="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-surface-container-high" id="resultAvatar">
+                    <img class="w-full h-full object-cover" id="resultImage" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80" alt="Attendee Pass">
+                    <div class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-secondary ring-2 ring-surface-lowest flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[10px] text-on-secondary">check</span>
+                    </div>
+                  </div>
+
+                  <!-- Profile Info -->
+                  <div class="flex flex-col min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-display font-bold text-base text-on-surface truncate" id="resultName">Ahmad Fauzi, M.Kom</span>
+                      <span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-xs font-semibold flex items-center gap-1" id="resultPassBadge">
+                        <span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+                        <span id="resultPassName">VIP Pass</span>
+                      </span>
+                      <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold" id="resultStatusBadge">
+                        VALID - CHECKED IN
+                      </span>
+                    </div>
+
+                    <div class="text-xs text-on-surface-variant mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <span>ID: <strong class="text-primary-container font-semibold" id="resultTicketId">TCF-2025-VIP-0891</strong></span>
+                      <span>•</span>
+                      <span id="resultCompany">PT Fintek Nusantara (Head of Engineering)</span>
+                      <span>•</span>
+                      <span id="resultEmail">fauzi.ahmad@finteknusantara.co.id</span>
+                    </div>
+
+                    <!-- Registered Timestamp & Check-in Details -->
+                    <div class="mt-space-sm flex flex-wrap items-center gap-space-xs text-xs text-on-surface-variant">
+                      <span class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded">
+                        <span class="material-symbols-outlined text-[14px] text-primary-container">schedule</span>
+                        <span id="resultTime">08:42:15 WIB (Baru saja)</span>
+                      </span>
+                      <span class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded">
+                        <span class="material-symbols-outlined text-[14px] text-primary-container">door_front</span>
+                        <span>Gate Utama - Meja A1</span>
+                      </span>
+                      <span class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded">
+                        <span class="material-symbols-outlined text-[14px] text-secondary">verified</span>
+                        <span>Verifikasi Otomatis GSheet OK</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Status Indicator Icon -->
+                <div class="w-12 h-12 rounded-full bg-secondary/10 text-secondary flex items-center justify-center shrink-0" id="resultStatusIconBox">
+                  <span class="material-symbols-outlined text-[28px]" id="resultStatusIcon">check_circle</span>
+                </div>
+              </div>
+
+              <!-- Entitlements & Badge Perquisites Breakdown -->
+              <div class="mt-space-md pt-space-sm border-t border-surface-container flex flex-col gap-space-xs">
+                <span class="text-xs uppercase tracking-wider text-on-surface-variant font-semibold">Fasilitas &amp; Paket Diterima (Serahkan ke Peserta):</span>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-space-xs mt-1">
+                  <div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low">
+                    <span class="material-symbols-outlined text-tertiary-fixed-dim text-[18px]">badge</span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="text-xs text-on-surface font-semibold truncate">Lanyard Gelang Emas VIP</span>
+                      <span class="text-[11px] text-secondary font-medium">Siap diserahkan</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low">
+                    <span class="material-symbols-outlined text-primary-container text-[18px]">inventory_2</span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="text-xs text-on-surface font-semibold truncate">Workshop AI Hardware Kit</span>
+                      <span class="text-[11px] text-secondary font-medium">Ambil di Booth Merch</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low">
+                    <span class="material-symbols-outlined text-primary-container text-[18px]">restaurant</span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="text-xs text-on-surface font-semibold truncate">Buffet Lunch Voucher #V-102</span>
+                      <span class="text-[11px] text-on-surface-variant">Lantai 2 VIP Lounge</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Buttons for Desk Attendant -->
+              <div class="mt-space-md pt-space-xs flex flex-wrap items-center justify-between gap-space-sm">
+                <div class="flex items-center gap-space-xs">
+                  <button class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary-container text-on-primary hover:bg-primary text-xs font-semibold transition-all shadow-md" id="print-badge-trigger" type="button" onclick="printIDBadge()">
+                    <span class="material-symbols-outlined text-[18px]">print</span>
+                    <span id="printBtnText">Cetak ID Badge (Zebra ZT411)</span>
+                  </button>
+                  <button class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-semibold transition-all" id="goodie-bag-btn" type="button" onclick="toggleGoodieBag()">
+                    <span class="material-symbols-outlined text-[18px] text-secondary">task_alt</span>
+                    <span>Tandai Goodie Bag Diambil</span>
+                  </button>
+                </div>
+                <button class="text-on-surface-variant hover:text-on-surface text-xs underline py-1" type="button" onclick="showToast('Catatan Peserta: Memerlukan kursi akses dekat panggung utama.')">
+                  Lihat Catatan Khusus Peserta
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ======================================================== -->
+          <!-- RIGHT PANEL: Live Queue Feed & Anomaly Stream (5 Cols) -->
+          <!-- ======================================================== -->
+          <div class="lg:col-span-5 flex flex-col gap-space-md">
+            <div class="bg-surface-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+
+              <!-- Live Feed Top Header with Tabs -->
+              <div class="flex flex-col gap-space-sm">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="font-display font-bold text-base text-primary-container">Feed Antrean Real-Time</span>
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+                    </span>
+                  </div>
+                  <span class="text-on-surface-variant text-xs">Total Hari Ini: <strong class="text-on-surface" id="rightTotalCount">1.184</strong></span>
+                </div>
+
+                <!-- Quick Search Bar inside Right Feed -->
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none">search</span>
+                  <input class="w-full pl-9 pr-8 py-2 rounded-lg bg-surface-highest text-on-surface placeholder:text-on-surface-variant text-xs focus:bg-surface-lowest focus:outline-none transition-all" id="quick-filter-input" placeholder="Filter nama peserta, tiket, email..." type="text" oninput="filterStreamFeed(this.value)">
+                  <button class="absolute right-2 text-on-surface-variant hover:text-on-surface" type="button" onclick="document.getElementById('quick-filter-input').value=''; filterStreamFeed('');">
+                    <span class="material-symbols-outlined text-[16px]">close</span>
+                  </button>
+                </div>
+
+                <!-- Filter Category Pills -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar" id="feedPillsContainer">
+                  <button class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary whitespace-nowrap font-medium transition-colors" type="button" onclick="filterFeedCategory('all', this)">Semua (1.184)</button>
+                  <button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant whitespace-nowrap font-medium transition-colors" type="button" onclick="filterFeedCategory('success', this)">Sukses Masuk</button>
+                  <button class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container whitespace-nowrap font-semibold flex items-center gap-1 transition-colors" type="button" onclick="filterFeedCategory('anomaly', this)">
+                    <span class="material-symbols-outlined text-[12px]">warning</span>
+                    <span>Duplikat / Invalid (3)</span>
+                  </button>
+                  <button class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant whitespace-nowrap font-medium transition-colors" type="button" onclick="filterFeedCategory('vip', this)">VIP &amp; Delegasi</button>
+                </div>
+              </div>
+
+              <!-- Live Scan Activity Stream (Chronological List) -->
+              <div class="flex flex-col gap-space-sm max-h-[580px] overflow-y-auto pr-1" id="live-stream-container">
+
+                <!-- Activity Item 1: Ahmad Fauzi (Latest Success) -->
+                <div class="p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors flex items-start justify-between gap-space-sm stream-item" data-category="vip success" data-name="Ahmad Fauzi">
+                  <div class="flex items-start gap-space-xs min-w-0">
+                    <div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0 mt-0.5">
+                      <span class="material-symbols-outlined text-[18px]">done_all</span>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-xs text-on-surface font-semibold truncate">Ahmad Fauzi, M.Kom</span>
+                        <span class="px-1.5 py-0.2 rounded bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-semibold">VIP Pass</span>
+                      </div>
+                      <span class="text-[12px] text-on-surface-variant truncate">PT Fintek Nusantara • Gate A1</span>
+                      <span class="text-[11px] text-secondary font-medium">Tiket Terverifikasi &amp; Lanyard Diambil</span>
+                    </div>
+                  </div>
+                  <span class="text-[11px] text-on-surface-variant shrink-0 mt-0.5">Baru saja</span>
+                </div>
+
+                <!-- Activity Item 2: Sarah Salsabila (Success Regular) -->
+                <div class="p-space-sm rounded-xl bg-surface-lowest hover:bg-surface-container-low transition-colors flex items-start justify-between gap-space-sm stream-item" data-category="success" data-name="Sarah Salsabila">
+                  <div class="flex items-start gap-space-xs min-w-0">
+                    <div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0 mt-0.5">
+                      <span class="material-symbols-outlined text-[18px]">check</span>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-xs text-on-surface font-semibold truncate">Sarah Salsabila</span>
+                        <span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant text-[10px] font-medium">Regular Pass</span>
+                      </div>
+                      <span class="text-[12px] text-on-surface-variant truncate">ID: TCF-2025-REG-1904 • Gate A2</span>
+                      <span class="text-[11px] text-on-surface-variant">Badge dicetak • Kit Standard</span>
+                    </div>
+                  </div>
+                  <span class="text-[11px] text-on-surface-variant shrink-0 mt-0.5">12 dtk lalu</span>
+                </div>
+
+                <!-- Activity Item 3: CRITICAL ANOMALY ALERT (Duplicate Scan / Red Warning) -->
+                <div class="p-space-sm rounded-xl bg-error-container/40 hover:bg-error-container/60 transition-colors flex flex-col gap-2 border-l-4 border-error stream-item" data-category="anomaly" data-name="Budi Prasetyo">
+                  <div class="flex items-start justify-between gap-space-sm">
+                    <div class="flex items-start gap-space-xs min-w-0">
+                      <div class="w-8 h-8 rounded-full bg-error-container text-error flex items-center justify-center shrink-0 mt-0.5">
+                        <span class="material-symbols-outlined text-[18px]">warning</span>
+                      </div>
+                      <div class="flex flex-col min-w-0">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="text-xs text-error font-bold">TIKET SUDAH DIGUNAKAN SEBELUMNYA!</span>
+                        </div>
+                        <span class="text-[12px] text-on-surface font-medium truncate">Budi Prasetyo (TCF-2025-REG-4412)</span>
+                        <span class="text-[11px] text-on-error-container">Pernah discan pukul 08:15:02 WIB di <strong>Gate B (Samping)</strong></span>
+                      </div>
+                    </div>
+                    <span class="text-[11px] text-error font-semibold shrink-0 mt-0.5">38 dtk lalu</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-1 border-t border-error/10">
+                    <span class="text-[11px] text-error">Tahan peserta, jangan serahkan lanyard.</span>
+                    <button class="px-2.5 py-1 rounded-lg bg-status-error text-on-error text-xs font-semibold hover:opacity-90 transition-opacity flex items-center gap-1" type="button" onclick="escalateToHelpdesk('Budi Prasetyo')">
+                      <span class="material-symbols-outlined text-[14px]">support_agent</span>
+                      <span>Arahkan ke Helpdesk / SPV</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Activity Item 4: Kevin Jonathan -->
+                <div class="p-space-sm rounded-xl bg-surface-lowest hover:bg-surface-container-low transition-colors flex items-start justify-between gap-space-sm stream-item" data-category="success" data-name="Kevin Jonathan">
+                  <div class="flex items-start gap-space-xs min-w-0">
+                    <div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0 mt-0.5">
+                      <span class="material-symbols-outlined text-[18px]">check</span>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-xs text-on-surface font-semibold truncate">Kevin Jonathan</span>
+                        <span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant text-[10px] font-medium">Early Bird Delegate</span>
+                      </div>
+                      <span class="text-[12px] text-on-surface-variant truncate">Unicorn Tech Asia • Gate A1</span>
+                      <span class="text-[11px] text-on-surface-variant">Badge dicetak • Kit Standard</span>
+                    </div>
+                  </div>
+                  <span class="text-[11px] text-on-surface-variant shrink-0 mt-0.5">1 mnt lalu</span>
+                </div>
+
+                <!-- Activity Item 5: Dian Anggraini -->
+                <div class="p-space-sm rounded-xl bg-surface-lowest hover:bg-surface-container-low transition-colors flex items-start justify-between gap-space-sm stream-item" data-category="success" data-name="Dian Anggraini">
+                  <div class="flex items-start gap-space-xs min-w-0">
+                    <div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0 mt-0.5">
+                      <span class="material-symbols-outlined text-[18px]">check</span>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-xs text-on-surface font-semibold truncate">Dian Anggraini</span>
+                        <span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant text-[10px] font-medium">Student Pass</span>
+                      </div>
+                      <span class="text-[12px] text-on-surface-variant truncate">Univ. Indonesia • Gate A3</span>
+                      <span class="text-[11px] text-on-surface-variant">Kartu Mahasiswa Diverifikasi Manual</span>
+                    </div>
+                  </div>
+                  <span class="text-[11px] text-on-surface-variant shrink-0 mt-0.5">2 mnt lalu</span>
+                </div>
+
+                <!-- Activity Item 6: Hendra Wijaya -->
+                <div class="p-space-sm rounded-xl bg-surface-lowest hover:bg-surface-container-low transition-colors flex items-start justify-between gap-space-sm stream-item" data-category="vip success" data-name="Hendra Wijaya">
+                  <div class="flex items-start gap-space-xs min-w-0">
+                    <div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0 mt-0.5">
+                      <span class="material-symbols-outlined text-[18px]">done_all</span>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-xs text-on-surface font-semibold truncate">Hendra Wijaya</span>
+                        <span class="px-1.5 py-0.2 rounded bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-semibold">Platinum Sponsor</span>
+                      </div>
+                      <span class="text-[12px] text-on-surface-variant truncate">Telkom Indonesia • Gate A1</span>
+                      <span class="text-[11px] text-secondary font-medium">Akses VIP Lounge + Expo Booth 01</span>
+                    </div>
+                  </div>
+                  <span class="text-[11px] text-on-surface-variant shrink-0 mt-0.5">3 mnt lalu</span>
+                </div>
+
+              </div>
+
+              <!-- Helpdesk & Incident Escalation Banner -->
+              <div class="p-space-sm rounded-xl bg-surface-low flex items-center justify-between gap-space-sm">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="material-symbols-outlined text-primary-container text-[20px]">headset_mic</span>
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-xs text-on-surface font-semibold truncate">Meja Bantuan Lapangan (Helpdesk)</span>
+                    <span class="text-[11px] text-on-surface-variant truncate">Booth H-01 (Auditorium Hallway) • Ext. 104</span>
+                  </div>
+                </div>
+                <button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-dim text-on-surface text-xs font-semibold transition-colors shrink-0" type="button" onclick="callHelpdeskOfficer()">
+                  Panggil Petugas
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- BOTTOM CONTROL BAR: Connected Hardware Diagnostics -->
+        <!-- ======================================================== -->
+        <div class="sticky bottom-4 z-30 bg-surface-lowest/95 backdrop-blur-md rounded-2xl p-space-md shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-lg border border-surface-container">
+          <!-- Hardware Connectivity Telemetry -->
+          <div class="flex flex-wrap items-center gap-x-space-lg gap-y-2">
+            <!-- Hardware 1: Thermal Printer -->
+            <div class="flex items-center gap-2">
+              <div class="w-2.5 h-2.5 rounded-full bg-secondary"></div>
+              <div class="flex flex-col">
+                <span class="text-xs text-on-surface font-semibold">Zebra ZD421 Thermal Printer</span>
+                <span class="text-[11px] text-on-surface-variant">TERHUBUNG • Roll Kertas 94% • Suhu Normal</span>
+              </div>
+            </div>
+            <!-- Hardware 2: Barcode Gun -->
+            <div class="flex items-center gap-2">
+              <div class="w-2.5 h-2.5 rounded-full bg-secondary"></div>
+              <div class="flex flex-col">
+                <span class="text-xs text-on-surface font-semibold">Honeywell Orbit USB Scanner</span>
+                <span class="text-[11px] text-on-surface-variant">SIAP (Omnidirectional Standby)</span>
+              </div>
+            </div>
+            <!-- Hardware 3: Database Sync -->
+            <div class="flex items-center gap-2">
+              <div class="w-2.5 h-2.5 rounded-full bg-secondary"></div>
+              <div class="flex flex-col">
+                <span class="text-xs text-on-surface font-semibold">Database Host-to-Host Sync</span>
+                <span class="text-[11px] text-on-surface-variant">Cloud Realtime Sync • Latency: 18ms</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Supervisor & Emergency Actions -->
+          <div class="flex items-center gap-space-xs shrink-0">
+            <button class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-container-high hover:bg-surface-dim text-on-surface text-xs font-semibold transition-all" id="supervisor-override-btn" type="button" onclick="openSupervisorPINModal()">
+              <span class="material-symbols-outlined text-[18px] text-error">lock_open</span>
+              <span>Manual Check-in Override (PIN SPV)</span>
+            </button>
+            <button class="p-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-all" title="Pengaturan Printer & Kalibrasi Ukuran Kertas" type="button" onclick="calibratePrinter()">
+              <span class="material-symbols-outlined text-[20px]">settings_ethernet</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: PENCARIAN MANUAL ON-SITE -->
+  <!-- ============================================================== -->
+  <div class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-sm flex items-center justify-center p-space-md hidden" id="manual-search-modal">
+    <div class="bg-surface-lowest w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+      <div class="p-space-md bg-surface-container-low flex items-center justify-between border-b border-surface-container">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary-container text-[22px]">person_search</span>
+          <span class="font-display font-bold text-base text-primary-container">Pencarian &amp; Verifikasi Manual On-Site</span>
+        </div>
+        <button class="text-on-surface-variant hover:text-on-surface" type="button" onclick="closeManualSearchModal()">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="p-space-md flex flex-col gap-space-md">
+        <div class="flex flex-col gap-1">
+          <label class="text-xs text-on-surface-variant font-semibold">Nomor WhatsApp / Kode Booking / Nama Peserta:</label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3">search</span>
+            <input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-surface-highest text-on-surface text-sm focus:bg-surface-lowest focus:outline-none transition-all" id="modal-search-input" placeholder="Contoh: 08128899220 atau TCF-2025 atau Rizky..." type="text" oninput="searchParticipantManual(this.value)">
+          </div>
+        </div>
+
+        <!-- Quick result preview inside modal -->
+        <div class="flex flex-col gap-2">
+          <span class="text-xs text-on-surface-variant uppercase font-semibold">Hasil Pencarian:</span>
+          <div class="flex flex-col gap-2 max-h-60 overflow-y-auto" id="modalSearchResults">
+            <div class="p-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors flex items-center justify-between cursor-pointer">
+              <div class="flex flex-col">
+                <span class="text-xs font-semibold text-on-surface">Rizky Ramadhan</span>
+                <span class="text-[12px] text-on-surface-variant">TCF-2025-REG-2910 • 0812-9988-7711 • Tokopedia</span>
+              </div>
+              <button class="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary text-xs font-semibold hover:bg-primary transition-colors" type="button" onclick="executeManualCheckin('Rizky Ramadhan', 'TCF-2025-REG-2910', 'Regular Pass')">
+                Pilih &amp; Check-in
+              </button>
+            </div>
+            <div class="p-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors flex items-center justify-between cursor-pointer">
+              <div class="flex flex-col">
+                <span class="text-xs font-semibold text-on-surface">Nabila Putri</span>
+                <span class="text-[12px] text-on-surface-variant">TCF-2025-VIP-3301 • 0811-2233-4455 • Shopee</span>
+              </div>
+              <button class="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary text-xs font-semibold hover:bg-primary transition-colors" type="button" onclick="executeManualCheckin('Nabila Putri', 'TCF-2025-VIP-3301', 'VIP Pass')">
+                Pilih &amp; Check-in
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-space-md bg-surface-container-low flex items-center justify-end gap-space-xs border-t border-surface-container">
+        <button class="px-4 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-semibold transition-colors" type="button" onclick="closeManualSearchModal()">
+          Batal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: SUPERVISOR PIN OVERRIDE -->
+  <!-- ============================================================== -->
+  <div class="fixed inset-0 z-50 bg-primary/60 backdrop-blur-sm flex items-center justify-center p-space-md hidden" id="supervisor-pin-modal">
+    <div class="bg-surface-lowest w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden flex flex-col p-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]">lock_open</span>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-base text-on-surface">Supervisor Override</h3>
+          <p class="text-xs text-on-surface-variant">Masukkan 4 digit PIN otorisasi SPV</p>
+        </div>
+      </div>
+      <div class="flex justify-center gap-3 my-4">
+        <input class="w-12 h-14 text-center font-display text-2xl font-bold bg-surface-container-low rounded-xl border border-transparent focus:border-error focus:bg-surface-lowest focus:outline-none" maxlength="1" type="password">
+        <input class="w-12 h-14 text-center font-display text-2xl font-bold bg-surface-container-low rounded-xl border border-transparent focus:border-error focus:bg-surface-lowest focus:outline-none" maxlength="1" type="password">
+        <input class="w-12 h-14 text-center font-display text-2xl font-bold bg-surface-container-low rounded-xl border border-transparent focus:border-error focus:bg-surface-lowest focus:outline-none" maxlength="1" type="password">
+        <input class="w-12 h-14 text-center font-display text-2xl font-bold bg-surface-container-low rounded-xl border border-transparent focus:border-error focus:bg-surface-lowest focus:outline-none" maxlength="1" type="password">
+      </div>
+      <div class="flex items-center gap-2 mt-4">
+        <button class="flex-1 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-xs font-semibold text-on-surface transition-colors" type="button" onclick="closeSupervisorPINModal()">
+          Batal
+        </button>
+        <button class="flex-1 py-2 rounded-xl bg-error text-on-error text-xs font-semibold hover:opacity-90 transition-opacity" type="button" onclick="verifySupervisorPIN()">
+          Buka Akses
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="fixed bottom-20 right-6 z-50 bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-xs font-medium transform translate-y-24 opacity-0 transition-all duration-300" id="toastBox">
+    <span class="material-symbols-outlined text-secondary-fixed" id="toastIcon">check_circle</span>
+    <span id="toastMsg">Operasi berhasil diselesaikan.</span>
+  </div>
+
+  <!-- AUDIO SYNTHESIS HELPER (No External Assets Needed) -->
+  <script>
+    const SCRIPT_URL = '<?= ScriptApp.getService().getUrl() ?>';
+    let currentEventId = localStorage.getItem('ef_event_id') || 'EVENT_TECHCONF_2025';
+    let userToken = localStorage.getItem('ef_token') || 'DEMO_TOKEN';
+    let videoStream = null;
+    let audioCtx = null;
+
+    function playBeep(isSuccess = true) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isSuccess) {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, audioCtx.currentTime); // A5
+          osc.frequency.setValueAtTime(1320, audioCtx.currentTime + 0.08); // E6
+          gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.25);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.25);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, audioCtx.currentTime); // A3
+          osc.frequency.setValueAtTime(160, audioCtx.currentTime + 0.15);
+          gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.35);
+        }
+      } catch(e) {}
+    }
+
+    // 1. Initial State
+    document.addEventListener('DOMContentLoaded', () => {
+      fetchCheckinStats();
+    });
+
+    async function fetchCheckinStats() {
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'get_checkin_stats',
+            token: userToken,
+            event_id: currentEventId
+          })
+        });
+        const result = await res.json();
+        if (result && result.success && result.stats) {
+          const s = result.stats;
+          document.getElementById('kpiCheckedInCount').textContent = s.checked_in;
+          document.getElementById('kpiTotalQuota').textContent = '/ ' + s.total_registered;
+          document.getElementById('kpiPercentRate').textContent = s.percentage + '% Target';
+          document.getElementById('kpiProgressBar').style.width = s.percentage + '%';
+          document.getElementById('kpiUncheckedCount').textContent = s.not_yet;
+          document.getElementById('rightTotalCount').textContent = s.checked_in;
+        }
+      } catch (e) {
+        console.log('Using standard default stats.');
+      }
+    }
+
+    // 2. Scanner Mode Switching
+    function selectScannerMode(mode) {
+      const tabs = document.querySelectorAll('.scanner-mode-tab');
+      tabs.forEach(t => {
+        t.className = 'scanner-mode-tab px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface text-xs font-medium transition-all flex items-center gap-1.5';
+      });
+
+      if (mode === 'camera') {
+        document.getElementById('mode-cam').className = 'scanner-mode-tab px-3 py-1.5 rounded-md bg-primary-container text-on-primary text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5';
+        toggleCameraDevice(true);
+      } else if (mode === 'usb') {
+        document.getElementById('mode-usb').className = 'scanner-mode-tab px-3 py-1.5 rounded-md bg-primary-container text-on-primary text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5';
+        document.getElementById('usbGunInput').focus();
+        showToast('Mode USB Gun Scanner aktif: Siap menerima barcode input.');
+      } else if (mode === 'manual') {
+        document.getElementById('mode-manual').className = 'scanner-mode-tab px-3 py-1.5 rounded-md bg-primary-container text-on-primary text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5';
+        openManualSearchModal();
+      }
+    }
+
+    // 3. Camera Live Toggle
+    async function toggleCameraDevice(forceStart = false) {
+      const video = document.getElementById('interactive-video');
+      const label = document.getElementById('camToggleLabel');
+
+      if (videoStream && !forceStart) {
+        // Stop stream
+        videoStream.getTracks().forEach(t => t.stop());
+        videoStream = null;
+        video.classList.add('hidden');
+        label.textContent = 'Aktifkan Kamera Live';
+        showToast('Kamera dimatikan.');
+      } else {
+        // Start stream
+        try {
+          videoStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }
+          });
+          video.srcObject = videoStream;
+          video.classList.remove('hidden');
+          label.textContent = 'Nonaktifkan Kamera';
+          showToast('Kamera live terhubung.');
+        } catch (err) {
+          showToast('Kamera tidak dapat diakses, beralih ke mode simulasi scanner.');
+        }
+      }
+    }
+
+    // 4. USB Gun Keyboard Handling
+    async function handleUSBKeydown(e) {
+      if (e.key === 'Enter') {
+        const qrToken = e.target.value.trim();
+        if (qrToken) {
+          await processQRCode(qrToken);
+          e.target.value = '';
+        }
+      }
+    }
+
+    // 5. QR Code Processor (Call Backend or Demo Validation)
+    async function processQRCode(qrToken) {
+      playBeep(true);
+      showToast('Memvalidasi token QR ke database...');
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'checkin_qr',
+            token: userToken,
+            event_id: currentEventId,
+            qr_token: qrToken
+          })
+        });
+        const result = await res.json();
+        if (result && result.success && result.attendee) {
+          displayValidatedAttendee(result.attendee);
+        } else {
+          // Demo fallback
+          triggerSimulatedScan();
+        }
+      } catch (err) {
+        triggerSimulatedScan();
+      }
+    }
+
+    // 6. Simulation & Result Display
+    const demoAttendees = [
+      {
+        name: "Dewi Kartika, S.T.",
+        ticketId: "TCF-2025-VIP-1102",
+        pass: "VIP Pass",
+        company: "Google Cloud Indonesia (Solutions Architect)",
+        email: "dewi.kartika@google.com",
+        avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80",
+        gate: "Gate Utama - Booth A1"
+      },
+      {
+        name: "Fajar Nugraha",
+        ticketId: "TCF-2025-REG-5021",
+        pass: "Regular Pass",
+        company: "Bukalapak (Senior Product Designer)",
+        email: "fajar.nugraha@bukalapak.com",
+        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80",
+        gate: "Gate Utama - Booth A2"
+      },
+      {
+        name: "Jessica Tan",
+        ticketId: "TCF-2025-VIP-7788",
+        pass: "VIP Pass",
+        company: "Venturra Capital (Investment Partner)",
+        email: "jessica.tan@venturra.com",
+        avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80",
+        gate: "Gate Utama - Booth A1"
+      }
+    ];
+
+    function triggerSimulatedScan() {
+      playBeep(true);
+      const pick = demoAttendees[Math.floor(Math.random() * demoAttendees.length)];
+      displayValidatedAttendee(pick);
+    }
+
+    function displayValidatedAttendee(att) {
+      document.getElementById('resultName').textContent = att.name;
+      document.getElementById('resultTicketId').textContent = att.ticketId;
+      document.getElementById('resultPassName').textContent = att.pass;
+      document.getElementById('resultCompany').textContent = att.company;
+      document.getElementById('resultEmail').textContent = att.email;
+      if (att.avatar) document.getElementById('resultImage').src = att.avatar;
+      
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')} WIB (Baru saja)`;
+      document.getElementById('resultTime').textContent = timeStr;
+
+      // Prepend to Right Stream
+      prependToLiveStream(att, timeStr);
+      showToast(`Peserta Terverifikasi: ${att.name}`);
+    }
+
+    function prependToLiveStream(att, timeStr) {
+      const container = document.getElementById('live-stream-container');
+      const item = document.createElement('div');
+      item.className = "p-space-sm rounded-xl bg-secondary-container/20 hover:bg-secondary-container/30 transition-all flex items-start justify-between gap-space-sm stream-item animate-pulse";
+      item.setAttribute('data-category', att.pass.toLowerCase().includes('vip') ? 'vip success' : 'success');
+      item.setAttribute('data-name', att.name);
+
+      item.innerHTML = `
+        <div class="flex items-start gap-space-xs min-w-0">
+          <div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-[18px]">done_all</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-xs text-on-surface font-semibold truncate">${att.name}</span>
+              <span class="px-1.5 py-0.2 rounded ${att.pass.toLowerCase().includes('vip') ? 'bg-tertiary-fixed text-on-tertiary-fixed' : 'bg-surface-container-high text-on-surface-variant'} text-[10px] font-semibold">${att.pass}</span>
+            </div>
+            <span class="text-[12px] text-on-surface-variant truncate">${att.company} • Gate A1</span>
+            <span class="text-[11px] text-secondary font-medium">Auto Checked-In via QR Barcode</span>
+          </div>
+        </div>
+        <span class="text-[11px] text-secondary font-semibold shrink-0 mt-0.5">Baru saja</span>
+      `;
+      container.prepend(item);
+      setTimeout(() => item.classList.remove('animate-pulse'), 1800);
+    }
+
+    // 7. Right Feed Live Filtering & Category Pills
+    function filterStreamFeed(term) {
+      const q = term.toLowerCase().trim();
+      const items = document.querySelectorAll('.stream-item');
+      items.forEach(it => {
+        const text = it.textContent.toLowerCase();
+        if (!q || text.includes(q)) {
+          it.style.display = 'flex';
+        } else {
+          it.style.display = 'none';
+        }
+      });
+    }
+
+    function filterFeedCategory(cat, btn) {
+      const pills = document.querySelectorAll('#feedPillsContainer button');
+      pills.forEach(p => {
+        p.className = 'px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant whitespace-nowrap font-medium transition-colors';
+      });
+      btn.className = 'px-2.5 py-1 rounded-full bg-primary-container text-on-primary whitespace-nowrap font-medium transition-colors';
+
+      const items = document.querySelectorAll('.stream-item');
+      items.forEach(it => {
+        const itemCat = it.getAttribute('data-category') || '';
+        if (cat === 'all' || itemCat.includes(cat)) {
+          it.style.display = 'flex';
+        } else {
+          it.style.display = 'none';
+        }
+      });
+    }
+
+    // 8. Printing & Goodie Bag
+    function printIDBadge() {
+      const btn = document.getElementById('print-badge-trigger');
+      const label = document.getElementById('printBtnText');
+      btn.disabled = true;
+      label.textContent = 'Mengirim data ke Zebra ZT411...';
+      setTimeout(() => {
+        label.textContent = 'Badge Berhasil Dicetak!';
+        btn.classList.add('bg-secondary');
+        showToast('Perintah cetak terkirim ke Zebra ZT411!');
+        setTimeout(() => {
+          label.textContent = 'Cetak ID Badge (Zebra ZT411)';
+          btn.classList.remove('bg-secondary');
+          btn.disabled = false;
+        }, 3000);
+      }, 1200);
+    }
+
+    function toggleGoodieBag() {
+      const btn = document.getElementById('goodie-bag-btn');
+      btn.classList.toggle('bg-secondary-container');
+      btn.classList.toggle('text-on-secondary-container');
+      const isTaken = btn.classList.contains('bg-secondary-container');
+      btn.innerHTML = isTaken
+        ? '<span class="material-symbols-outlined text-[18px]">check_circle</span><span>Goodie Bag Terverifikasi Diambil</span>'
+        : '<span class="material-symbols-outlined text-[18px] text-secondary">task_alt</span><span>Tandai Goodie Bag Diambil</span>';
+      showToast(isTaken ? 'Goodie bag ditandai diambil.' : 'Status goodie bag direset.');
+    }
+
+    function triggerBadgeReprint() {
+      printIDBadge();
+    }
+
+    // 9. Manual Search Modal
+    function openManualSearchModal() {
+      document.getElementById('manual-search-modal').classList.remove('hidden');
+      document.getElementById('modal-search-input').focus();
+    }
+
+    function closeManualSearchModal() {
+      document.getElementById('manual-search-modal').classList.add('hidden');
+    }
+
+    function searchParticipantManual(query) {
+      const q = query.toLowerCase().trim();
+      const rows = document.querySelectorAll('#modalSearchResults > div');
+      rows.forEach(r => {
+        const text = r.textContent.toLowerCase();
+        if (!q || text.includes(q)) {
+          r.style.display = 'flex';
+        } else {
+          r.style.display = 'none';
+        }
+      });
+    }
+
+    function executeManualCheckin(name, ticketId, pass) {
+      closeManualSearchModal();
+      displayValidatedAttendee({
+        name,
+        ticketId,
+        pass,
+        company: "Tokopedia",
+        email: "peserta@eventflow.pro",
+        avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=80",
+        gate: "Gate Utama - Booth A1"
+      });
+      showToast(`${name} berhasil check-in secara manual!`);
+    }
+
+    // 10. Supervisor PIN Override Modal
+    function openSupervisorPINModal() {
+      document.getElementById('supervisor-pin-modal').classList.remove('hidden');
+    }
+
+    function closeSupervisorPINModal() {
+      document.getElementById('supervisor-pin-modal').classList.add('hidden');
+    }
+
+    function verifySupervisorPIN() {
+      closeSupervisorPINModal();
+      showToast('Otorisasi Supervisor Berhasil. Override Check-in Diterima.');
+      playBeep(true);
+    }
+
+    function calibratePrinter() {
+      showToast('Mengirim sinyal kalibrasi ke printer Zebra ZD421 (Feed 1 label)...');
+    }
+
+    function escalateToHelpdesk(name) {
+      playBeep(false);
+      showToast(`Tiket bermasalah ${name} dialihkan ke Helpdesk Booth H-01.`);
+    }
+
+    function callHelpdeskOfficer() {
+      showToast('Menghubungi PIC Helpdesk via radio komunikasi...');
+    }
+
+    function toggleQuickActionMenu() {
+      document.getElementById('quickActionDropdown').classList.toggle('hidden');
+    }
+
+    function handleLiveFilter(val) {
+      filterStreamFeed(val);
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastMsg');
+      text.textContent = msg;
+      box.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        box.classList.add('translate-y-24', 'opacity-0');
+      }, 3500);
+    }
+
+    function logout() {
+      if (confirm('Keluar dari sesi Check-in On-Site?')) {
+        localStorage.removeItem('ef_token');
+        localStorage.removeItem('ef_user');
+        window.location.href = '?page=login';
+      }
+    }
+  </script>
+</body>
+</html>

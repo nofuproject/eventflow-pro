@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="web_dashboard" name="shell-type"/>
+  <title>Denah Booth & Layout Expo Interaktif — EventFlow Pro</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <style>
+    @layer base { 
+      html, body { margin: 0; padding: 0; } 
+      body { overscroll-behavior: none; } 
+      main > :first-child { margin-top: 0 !important; } 
+      main > :last-child { margin-bottom: 0 !important; } 
+    } 
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 9999px; }
+    .blueprint-grid {
+      background-image: radial-gradient(#001b44 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#fbf9f8",
+            "tertiary-fixed": "#ffdfa0",
+            "inverse-surface": "#303030",
+            "on-tertiary-container": "#a97e00",
+            "surface-container": "#efeded",
+            "secondary-container": "#99f2bd",
+            "inverse-on-surface": "#f2f0ef",
+            "on-secondary-fixed": "#002111",
+            "primary": "#00020a",
+            "on-secondary-container": "#0a7147",
+            "on-primary": "#ffffff",
+            "primary-container": "#001b44",
+            "on-surface": "#1b1c1c",
+            "surface-low": "#f5f3f3",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-primary-fixed-variant": "#314671",
+            "surface-tint": "#495e8a",
+            "on-surface-variant": "#44474f",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "error": "#ba1a1a",
+            "surface-highest": "#e4e2e2",
+            "outline-variant": "#c5c6d0",
+            "status-error": "#ba1a1a",
+            "surface-lowest": "#ffffff",
+            "surface-container-low": "#f5f3f2",
+            "secondary-fixed": "#9cf5c0",
+            "tertiary-fixed-dim": "#fbbc01",
+            "error-container": "#ffdad6",
+            "surface-bright": "#fbf9f8",
+            "surface-variant": "#e4e2e1",
+            "surface-container-highest": "#e4e2e1",
+            "outline": "#75777f",
+            "on-secondary-fixed-variant": "#005231",
+            "secondary-fixed-dim": "#80d8a5",
+            "on-primary-container": "#7084b3",
+            "inverse-primary": "#b1c6f9",
+            "surface-dim": "#dbdad9",
+            "primary-fixed": "#d8e2ff",
+            "tertiary-container": "#271b00",
+            "surface-container-high": "#e9e8e7",
+            "primary-fixed-dim": "#b1c6f9",
+            "on-tertiary-fixed": "#261a00",
+            "surface-container-lowest": "#ffffff",
+            "tertiary": "#040200",
+            "background": "#fbf9f8",
+            "on-error": "#ffffff",
+            "on-background": "#1b1c1b",
+            "on-primary-fixed": "#001a42",
+            "secondary": "#006d43",
+            "on-secondary": "#ffffff"
+          },
+          fontFamily: {
+            "headline-md": ["Manrope"],
+            "title-md": ["Manrope"],
+            "body-sm": ["Inter"],
+            "display-lg": ["Manrope"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-sm": ["Manrope"],
+            "headline-lg": ["Manrope"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased flex min-h-screen">
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-r border-surface-container">
+    <div>
+      <div class="h-16 flex items-center px-6 gap-3 border-b border-surface-container">
+        <div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-bold text-sm">
+          EF
+        </div>
+        <div>
+          <span class="font-headline-sm font-bold text-on-surface text-base block leading-tight">EventFlow Pro</span>
+          <span class="text-[11px] text-on-surface-variant font-medium">Enterprise Management</span>
+        </div>
+      </div>
+
+      <nav class="p-3 space-y-1">
+        <a href="?page=buat-event" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">calendar_add_on</span>
+          <span>Buat Event</span>
+        </a>
+        <a href="?page=panitia" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">groups</span>
+          <span>Panitia & Kru</span>
+        </a>
+        <a href="?page=rundown" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">schedule</span>
+          <span>Live Rundown</span>
+        </a>
+        <a href="?page=checkin" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+          <span>Check-in Hari-H</span>
+        </a>
+        <a href="?page=tiket" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">confirmation_number</span>
+          <span>Tiket Peserta</span>
+        </a>
+        <a href="?page=keuangan" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">payments</span>
+          <span>Keuangan Event</span>
+        </a>
+        <a href="?page=vendor-sponsor" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary-container text-on-primary font-semibold text-sm shadow-sm">
+          <span class="material-symbols-outlined text-[20px]">storefront</span>
+          <span>Vendor & Sponsor</span>
+        </a>
+        <a href="?page=expo-map" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-surface-container text-primary font-bold text-sm ml-3 border-l-2 border-primary">
+          <span class="material-symbols-outlined text-[18px]">map</span>
+          <span>Denah Booth Expo</span>
+        </a>
+        <a href="?page=broadcast" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">chat</span>
+          <span>Broadcast WA</span>
+        </a>
+        <a href="?page=id-card" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">badge</span>
+          <span>ID Card Generator</span>
+        </a>
+        <a href="?page=galeri" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">photo_library</span>
+          <span>Wall of Fame</span>
+        </a>
+        <a href="?page=logistik" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+          <span>Logistik & Aset</span>
+        </a>
+        <a href="?page=feedback" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">rate_review</span>
+          <span>Feedback & NPS</span>
+        </a>
+        <a href="?page=lpj" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">description</span>
+          <span>Laporan LPJ</span>
+        </a>
+        <a href="?page=settings" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+          <span>Pengaturan</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- User Footer -->
+    <div class="p-4 border-t border-surface-container flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-xs">
+          EP
+        </div>
+        <div>
+          <span class="font-title-md font-semibold text-xs text-on-surface block leading-none">Event Director</span>
+          <span class="text-[10px] text-on-surface-variant">Admin Level 1</span>
+        </div>
+      </div>
+      <a href="?page=settings" class="text-on-surface-variant hover:text-on-surface p-1">
+        <span class="material-symbols-outlined text-[18px]">logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN VIEWPORT -->
+  <main class="ml-64 flex-1 flex flex-col min-w-0 bg-surface">
+    <!-- Top Bar -->
+    <header class="h-16 bg-surface-lowest px-6 border-b border-surface-container flex items-center justify-between sticky top-0 z-40">
+      <div class="flex items-center gap-3">
+        <h1 class="font-headline-sm font-bold text-on-surface text-lg">Denah Booth & Layout Expo Interaktif</h1>
+        <span class="px-2.5 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container text-xs font-semibold flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          ICE BSD Hall 1 & 2 • Live Synced
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="flex items-center bg-surface-container-low px-3 py-1.5 rounded-full gap-2 border border-surface-container">
+          <span class="text-xs text-on-surface-variant font-medium">Okupansi Booth:</span>
+          <span class="text-xs font-bold text-on-surface" id="occupancyCounter">14 / 16 (87.5%)</span>
+          <div class="w-16 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+            <div class="h-full bg-secondary" style="width: 87.5%"></div>
+          </div>
+        </div>
+
+        <button onclick="openModalAlokasi('C-05')" class="px-4 py-2 rounded-xl bg-primary-container text-on-primary font-semibold text-xs flex items-center gap-1.5 shadow-sm hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[16px]">add_circle</span>
+          <span>Assign Sponsor Baru</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs Strip -->
+    <div class="px-6 pt-3 bg-surface-lowest border-b border-surface-container flex items-center gap-2 overflow-x-auto">
+      <a href="?page=vendor-sponsor" class="px-4 py-2 rounded-t-lg text-sm text-on-surface-variant hover:text-on-surface transition-colors font-medium">
+        Semua Kemitraan (24)
+      </a>
+      <a href="?page=vendor-sponsor" class="px-4 py-2 rounded-t-lg text-sm text-on-surface-variant hover:text-on-surface transition-colors font-medium">
+        Sponsorship & Partner (8)
+      </a>
+      <a href="?page=vendor-sponsor" class="px-4 py-2 rounded-t-lg text-sm text-on-surface-variant hover:text-on-surface transition-colors font-medium">
+        Vendor Operasional (16)
+      </a>
+      <a href="?page=expo-map" class="px-4 py-2 rounded-t-lg text-sm bg-primary-container text-on-primary font-semibold shadow-sm flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[16px]">map</span>
+        <span>Denah Booth Interaktif</span>
+      </a>
+      <a href="?page=vendor-sponsor" class="px-4 py-2 rounded-t-lg text-sm text-on-surface-variant hover:text-on-surface transition-colors font-medium flex items-center gap-1">
+        <span>Termin & Invoice</span>
+        <span class="px-1.5 py-0.2 rounded-full bg-error-container text-on-error-container text-[10px] font-bold">5 Segera</span>
+      </a>
+    </div>
+
+    <!-- Operational Filter & View Toolbar -->
+    <div class="px-6 py-3 bg-surface-container-low border-b border-surface-container flex flex-wrap items-center justify-between gap-3">
+      <!-- Hall Switcher -->
+      <div class="flex items-center bg-surface-lowest p-1 rounded-full shadow-sm border border-surface-container">
+        <button id="btnHall1" onclick="switchHall('hall1')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-primary-container text-on-primary shadow-sm flex items-center gap-1.5 transition-all">
+          <span class="material-symbols-outlined text-[16px]">domain</span>
+          <span>Hall 1 - Main Expo & Keynote</span>
+        </button>
+        <button id="btnHall2" onclick="switchHall('hall2')" class="px-3.5 py-1.5 rounded-full text-xs text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]">rocket_launch</span>
+          <span>Hall 2 - Workshop & Startup</span>
+        </button>
+        <button id="btnFoyer" onclick="switchHall('foyer')" class="px-3.5 py-1.5 rounded-full text-xs text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]">meeting_room</span>
+          <span>Foyer & Registrasi VIP</span>
+        </button>
+      </div>
+
+      <!-- Mode Toggles & Zoom Toolbar -->
+      <div class="flex items-center gap-3">
+        <!-- Mode Segments -->
+        <div class="flex items-center bg-surface-lowest p-1 rounded-full shadow-sm border border-surface-container">
+          <button id="btnModeVisual" onclick="setViewMode('visual')" class="px-3 py-1 rounded-full text-xs font-semibold bg-primary-container text-on-primary flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">grid_goldenratio</span>
+            <span>Visual Interaktif</span>
+          </button>
+          <button id="btnModeGrid" onclick="setViewMode('grid')" class="px-3 py-1 rounded-full text-xs text-on-surface-variant hover:text-on-surface flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">table_chart</span>
+            <span>Tabel Grid</span>
+          </button>
+          <button id="btnModeHeatmap" onclick="setViewMode('heatmap')" class="px-3 py-1 rounded-full text-xs text-on-surface-variant hover:text-on-surface flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">local_fire_department</span>
+            <span>Heatmap Traffic</span>
+          </button>
+        </div>
+
+        <!-- Zoom & Controls -->
+        <div class="flex items-center gap-1 bg-surface-lowest p-1 rounded-full shadow-sm border border-surface-container">
+          <button onclick="adjustZoom(-0.1)" class="w-7 h-7 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" title="Zoom Out">
+            <span class="material-symbols-outlined text-[16px]">remove</span>
+          </button>
+          <span id="zoomLabel" class="text-[11px] text-on-surface px-1 font-semibold">100%</span>
+          <button onclick="adjustZoom(0.1)" class="w-7 h-7 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" title="Zoom In">
+            <span class="material-symbols-outlined text-[16px]">add</span>
+          </button>
+          <div class="w-px h-3.5 bg-surface-variant mx-1"></div>
+          <button onclick="resetZoom()" class="w-7 h-7 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" title="Reset Scale">
+            <span class="material-symbols-outlined text-[16px]">center_focus_strong</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN WORKSPACE: MAP CANVAS + INSPECTOR PANEL -->
+    <div class="p-6 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT: Floor Plan Map Canvas (8 Cols) -->
+      <div class="xl:col-span-8 flex flex-col gap-4">
+
+        <!-- Visual Canvas Card -->
+        <div id="visualCanvasView" class="bg-surface-lowest rounded-2xl shadow-sm border border-surface-container p-5 min-h-[720px] flex flex-col justify-between overflow-hidden relative">
+
+          <!-- Canvas Header HUD -->
+          <div class="flex items-center justify-between pb-3 border-b border-surface-container z-10">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-[20px]">apartment</span>
+              </div>
+              <div>
+                <span id="activeHallTitle" class="font-title-md text-base font-bold text-on-surface block">ICE BSD Hall 1 • Exhibition Floor</span>
+                <span class="text-xs text-on-surface-variant">Dimensi: 96m x 54m (Gross 5.184 m²) • Ceiling: 12.0m</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-xs flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                HVAC: 21.5°C Normal
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-xs flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[14px] text-amber-500">bolt</span>
+                PLN Busway 3-Phase On
+              </span>
+            </div>
+          </div>
+
+          <!-- Scalable Inner Map Wrapper -->
+          <div class="relative w-full flex-1 rounded-xl bg-surface-container-low/40 p-4 my-3 overflow-hidden flex flex-col justify-between transition-transform duration-200 origin-top blueprint-grid" id="mapCanvasWrapper">
+
+            <!-- ZONE TOP: Main Stage & Loading Docks -->
+            <div class="relative z-10 w-full mb-5">
+              <div class="flex items-center justify-between text-on-surface-variant text-xs mb-2">
+                <div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[14px]">local_shipping</span>
+                  <span>Gate 01 Loading Dock (Clearance 4.8m)</span>
+                </div>
+                <div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[14px]">local_shipping</span>
+                  <span>Gate 02 Loading Dock (Ramp Akses)</span>
+                </div>
+              </div>
+
+              <!-- Main Stage Box -->
+              <div class="w-full bg-primary-container text-on-primary rounded-xl p-3.5 shadow-sm flex flex-col items-center justify-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-r from-primary-container via-[#0e316d] to-primary-container opacity-90"></div>
+                <div class="relative z-10 flex flex-col items-center text-center">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="material-symbols-outlined text-[18px] text-tertiary-fixed">podium</span>
+                    <span class="font-title-md font-bold tracking-wide text-on-primary text-sm sm:text-base">PANGGUNG UTAMA (MAIN KEYNOTE STAGE - 18m x 8m)</span>
+                  </div>
+                  <div class="flex items-center gap-3 text-on-primary-container text-xs">
+                    <span>Backdrop Curve LED P2.6 (16x5m)</span>
+                    <span>•</span>
+                    <span>Line Array Audio d&b Audiotechnik</span>
+                    <span>•</span>
+                    <span>Rigging Truss 40x40 Heavy</span>
+                  </div>
+                </div>
+                <div class="mt-2 pt-2 w-full flex items-center justify-between text-[11px] text-on-primary-container/80 border-t border-on-primary-container/20">
+                  <span>Akses: Backstage Artist & Keynote Speaker Entry</span>
+                  <span>Kapasitas: 1.200 Audience Standing & Theatre Row</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ZONE MIDDLE: Dynamic Booth Grid -->
+            <div id="boothLayoutContainer" class="relative z-10 flex flex-col gap-4 my-auto">
+              <!-- ROW 1: Diamond/Platinum Island Center (6x6m) -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Booth A-01: Google Cloud -->
+                <div id="booth-A-01" onclick="selectBooth('A-01')" class="booth-card cursor-pointer group relative rounded-xl p-4 bg-surface-lowest shadow-md ring-2 ring-primary-container transition-all hover:shadow-lg">
+                  <div class="flex items-start justify-between mb-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-bold text-sm">
+                        A-01
+                      </div>
+                      <div>
+                        <div class="flex items-center gap-1.5">
+                          <span class="font-title-md font-semibold text-on-surface">Google Cloud Indonesia</span>
+                          <span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
+                        </div>
+                        <span class="text-[11px] text-primary-container font-medium uppercase tracking-wider">Diamond Island (6x6m • 4 Sisi Terbuka)</span>
+                      </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container text-xs font-semibold flex items-center gap-1">
+                      <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                      Siap Pakai (100%)
+                    </span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 p-2.5 rounded-lg bg-surface-container-low text-xs text-on-surface-variant">
+                    <div class="flex flex-col">
+                      <span class="text-[10px] uppercase text-on-surface-variant">Alokasi Daya</span>
+                      <span class="font-semibold text-on-surface">10 kVA (3 Phase)</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="text-[10px] uppercase text-on-surface-variant">Jaringan Data</span>
+                      <span class="font-semibold text-on-surface">Dedicated 1 Gbps</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="text-[10px] uppercase text-on-surface-variant">Struktur</span>
+                      <span class="font-semibold text-on-surface">Two-Story Lounge</span>
+                    </div>
+                  </div>
+                  <div class="mt-2.5 flex items-center justify-between text-xs text-on-surface-variant">
+                    <span>PIC: Adisti Pratama</span>
+                    <span class="text-secondary font-medium">Instalasi Selesai ✓</span>
+                  </div>
+                </div>
+
+                <!-- Booth A-02: AWS Indonesia -->
+                <div id="booth-A-02" onclick="selectBooth('A-02')" class="booth-card cursor-pointer group relative rounded-xl p-4 bg-surface-lowest shadow-sm hover:shadow-md transition-all hover:bg-surface-container-low/20">
+                  <div class="flex items-start justify-between mb-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-sm">
+                        A-02
+                      </div>
+                      <div>
+                        <div class="flex items-center gap-1.5">
+                          <span class="font-title-md font-semibold text-on-surface">AWS Indonesia</span>
+                          <span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
+                        </div>
+                        <span class="text-[11px] text-primary-container font-medium uppercase tracking-wider">Diamond Island (6x6m • 4 Sisi Terbuka)</span>
+                      </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container text-xs font-semibold flex items-center gap-1">
+                      <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                      Siap Pakai (100%)
+                    </span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 p-2.5 rounded-lg bg-surface-container-low text-xs text-on-surface-variant">
+                    <div class="flex flex-col">
+                      <span class="text-[10px] uppercase text-on-surface-variant">Alokasi Daya</span>
+                      <span class="font-semibold text-on-surface">10 kVA (3 Phase)</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="text-[10px] uppercase text-on-surface-variant">Jaringan Data</span>
+                      <span class="font-semibold text-on-surface">Dedicated 1 Gbps</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="text-[10px] uppercase text-on-surface-variant">Struktur</span>
+                      <span class="font-semibold text-on-surface">Two-Story Lounge</span>
+                    </div>
+                  </div>
+                  <div class="mt-2.5 flex items-center justify-between text-xs text-on-surface-variant">
+                    <span>PIC: Reyhan Alamsyah</span>
+                    <span class="text-secondary font-medium">Instalasi Selesai ✓</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ROW 2: Gold Strategic Booths (4x4m) -->
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div id="booth-B-01" onclick="selectBooth('B-01')" class="booth-card cursor-pointer group rounded-xl p-3 bg-surface-lowest shadow-sm hover:shadow transition-all border border-transparent">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed">B-01</span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-semibold">Inspeksi Listrik</span>
+                  </div>
+                  <span class="text-sm font-semibold text-on-surface block truncate">Telkomsel Enterprise</span>
+                  <span class="text-[11px] text-on-surface-variant block mt-0.5">4x4m • 5G Demo Tower</span>
+                  <div class="mt-2 text-[10px] text-on-surface-variant flex items-center justify-between">
+                    <span>Daya: 8 kVA</span>
+                    <span class="text-amber-800 font-medium">Uji Beban 16:00</span>
+                  </div>
+                </div>
+
+                <div id="booth-B-02" onclick="selectBooth('B-02')" class="booth-card cursor-pointer group rounded-xl p-3 bg-surface-lowest shadow-sm hover:shadow transition-all border border-transparent">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed">B-02</span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container text-[10px] font-semibold">Terverifikasi</span>
+                  </div>
+                  <span class="text-sm font-semibold text-on-surface block truncate">Bank Mandiri API Hub</span>
+                  <span class="text-[11px] text-on-surface-variant block mt-0.5">4x4m • Interactive Kiosk</span>
+                  <div class="mt-2 text-[10px] text-on-surface-variant flex items-center justify-between">
+                    <span>Daya: 6 kVA</span>
+                    <span class="text-secondary font-medium">Siap Operasi</span>
+                  </div>
+                </div>
+
+                <div id="booth-B-03" onclick="selectBooth('B-03')" class="booth-card cursor-pointer group rounded-xl p-3 bg-surface-lowest shadow-sm hover:shadow transition-all border border-transparent">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed">B-03</span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container text-[10px] font-semibold">Terverifikasi</span>
+                  </div>
+                  <span class="text-sm font-semibold text-on-surface block truncate">Microsoft Azure</span>
+                  <span class="text-[11px] text-on-surface-variant block mt-0.5">4x4m • AI Workshop</span>
+                  <div class="mt-2 text-[10px] text-on-surface-variant flex items-center justify-between">
+                    <span>Daya: 6 kVA</span>
+                    <span class="text-secondary font-medium">Siap Operasi</span>
+                  </div>
+                </div>
+
+                <div id="booth-B-04" onclick="selectBooth('B-04')" class="booth-card cursor-pointer group rounded-xl p-3 bg-surface-lowest shadow-sm hover:shadow transition-all border border-transparent">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed">B-04</span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container text-[10px] font-semibold">Terverifikasi</span>
+                  </div>
+                  <span class="text-sm font-semibold text-on-surface block truncate">Cisco Secure</span>
+                  <span class="text-[11px] text-on-surface-variant block mt-0.5">4x4m • Cyber Defense</span>
+                  <div class="mt-2 text-[10px] text-on-surface-variant flex items-center justify-between">
+                    <span>Daya: 6 kVA</span>
+                    <span class="text-secondary font-medium">Siap Operasi</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ROW 3: Silver Standard Booths (3x3m) -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+                <div id="booth-C-01" onclick="selectBooth('C-01')" class="booth-card cursor-pointer p-2.5 rounded-lg bg-surface-lowest shadow-sm hover:shadow text-left border border-transparent">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-bold text-on-surface-variant">C-01</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  </div>
+                  <span class="text-xs font-semibold text-on-surface block truncate mt-1">Midtrans Pay</span>
+                  <span class="text-[10px] text-on-surface-variant">3x3m • 4 kVA</span>
+                </div>
+
+                <div id="booth-C-02" onclick="selectBooth('C-02')" class="booth-card cursor-pointer p-2.5 rounded-lg bg-surface-lowest shadow-sm hover:shadow text-left border border-transparent">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-bold text-on-surface-variant">C-02</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  </div>
+                  <span class="text-xs font-semibold text-on-surface block truncate mt-1">Xendit Pay</span>
+                  <span class="text-[10px] text-on-surface-variant">3x3m • 4 kVA</span>
+                </div>
+
+                <div id="booth-C-03" onclick="selectBooth('C-03')" class="booth-card cursor-pointer p-2.5 rounded-lg bg-surface-lowest shadow-sm hover:shadow text-left border border-transparent">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-bold text-on-surface-variant">C-03</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  </div>
+                  <span class="text-xs font-semibold text-on-surface block truncate mt-1">Databricks</span>
+                  <span class="text-[10px] text-on-surface-variant">3x3m • 4 kVA</span>
+                </div>
+
+                <div id="booth-C-04" onclick="selectBooth('C-04')" class="booth-card cursor-pointer p-2.5 rounded-lg bg-surface-lowest shadow-sm hover:shadow text-left border border-transparent">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-bold text-on-surface-variant">C-04</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  </div>
+                  <span class="text-xs font-semibold text-on-surface block truncate mt-1">MongoDB ID</span>
+                  <span class="text-[10px] text-on-surface-variant">3x3m • 4 kVA</span>
+                </div>
+
+                <!-- Booth C-05: AVAILABLE SLOT -->
+                <div id="booth-C-05" onclick="selectBooth('C-05')" class="booth-card cursor-pointer p-2.5 rounded-lg bg-secondary-container/20 hover:bg-secondary-container/40 transition-all text-left relative overflow-hidden group border border-secondary/30">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-bold text-secondary">C-05</span>
+                    <span class="material-symbols-outlined text-[14px] text-secondary">add_circle</span>
+                  </div>
+                  <span class="text-xs font-bold text-secondary block truncate mt-1">KOSONG / OPEN</span>
+                  <span class="text-[10px] text-on-secondary-container font-medium block">Rp 25.000.000</span>
+                  <div class="mt-1 text-[9px] text-secondary font-semibold uppercase tracking-wider">Assign Sponsor</div>
+                </div>
+
+                <!-- Booth C-06: AVAILABLE SLOT -->
+                <div id="booth-C-06" onclick="selectBooth('C-06')" class="booth-card cursor-pointer p-2.5 rounded-lg bg-secondary-container/20 hover:bg-secondary-container/40 transition-all text-left relative overflow-hidden group border border-secondary/30">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-bold text-secondary">C-06</span>
+                    <span class="material-symbols-outlined text-[14px] text-secondary">add_circle</span>
+                  </div>
+                  <span class="text-xs font-bold text-secondary block truncate mt-1">KOSONG / OPEN</span>
+                  <span class="text-[10px] text-on-secondary-container font-medium block">Rp 25.000.000</span>
+                  <div class="mt-1 text-[9px] text-secondary font-semibold uppercase tracking-wider">Assign Sponsor</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ZONE BOTTOM: Entrance Turnstiles, FOH & Medical Hub -->
+            <div class="relative z-10 w-full mt-6 pt-4 border-t border-surface-container flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-on-surface-variant">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-lg bg-surface-container font-medium">🎧 FoH Sound & Lighting Console Desk</span>
+                <span class="px-3 py-1 rounded-lg bg-surface-container font-medium">🚑 Posko Medis & K3</span>
+              </div>
+              <div class="flex items-center gap-2 font-medium">
+                <span class="px-3 py-1 rounded-lg bg-primary-container text-on-primary">🎟️ Pintu Masuk VIP & Turnstile Peserta (North Entrance)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Canvas Legend Strip -->
+          <div class="pt-3 border-t border-surface-container flex flex-wrap items-center justify-between gap-3 text-xs text-on-surface-variant">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="font-semibold text-on-surface">Legenda Denah:</span>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-primary-container"></span>
+                <span>Diamond Island (6x6m)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-tertiary-fixed"></span>
+                <span>Gold Strategic (4x4m)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-surface-container-high"></span>
+                <span>Silver Standard (3x3m)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-secondary"></span>
+                <span>Tersedia / Siap Assign</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 text-[11px]">
+              <span class="material-symbols-outlined text-[14px]">touch_app</span>
+              <span>Klik salah satu booth untuk inspeksi teknis & kelistrikan</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Table Grid View (Alternate Mode) -->
+        <div id="gridTableView" class="hidden bg-surface-lowest rounded-2xl shadow-sm border border-surface-container p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-title-md font-bold text-on-surface text-base">Daftar Inventaris Seluruh Booth & Alokasi</h3>
+            <span class="text-xs text-on-surface-variant">Total 16 Slot (14 Terisi, 2 Tersedia)</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-surface-container-low text-xs text-on-surface-variant uppercase font-semibold">
+                <tr>
+                  <th class="p-3 rounded-l-lg">Kode</th>
+                  <th class="p-3">Perusahaan / Sponsor</th>
+                  <th class="p-3">Tipe & Ukuran</th>
+                  <th class="p-3">Daya Listrik</th>
+                  <th class="p-3">PIC Lapangan</th>
+                  <th class="p-3">Status</th>
+                  <th class="p-3 text-right rounded-r-lg">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="gridTableBody" class="divide-y divide-surface-container text-xs">
+                <!-- Dynamically populated or rendered -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Contractor & Ground Support Banner -->
+        <div class="bg-surface-lowest rounded-2xl p-4 shadow-sm border border-surface-container flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">engineering</span>
+            </div>
+            <div>
+              <span class="font-title-md font-bold text-on-surface text-sm">Kontraktor Booth Utama: PT Kreasi Pameran Visual</span>
+              <p class="text-xs text-on-surface-variant">
+                Tim Lapangan: 14 Kru Standby • PIC: <strong class="text-on-surface">Hendra Kusuma</strong> (HT Saluran 04 • +62 813-8890-1122)
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="panggilKruHT()" class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-highest text-on-surface text-xs font-semibold transition-colors">
+              Panggil HT Kru
+            </button>
+            <button onclick="openModalChecklist()" class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary text-xs font-semibold hover:opacity-90 transition-opacity">
+              Lihat Checklist Teknis
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Selected Booth Inspector (4 Cols) -->
+      <div class="xl:col-span-4 flex flex-col gap-4">
+
+        <!-- Inspector Card -->
+        <div class="bg-surface-lowest rounded-2xl p-5 shadow-sm border border-surface-container flex flex-col gap-4 sticky top-24" id="inspectorPanel">
+          <!-- Inspector Header -->
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded font-label-sm text-xs font-bold bg-primary-container text-on-primary" id="inspectorBoothTag">Booth A-01</span>
+                <span class="text-xs text-on-surface-variant" id="inspectorTypeTag">Diamond Island • 6x6m</span>
+              </div>
+              <h2 class="font-headline-sm font-bold text-on-surface mt-1.5 text-lg" id="inspectorTitle">Google Cloud Indonesia</h2>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container text-xs font-semibold flex items-center gap-1 shrink-0" id="inspectorStatusBadge">
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              Siap Pakai
+            </span>
+          </div>
+
+          <!-- PIC Info -->
+          <div class="p-3.5 rounded-xl bg-surface-container-low flex items-center justify-between" id="inspectorPicContainer">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-xs shrink-0" id="inspectorPicAvatar">
+                AP
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="text-xs font-bold text-on-surface truncate" id="inspectorPicName">Adisti Pratama</span>
+                <span class="text-[11px] text-on-surface-variant truncate" id="inspectorPicRole">Lead Partner Marketing • Google ID</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <a id="inspectorPicPhone" href="tel:+62811234567" class="w-8 h-8 rounded-full bg-surface-lowest hover:bg-surface-highest flex items-center justify-center text-on-surface transition-colors" title="Telepon PIC">
+                <span class="material-symbols-outlined text-[16px]">phone</span>
+              </a>
+              <a id="inspectorPicMail" href="mailto:adisti.p@google.com" class="w-8 h-8 rounded-full bg-surface-lowest hover:bg-surface-highest flex items-center justify-center text-on-surface transition-colors" title="Kirim Email">
+                <span class="material-symbols-outlined text-[16px]">mail</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Utility & Specs -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3 rounded-xl bg-surface-container-low">
+              <div class="flex items-center justify-between text-on-surface-variant text-[11px] mb-1">
+                <span>Alokasi Daya</span>
+                <span class="material-symbols-outlined text-[14px] text-amber-500">bolt</span>
+              </div>
+              <span class="font-bold text-on-surface text-sm block" id="inspectorPower">10 kVA (3 Phase)</span>
+              <span class="text-[10px] text-secondary font-medium">Beban Terpakai: 62%</span>
+            </div>
+            <div class="p-3 rounded-xl bg-surface-container-low">
+              <div class="flex items-center justify-between text-on-surface-variant text-[11px] mb-1">
+                <span>Jaringan LAN</span>
+                <span class="material-symbols-outlined text-[14px] text-primary">lan</span>
+              </div>
+              <span class="font-bold text-on-surface text-sm block" id="inspectorNetwork">Dedicated 1 Gbps</span>
+              <span class="text-[10px] text-on-surface-variant">2 Drop Points RJ45</span>
+            </div>
+          </div>
+
+          <!-- Facilities Included -->
+          <div>
+            <span class="text-xs font-bold text-on-surface uppercase tracking-wider block mb-2">Fasilitas & Furnitur:</span>
+            <ul class="space-y-1.5 text-xs text-on-surface-variant" id="inspectorFacilities">
+              <li class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px] text-secondary">check</span>
+                <span>1x Two-Story Lounge Konstruksi Khusus</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px] text-secondary">check</span>
+                <span>1x LED Videowall Stand 3x2m P2.5</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px] text-secondary">check</span>
+                <span>4x Bar Stool & 2x Meja Dealing Konsultasi</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px] text-secondary">check</span>
+                <span>Pembersihan Harian & Keamanan 24 Jam</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contract & Value -->
+          <div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between text-xs">
+            <div>
+              <span class="text-on-surface-variant block text-[11px]">Nilai Kontrak SPK:</span>
+              <span class="font-bold text-on-surface text-sm" id="inspectorContractValue">Rp 75.000.000</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-semibold text-[11px]">Lunas (100%)</span>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col gap-2 pt-2 border-t border-surface-container">
+            <button id="btnActionEditPower" onclick="openModalEditPower()" class="w-full py-2.5 rounded-xl bg-primary-container text-on-primary font-semibold text-xs flex items-center justify-center gap-2 hover:opacity-95 transition-opacity shadow-sm">
+              <span class="material-symbols-outlined text-[16px]">tune</span>
+              <span>Edit Alokasi Daya & Fasilitas</span>
+            </button>
+            <button id="btnActionAssign" onclick="openModalAlokasiCurrent()" class="hidden w-full py-2.5 rounded-xl bg-secondary text-on-secondary font-semibold text-xs flex items-center justify-center gap-2 hover:opacity-95 transition-opacity shadow-sm">
+              <span class="material-symbols-outlined text-[16px]">assignment_turned_in</span>
+              <span>Alokasikan Mitra Sponsor Ini</span>
+            </button>
+            <button onclick="openModalChecklist()" class="w-full py-2 rounded-xl bg-surface-container hover:bg-surface-highest text-on-surface font-medium text-xs transition-colors flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]">fact_check</span>
+              <span>Lihat Checklist Kesiapan Booth</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Trafo Electrical Load Visualizer Widget -->
+        <div class="bg-surface-lowest rounded-2xl p-5 shadow-sm border border-surface-container">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary-container text-[20px]">speed</span>
+              <span class="font-title-md font-bold text-on-surface text-sm">Beban Trafo Hall 1</span>
+            </div>
+            <span class="text-xs text-secondary font-semibold">Cadangan 66 kVA</span>
+          </div>
+          <div class="w-full h-3.5 rounded-full bg-surface-container overflow-hidden flex p-0.5 mb-2">
+            <div class="h-full bg-primary-container rounded-l-full" style="width: 56%;" title="Beban Terpakai: 84 kVA"></div>
+            <div class="h-full bg-secondary" style="width: 7%;" title="Alokasi Booth A-01: 10 kVA"></div>
+          </div>
+          <div class="flex justify-between items-center text-[11px] text-on-surface-variant">
+            <span>Terpakai: <strong>84 kVA</strong> / 150 kVA</span>
+            <span class="text-secondary font-medium">Headroom 37% Aman</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- MODAL 1: ALOKASI SPONSOR KE BOOTH (C-05/C-06/etc) -->
+  <div id="modalAlokasiSponsor" class="fixed inset-0 bg-primary/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="w-full max-w-2xl bg-surface-lowest rounded-2xl shadow-2xl overflow-hidden my-auto flex flex-col max-h-[90vh]">
+      <!-- Modal Header -->
+      <div class="p-5 bg-surface-container-low flex flex-col gap-2 relative border-b border-surface-container">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary font-bold text-xs" id="modalAlokasiBoothCode">Booth C-05</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">Status: Kosong / Open</span>
+            <span class="text-xs text-on-surface-variant">Tarif: Rp 25.000.000</span>
+          </div>
+          <button onclick="closeModalAlokasi()" class="w-8 h-8 rounded-full bg-surface-highest hover:bg-surface-dim text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+        <h2 class="font-headline-sm font-bold text-on-surface text-lg">Alokasikan Mitra Sponsor ke Booth</h2>
+        <p class="text-xs text-on-surface-variant">Pilih perusahaan terdaftar dari database Sheets atau tambahkan mitra baru.</p>
+      </div>
+
+      <!-- Modal Body Form -->
+      <form id="formAlokasiSponsor" onsubmit="handleAlokasiSubmit(event)" class="p-6 space-y-4 overflow-y-auto">
+        <div>
+          <label class="block text-xs font-bold text-on-surface uppercase mb-1.5">Pilih Perusahaan Sponsor</label>
+          <select id="selectSponsorCompany" class="w-full p-2.5 rounded-xl border border-surface-container bg-surface-container-low text-on-surface text-xs font-medium focus:ring-2 focus:ring-primary focus:outline-none">
+            <option value="Supabase Indonesia">Supabase Indonesia — Komitmen Rp 35.000.000</option>
+            <option value="Algolia Search">Algolia Search — Komitmen Rp 25.000.000</option>
+            <option value="Prisma ORM">Prisma Data Platform — Komitmen Rp 25.000.000</option>
+            <option value="Vercel Next.js">Vercel Deployment — Komitmen Rp 35.000.000</option>
+            <option value="NEW">+ Tambah Perusahaan Baru...</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Nama PIC Sponsor</label>
+            <input type="text" id="allocPicName" value="Farhan Maulana" required class="w-full p-2.5 rounded-xl border border-surface-container bg-surface-container-low text-xs text-on-surface"/>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Nomor WhatsApp PIC</label>
+            <input type="tel" id="allocPicPhone" value="+628119823441" required class="w-full p-2.5 rounded-xl border border-surface-container bg-surface-container-low text-xs text-on-surface"/>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Paket Booth</label>
+            <select id="allocPackage" class="w-full p-2.5 rounded-xl border border-surface-container bg-surface-container-low text-xs text-on-surface">
+              <option value="Silver Standard (3x3m)">Silver Standard (3x3m)</option>
+              <option value="Gold Strategic (4x4m)">Gold Strategic (4x4m)</option>
+              <option value="Diamond Island (6x6m)">Diamond Island (6x6m)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Nilai Kontrak (IDR)</label>
+            <input type="number" id="allocContractValue" value="25000000" class="w-full p-2.5 rounded-xl border border-surface-container bg-surface-container-low text-xs text-on-surface"/>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-on-surface mb-1">Catatan Khusus Instalasi & Display</label>
+          <textarea id="allocNotes" rows="2" class="w-full p-2.5 rounded-xl border border-surface-container bg-surface-container-low text-xs text-on-surface" placeholder="e.g. Butuh TV monitor 55 inch dan rak brosur..."></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-surface-container">
+          <button type="button" onclick="closeModalAlokasi()" class="px-4 py-2 rounded-xl bg-surface-container hover:bg-surface-highest text-xs font-semibold text-on-surface transition-colors">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-primary-container text-on-primary text-xs font-semibold hover:opacity-95 shadow-sm transition-opacity">
+            Konfirmasi & Terbitkan Penempatan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: EDIT ALOKASI DAYA LISTRIK & FASILITAS BOOTH -->
+  <div id="modalEditPower" class="fixed inset-0 bg-primary/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="w-full max-w-2xl bg-surface-lowest rounded-2xl shadow-2xl overflow-hidden my-auto flex flex-col max-h-[90vh]">
+      <div class="p-5 bg-surface-container-low flex items-center justify-between border-b border-surface-container">
+        <div>
+          <span class="text-xs font-bold text-primary-container uppercase tracking-wider block" id="editPowerBoothCode">Booth A-01 • Google Cloud</span>
+          <h2 class="font-headline-sm font-bold text-on-surface text-lg">Alokasi Daya Listrik & Utilitas</h2>
+        </div>
+        <button onclick="closeModalEditPower()" class="w-8 h-8 rounded-full bg-surface-highest hover:bg-surface-dim text-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 overflow-y-auto">
+        <label class="block text-xs font-bold text-on-surface uppercase">Pilihan Kapasitas Daya Listrik</label>
+        
+        <div class="space-y-2">
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-surface-container bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+            <input type="radio" name="power_opt" value="4 kVA (1-Phase / 16A)" class="mt-1 accent-primary"/>
+            <div class="flex-1 text-xs">
+              <div class="flex justify-between font-bold text-on-surface">
+                <span>4 kVA (1-Phase / 16A)</span>
+                <span>Rp 4.500.000</span>
+              </div>
+              <p class="text-on-surface-variant mt-0.5">Standar pencahayaan booth, TV monitor & laptop charging.</p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-surface-container bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+            <input type="radio" name="power_opt" value="6 kVA (1-Phase / 25A)" class="mt-1 accent-primary"/>
+            <div class="flex-1 text-xs">
+              <div class="flex justify-between font-bold text-on-surface">
+                <span>6 kVA (1-Phase / 25A)</span>
+                <span>Rp 6.800.000</span>
+              </div>
+              <p class="text-on-surface-variant mt-0.5">Kebutuhan sound system sedang & TV monitor 65 inch.</p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 rounded-xl border-2 border-primary bg-primary-container/10 cursor-pointer">
+            <input type="radio" name="power_opt" value="10 kVA (3-Phase / 16A)" checked class="mt-1 accent-primary"/>
+            <div class="flex-1 text-xs">
+              <div class="flex justify-between font-bold text-on-surface">
+                <span class="text-primary-container">10 kVA (3-Phase / 16A per Phase) ★ Rekomendasi</span>
+                <span class="font-bold text-primary-container">Rp 11.500.000</span>
+              </div>
+              <p class="text-on-surface-variant mt-0.5">Ideal untuk LED videowall kubus, demo server rack, dan workstation konsultan.</p>
+            </div>
+          </label>
+        </div>
+
+        <div class="pt-3 border-t border-surface-container">
+          <label class="block text-xs font-bold text-on-surface uppercase mb-2">Fasilitas Tambahan</label>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <label class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low cursor-pointer">
+              <input type="checkbox" checked class="accent-primary rounded"/>
+              <span>Dedicated RJ45 LAN 1 Gbps</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low cursor-pointer">
+              <input type="checkbox" checked class="accent-primary rounded"/>
+              <span>LED Videowall Rigging Hook</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low cursor-pointer">
+              <input type="checkbox" checked class="accent-primary rounded"/>
+              <span>4 Bar Stool & Dealing Table</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low cursor-pointer">
+              <input type="checkbox" class="accent-primary rounded"/>
+              <span>Dispenser & Coffee Machine Hub</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-surface-container">
+          <button type="button" onclick="closeModalEditPower()" class="px-4 py-2 rounded-xl bg-surface-container hover:bg-surface-highest text-xs font-semibold text-on-surface transition-colors">
+            Batal
+          </button>
+          <button type="button" onclick="savePowerAllocation()" class="px-5 py-2 rounded-xl bg-primary-container text-on-primary text-xs font-semibold hover:opacity-95 shadow-sm transition-opacity">
+            Simpan Perubahan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CHECKLIST KESIAPAN TEKNIS BOOTH -->
+  <div id="modalChecklist" class="fixed inset-0 bg-primary/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="w-full max-w-xl bg-surface-lowest rounded-2xl shadow-2xl overflow-hidden my-auto flex flex-col max-h-[90vh]">
+      <div class="p-5 bg-surface-container-low flex items-center justify-between border-b border-surface-container">
+        <div>
+          <span class="text-xs font-bold text-primary-container uppercase tracking-wider block">Inspeksi Safety & Kesiapan</span>
+          <h2 class="font-headline-sm font-bold text-on-surface text-lg">Checklist Kesiapan Booth Lapangan</h2>
+        </div>
+        <button onclick="closeModalChecklist()" class="w-8 h-8 rounded-full bg-surface-highest hover:bg-surface-dim text-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-3 overflow-y-auto text-xs">
+        <label class="flex items-start gap-3 p-3 rounded-xl bg-surface-container-low cursor-pointer">
+          <input type="checkbox" checked class="mt-0.5 accent-secondary"/>
+          <div>
+            <span class="font-bold text-on-surface block">Struktur Rigging & Backdrop Clear</span>
+            <span class="text-on-surface-variant">Uji beban statis pipa truss & tidak mengganggu jalur evakuasi pemadam.</span>
+          </div>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded-xl bg-surface-container-low cursor-pointer">
+          <input type="checkbox" checked class="mt-0.5 accent-secondary"/>
+          <div>
+            <span class="font-bold text-on-surface block">Uji Arus Beban Listrik (Megger Test)</span>
+            <span class="text-on-surface-variant">Insulasi kabel induk MCB aman, tidak ada kebocoran arus ground &lt; 2 Ohm.</span>
+          </div>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded-xl bg-surface-container-low cursor-pointer">
+          <input type="checkbox" checked class="mt-0.5 accent-secondary"/>
+          <div>
+            <span class="font-bold text-on-surface block">APAR Co2 3kg Standby</span>
+            <span class="text-on-surface-variant">Tersedia tabung pemadam api di sudut belakang booth sesuai SOP K3 ICE BSD.</span>
+          </div>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded-xl bg-surface-container-low cursor-pointer">
+          <input type="checkbox" class="mt-0.5 accent-secondary"/>
+          <div>
+            <span class="font-bold text-on-surface block">Serah Terima Kunci & Briefing PIC Booth</span>
+            <span class="text-on-surface-variant">Badge lanyard kru vendor diserahkan dan PIC siap stand jam 08:00 WIB.</span>
+          </div>
+        </label>
+
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-surface-container">
+          <button type="button" onclick="closeModalChecklist()" class="px-5 py-2 rounded-xl bg-primary-container text-on-primary text-xs font-semibold hover:opacity-95 shadow-sm">
+            Tutup Checklist
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 bg-primary-container text-on-primary px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 transform translate-y-24 transition-transform duration-300 z-50">
+    <span class="material-symbols-outlined text-secondary" id="toastIcon">check_circle</span>
+    <span class="text-xs font-medium" id="toastMessage">Pesan pemberitahuan</span>
+  </div>
+
+  <script>
+    const SCRIPT_URL = '<?= ScriptApp.getService().getUrl() ?>';
+
+    // State data
+    let currentZoom = 1.0;
+    let selectedBoothId = 'A-01';
+
+    // Mock dataset (fallback & immediate display)
+    const boothsData = {
+      'A-01': {
+        code: 'A-01',
+        name: 'Google Cloud Indonesia',
+        type: 'Diamond Island • 6x6m',
+        status: 'Siap Pakai',
+        statusClass: 'bg-secondary-container/40 text-on-secondary-container',
+        pic: 'Adisti Pratama',
+        role: 'Lead Partner Marketing • Google ID',
+        phone: '+62811234567',
+        email: 'adisti.p@google.com',
+        power: '10 kVA (3 Phase)',
+        network: 'Dedicated 1 Gbps',
+        contract: 'Rp 75.000.000',
+        facilities: [
+          '1x Two-Story Lounge Konstruksi Khusus',
+          '1x LED Videowall Stand 3x2m P2.5',
+          '4x Bar Stool & 2x Meja Dealing Konsultasi',
+          'Pembersihan Harian & Keamanan 24 Jam'
+        ]
+      },
+      'A-02': {
+        code: 'A-02',
+        name: 'AWS Indonesia',
+        type: 'Diamond Island • 6x6m',
+        status: 'Siap Pakai',
+        statusClass: 'bg-secondary-container/40 text-on-secondary-container',
+        pic: 'Reyhan Alamsyah',
+        role: 'Enterprise Partnership Head',
+        phone: '+62812987654',
+        email: 'reyhan.a@amazon.com',
+        power: '10 kVA (3 Phase)',
+        network: 'Dedicated 1 Gbps',
+        contract: 'Rp 75.000.000',
+        facilities: [
+          'Two-Story Cloud Lounge',
+          'Workstation Bar 4 Unit',
+          'Interactive Touchscreen 65 inch',
+          'Dedicated High-Speed WiFi'
+        ]
+      },
+      'B-01': {
+        code: 'B-01',
+        name: 'Telkomsel Enterprise',
+        type: 'Gold Strategic • 4x4m',
+        status: 'Inspeksi Listrik',
+        statusClass: 'bg-amber-100 text-amber-900',
+        pic: 'Dian Permadi',
+        role: 'B2B Sales Lead',
+        phone: '+628119001122',
+        email: 'dian.p@telkomsel.co.id',
+        power: '8 kVA (3 Phase)',
+        network: '5G Demo Tower Router',
+        contract: 'Rp 45.000.000',
+        facilities: ['Mini Tower 5G Mockup', '2x Dealing Table', '3x Bar Stool']
+      },
+      'B-02': {
+        code: 'B-02',
+        name: 'Bank Mandiri API Hub',
+        type: 'Gold Strategic • 4x4m',
+        status: 'Siap Operasi',
+        statusClass: 'bg-secondary-container/40 text-on-secondary-container',
+        pic: 'Satria Wicaksono',
+        role: 'Digital Banking Head',
+        phone: '+62812334455',
+        email: 'satria.w@bankmandiri.co.id',
+        power: '6 kVA (1 Phase)',
+        network: 'Dedicated 500 Mbps',
+        contract: 'Rp 45.000.000',
+        facilities: ['Interactive Banking Kiosk', 'Backdrop LED Bar', 'Brochure Stand']
+      },
+      'B-03': {
+        code: 'B-03',
+        name: 'Microsoft Azure',
+        type: 'Gold Strategic • 4x4m',
+        status: 'Siap Operasi',
+        statusClass: 'bg-secondary-container/40 text-on-secondary-container',
+        pic: 'Nadia Salsabila',
+        role: 'Azure Developer Advocate',
+        phone: '+62817654321',
+        email: 'nadia.s@microsoft.com',
+        power: '6 kVA (1 Phase)',
+        network: 'Dedicated 500 Mbps',
+        contract: 'Rp 45.000.000',
+        facilities: ['AI Demo Pods', 'TV Monitor 65 inch', 'Dealing Table']
+      },
+      'B-04': {
+        code: 'B-04',
+        name: 'Cisco Secure',
+        type: 'Gold Strategic • 4x4m',
+        status: 'Siap Operasi',
+        statusClass: 'bg-secondary-container/40 text-on-secondary-container',
+        pic: 'Budi Santoso',
+        role: 'Security Specialist',
+        phone: '+62813112233',
+        email: 'budi.s@cisco.com',
+        power: '6 kVA (1 Phase)',
+        network: 'Dedicated 500 Mbps',
+        contract: 'Rp 45.000.000',
+        facilities: ['Cyber Defense Lab Demo', 'Server Rack Mockup', '3x Bar Stool']
+      },
+      'C-01': {
+        code: 'C-01',
+        name: 'Midtrans Pay',
+        type: 'Silver Standard • 3x3m',
+        status: 'Siap Operasi',
+        statusClass: 'bg-secondary-container/40 text-on-secondary-container',
+        pic: 'Kevin Ardiansyah',
+        role: 'Merchant Acquisition',
+        phone: '+62815778899',
+        email: 'kevin@midtrans.com',
+        power: '4 kVA (1 Phase)',
+        network: 'Shared LAN 100 Mbps',
+        contract: 'Rp 25.000.000',
+        facilities: ['Standard Shell Scheme 3x3m', '1x Meja + 2 Kursi', 'Spotlight LED']
+      },
+      'C-02': {
+        code: 'C-02',
+        name: 'Xendit Pay',
+        type: 'Silver Standard • 3x3m',
+        status: 'Siap Operasi',
+        statusClass: 'bg-secondary-container/40 text-on-secondary-container',
+        pic: 'Rina Oktavia',
+        role: 'Partnership Manager',
+        phone: '+62816998877',
+        email: 'rina@xendit.co',
+        power: '4 kVA (1 Phase)',
+        network: 'Shared LAN 100 Mbps',
+        contract: 'Rp 25.000.000',
+        facilities: ['Standard Shell Scheme 3x3m', '1x Meja + 2 Kursi', 'Spotlight LED']
+      },
+      'C-03': {
+        code: 'C-03',
+        name: 'Databricks',
+        type: 'Silver Standard • 3x3m',
+        status: 'Siap Operasi',
+        statusClass: 'bg-secondary-container/40 text-on-secondary-container',
+        pic: 'Tommy Pratama',
+        role: 'Solutions Architect',
+        phone: '+62818123456',
+        email: 'tommy@databricks.com',
+        power: '4 kVA (1 Phase)',
+        network: 'Shared LAN 100 Mbps',
+        contract: 'Rp 25.000.000',
+        facilities: ['Standard Shell Scheme 3x3m', '1x Meja + 2 Kursi', 'TV Monitor 43 inch']
+      },
+      'C-04': {
+        code: 'C-04',
+        name: 'MongoDB ID',
+        type: 'Silver Standard • 3x3m',
+        status: 'Siap Operasi',
+        statusClass: 'bg-secondary-container/40 text-on-secondary-container',
+        pic: 'Ayu Lestari',
+        role: 'Community Lead',
+        phone: '+62819876543',
+        email: 'ayu@mongodb.com',
+        power: '4 kVA (1 Phase)',
+        network: 'Shared LAN 100 Mbps',
+        contract: 'Rp 25.000.000',
+        facilities: ['Standard Shell Scheme 3x3m', '1x Meja + 2 Kursi', 'Swag Counter']
+      },
+      'C-05': {
+        code: 'C-05',
+        name: 'KOSONG / AVAILABLE',
+        type: 'Silver Standard • 3x3m',
+        status: 'Open / Tersedia',
+        statusClass: 'bg-error-container text-on-error-container',
+        pic: 'Belum Ditugaskan',
+        role: 'Menunggu Penempatan Sponsor',
+        phone: '-',
+        email: '-',
+        power: '4 kVA (Default)',
+        network: 'Standar 100 Mbps',
+        contract: 'Rp 25.000.000 (Tarif Slot)',
+        facilities: ['Standard Shell Scheme 3x3m', '1x Meja + 2 Kursi', '1x MCB 4 kVA']
+      },
+      'C-06': {
+        code: 'C-06',
+        name: 'KOSONG / AVAILABLE',
+        type: 'Silver Standard • 3x3m',
+        status: 'Open / Tersedia',
+        statusClass: 'bg-error-container text-on-error-container',
+        pic: 'Belum Ditugaskan',
+        role: 'Menunggu Penempatan Sponsor',
+        phone: '-',
+        email: '-',
+        power: '4 kVA (Default)',
+        network: 'Standar 100 Mbps',
+        contract: 'Rp 25.000.000 (Tarif Slot)',
+        facilities: ['Standard Shell Scheme 3x3m', '1x Meja + 2 Kursi', '1x MCB 4 kVA']
+      }
+    };
+
+    function selectBooth(id) {
+      selectedBoothId = id;
+      const b = boothsData[id];
+      if (!b) return;
+
+      // Highlight active card
+      document.querySelectorAll('.booth-card').forEach(el => {
+        el.classList.remove('ring-2', 'ring-primary-container', 'shadow-lg');
+      });
+      const targetCard = document.getElementById(`booth-${id}`);
+      if (targetCard) {
+        targetCard.classList.add('ring-2', 'ring-primary-container', 'shadow-lg');
+      }
+
+      // Update Inspector Panel
+      document.getElementById('inspectorBoothTag').textContent = `Booth ${b.code}`;
+      document.getElementById('inspectorTypeTag').textContent = b.type;
+      document.getElementById('inspectorTitle').textContent = b.name;
+      
+      const badge = document.getElementById('inspectorStatusBadge');
+      badge.textContent = b.status;
+      badge.className = `px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1 shrink-0 ${b.statusClass}`;
+
+      document.getElementById('inspectorPicName').textContent = b.pic;
+      document.getElementById('inspectorPicRole').textContent = b.role;
+      document.getElementById('inspectorPicPhone').href = b.phone !== '-' ? `tel:${b.phone}` : '#';
+      document.getElementById('inspectorPicMail').href = b.email !== '-' ? `mailto:${b.email}` : '#';
+
+      document.getElementById('inspectorPower').textContent = b.power;
+      document.getElementById('inspectorNetwork').textContent = b.network;
+      document.getElementById('inspectorContractValue').textContent = b.contract;
+
+      // Avatar initials
+      const initials = b.pic !== 'Belum Ditugaskan' ? b.pic.split(' ').map(n=>n[0]).join('').substring(0,2) : '--';
+      document.getElementById('inspectorPicAvatar').textContent = initials;
+
+      // Facilities list
+      const ul = document.getElementById('inspectorFacilities');
+      ul.innerHTML = '';
+      b.facilities.forEach(f => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center gap-2';
+        li.innerHTML = `<span class="material-symbols-outlined text-[16px] text-secondary">check</span><span>${f}</span>`;
+        ul.appendChild(li);
+      });
+
+      // Toggle Assign Button for empty booths
+      const btnAssign = document.getElementById('btnActionAssign');
+      const btnEditPower = document.getElementById('btnActionEditPower');
+      if (b.name.includes('KOSONG') || b.status.includes('Open')) {
+        btnAssign.classList.remove('hidden');
+        btnEditPower.classList.add('hidden');
+      } else {
+        btnAssign.classList.add('hidden');
+        btnEditPower.classList.remove('hidden');
+      }
+    }
+
+    // Zoom handlers
+    function adjustZoom(delta) {
+      currentZoom = Math.min(Math.max(0.6, currentZoom + delta), 1.6);
+      document.getElementById('mapCanvasWrapper').style.transform = `scale(${currentZoom})`;
+      document.getElementById('zoomLabel').textContent = `${Math.round(currentZoom * 100)}%`;
+    }
+
+    function resetZoom() {
+      currentZoom = 1.0;
+      document.getElementById('mapCanvasWrapper').style.transform = `scale(1)`;
+      document.getElementById('zoomLabel').textContent = `100%`;
+    }
+
+    // Switch Halls
+    function switchHall(hall) {
+      const btnH1 = document.getElementById('btnHall1');
+      const btnH2 = document.getElementById('btnHall2');
+      const btnFoy = document.getElementById('btnFoyer');
+      const title = document.getElementById('activeHallTitle');
+
+      btnH1.className = 'px-3.5 py-1.5 rounded-full text-xs text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1.5';
+      btnH2.className = 'px-3.5 py-1.5 rounded-full text-xs text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1.5';
+      btnFoy.className = 'px-3.5 py-1.5 rounded-full text-xs text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1.5';
+
+      if (hall === 'hall1') {
+        btnH1.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-primary-container text-on-primary shadow-sm flex items-center gap-1.5 transition-all';
+        title.textContent = 'ICE BSD Hall 1 • Exhibition Floor';
+        showToast('Memuat Hall 1 - Main Expo');
+      } else if (hall === 'hall2') {
+        btnH2.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-primary-container text-on-primary shadow-sm flex items-center gap-1.5 transition-all';
+        title.textContent = 'ICE BSD Hall 2 • Workshop & Startup Pods';
+        showToast('Memuat Hall 2 - Workshop Area');
+      } else {
+        btnFoy.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-primary-container text-on-primary shadow-sm flex items-center gap-1.5 transition-all';
+        title.textContent = 'Foyer Utama • Meja Registrasi VIP & Press Hub';
+        showToast('Memuat Foyer & Check-in Area');
+      }
+    }
+
+    // View Modes
+    function setViewMode(mode) {
+      const visualView = document.getElementById('visualCanvasView');
+      const tableView = document.getElementById('gridTableView');
+      const btnV = document.getElementById('btnModeVisual');
+      const btnG = document.getElementById('btnModeGrid');
+      const btnH = document.getElementById('btnModeHeatmap');
+
+      btnV.className = 'px-3 py-1 rounded-full text-xs text-on-surface-variant hover:text-on-surface flex items-center gap-1';
+      btnG.className = 'px-3 py-1 rounded-full text-xs text-on-surface-variant hover:text-on-surface flex items-center gap-1';
+      btnH.className = 'px-3 py-1 rounded-full text-xs text-on-surface-variant hover:text-on-surface flex items-center gap-1';
+
+      if (mode === 'visual') {
+        btnV.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-primary-container text-on-primary flex items-center gap-1';
+        visualView.classList.remove('hidden');
+        tableView.classList.add('hidden');
+      } else if (mode === 'grid') {
+        btnG.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-primary-container text-on-primary flex items-center gap-1';
+        visualView.classList.add('hidden');
+        tableView.classList.remove('hidden');
+        renderTableView();
+      } else {
+        btnH.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-primary-container text-on-primary flex items-center gap-1';
+        visualView.classList.remove('hidden');
+        tableView.classList.add('hidden');
+        showToast('Mode Heatmap: Kepadatan traffic tertinggi di Panggung Utama dan Booth Diamond A-01');
+      }
+    }
+
+    function renderTableView() {
+      const tbody = document.getElementById('gridTableBody');
+      tbody.innerHTML = '';
+      Object.keys(boothsData).forEach(k => {
+        const b = boothsData[k];
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-surface-container-low transition-colors cursor-pointer';
+        tr.onclick = () => { setViewMode('visual'); selectBooth(b.code); };
+        tr.innerHTML = `
+          <td class="p-3 font-bold text-on-surface">${b.code}</td>
+          <td class="p-3 font-semibold text-on-surface">${b.name}</td>
+          <td class="p-3 text-on-surface-variant">${b.type}</td>
+          <td class="p-3 font-medium">${b.power}</td>
+          <td class="p-3 text-on-surface-variant">${b.pic}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${b.statusClass}">${b.status}</span></td>
+          <td class="p-3 text-right">
+            <button class="px-2.5 py-1 rounded-lg bg-surface-container text-xs font-semibold hover:bg-surface-highest">Inspeksi</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Modals
+    function openModalAlokasi(code) {
+      document.getElementById('modalAlokasiBoothCode').textContent = `Booth ${code}`;
+      document.getElementById('modalAlokasiSponsor').classList.remove('hidden');
+    }
+
+    function openModalAlokasiCurrent() {
+      openModalAlokasi(selectedBoothId);
+    }
+
+    function closeModalAlokasi() {
+      document.getElementById('modalAlokasiSponsor').classList.add('hidden');
+    }
+
+    function openModalEditPower() {
+      document.getElementById('editPowerBoothCode').textContent = `Booth ${selectedBoothId} • ${boothsData[selectedBoothId].name}`;
+      document.getElementById('modalEditPower').classList.remove('hidden');
+    }
+
+    function closeModalEditPower() {
+      document.getElementById('modalEditPower').classList.add('hidden');
+    }
+
+    function savePowerAllocation() {
+      const selectedRadio = document.querySelector('input[name="power_opt"]:checked');
+      if (selectedRadio && boothsData[selectedBoothId]) {
+        boothsData[selectedBoothId].power = selectedRadio.value;
+        selectBooth(selectedBoothId);
+        showToast(`Alokasi daya Booth ${selectedBoothId} berhasil diperbarui: ${selectedRadio.value}`);
+      }
+      closeModalEditPower();
+    }
+
+    function openModalChecklist() {
+      document.getElementById('modalChecklist').classList.remove('hidden');
+    }
+
+    function closeModalChecklist() {
+      document.getElementById('modalChecklist').classList.add('hidden');
+    }
+
+    function handleAlokasiSubmit(e) {
+      e.preventDefault();
+      const comp = document.getElementById('selectSponsorCompany').value;
+      const pic = document.getElementById('allocPicName').value;
+      const phone = document.getElementById('allocPicPhone').value;
+      const val = parseInt(document.getElementById('allocContractValue').value) || 25000000;
+      const notes = document.getElementById('allocNotes').value;
+
+      // Update booth state
+      if (boothsData[selectedBoothId]) {
+        boothsData[selectedBoothId].name = comp;
+        boothsData[selectedBoothId].pic = pic;
+        boothsData[selectedBoothId].phone = phone;
+        boothsData[selectedBoothId].role = 'Partner Representative';
+        boothsData[selectedBoothId].status = 'Terverifikasi (100%)';
+        boothsData[selectedBoothId].statusClass = 'bg-secondary-container/40 text-on-secondary-container';
+        boothsData[selectedBoothId].contract = `Rp ${val.toLocaleString('id-ID')}`;
+
+        // Update card visual
+        const card = document.getElementById(`booth-${selectedBoothId}`);
+        if (card) {
+          card.className = 'booth-card cursor-pointer group rounded-xl p-2.5 bg-surface-lowest shadow-sm hover:shadow text-left border border-transparent';
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold text-on-surface-variant">${selectedBoothId}</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            </div>
+            <span class="text-xs font-semibold text-on-surface block truncate mt-1">${comp}</span>
+            <span class="text-[10px] text-on-surface-variant">3x3m • 4 kVA</span>
+          `;
+        }
+
+        selectBooth(selectedBoothId);
+      }
+
+      closeModalAlokasi();
+      showToast(`Sponsor ${comp} berhasil dialokasikan ke Booth ${selectedBoothId}!`);
+    }
+
+    function panggilKruHT() {
+      showToast('Kru Lapangan PT Kreasi Pameran Visual dipanggil via HT Saluran 04.');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-24');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24');
+      }, 3500);
+    }
+
+    // Dynamic GSheet Loader
+    async function loadDynamicPartners() {
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res && res.vendors && res.vendors.length > 0) {
+              const sel = document.getElementById('selectSponsorCompany');
+              sel.innerHTML = '';
+              res.vendors.forEach(v => {
+                const opt = document.createElement('option');
+                opt.value = v.company_name;
+                opt.textContent = `${v.company_name} — PIC: ${v.pic_name}`;
+                sel.appendChild(opt);
+              });
+              console.log('Vendors loaded from Google Sheets:', res.vendors.length);
+            }
+          })
+          .withFailureHandler((err) => {
+            console.warn('GSheet vendor fetch warning, using default pipeline:', err);
+          })
+          .handleGetVendors({ event_id: 'EVT-2025-001' });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      selectBooth('A-01');
+      loadDynamicPartners();
+    });
+  </script>
+</body>
+</html>

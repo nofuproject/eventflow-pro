@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Rundown & Stage Command Center — EventFlow Pro</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-highest": "#e4e2e2",
+            "secondary": "#006d43",
+            "on-secondary-fixed": "#002111",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#44474f",
+            "tertiary-container": "#271b00",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#b1c6f9",
+            "surface-bright": "#fbf9f8",
+            "surface-tint": "#495e8a",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#e9e8e7",
+            "secondary-fixed": "#9cf5c0",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "inverse-primary": "#b1c6f9",
+            "on-tertiary-container": "#a97e00",
+            "secondary-container": "#99f2bd",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e4e2e1",
+            "outline-variant": "#c5c6d0",
+            "secondary-fixed-dim": "#80d8a5",
+            "surface-container-low": "#f5f3f2",
+            "outline": "#75777f",
+            "on-primary": "#ffffff",
+            "surface-container": "#efeded",
+            "surface": "#fbf9f8",
+            "on-primary-fixed": "#001a42",
+            "surface-dim": "#dbdad9",
+            "on-secondary-fixed-variant": "#005231",
+            "surface-low": "#f5f3f3",
+            "on-background": "#1b1c1b",
+            "tertiary-fixed-dim": "#fbbc01",
+            "primary-fixed": "#d8e2ff",
+            "on-secondary-container": "#0a7147",
+            "on-surface": "#1b1c1c",
+            "on-tertiary-fixed": "#261a00",
+            "on-primary-container": "#7084b3",
+            "status-error": "#ba1a1a",
+            "background": "#fbf9f8",
+            "surface-variant": "#e4e2e1",
+            "on-primary-fixed-variant": "#314671",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "primary": "#00020a",
+            "tertiary-fixed": "#ffdfa0",
+            "primary-container": "#001b44",
+            "error-container": "#ffdad6",
+            "surface-lowest": "#ffffff",
+            "inverse-surface": "#303030",
+            "inverse-on-surface": "#f2f0ef",
+            "tertiary": "#040200"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem"
+          },
+          fontFamily: {
+            "display-lg": ["Manrope", "sans-serif"],
+            "title-md": ["Manrope", "sans-serif"],
+            "label-md": ["Inter", "sans-serif"],
+            "headline-sm": ["Manrope", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "label-lg": ["Inter", "sans-serif"],
+            "headline-lg": ["Manrope", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "headline-md": ["Manrope", "sans-serif"],
+            "label-sm": ["Inter", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #c5c6d0; border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    @keyframes pulse-fast {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .animate-pulse-fast {
+      animation: pulse-fast 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased">
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low flex flex-col z-50 shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="h-16 px-space-lg flex items-center gap-space-sm bg-surface-container-low shrink-0">
+      <div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-on-primary text-[20px]">hub</span>
+      </div>
+      <div class="flex flex-col min-w-0">
+        <span class="font-title-md text-title-md text-primary truncate leading-tight font-bold">EventFlow.Pro</span>
+        <span class="font-label-sm text-label-sm tracking-wider uppercase text-on-surface-variant truncate">Stage Command</span>
+      </div>
+    </div>
+
+    <div class="px-space-md py-space-sm shrink-0">
+      <div class="bg-surface-lowest px-space-sm py-space-xs rounded-lg shadow-sm flex items-center justify-between border border-outline-variant/30">
+        <div class="flex items-center gap-space-xs min-w-0">
+          <span class="w-2 h-2 rounded-full bg-secondary shrink-0 animate-pulse"></span>
+          <span class="font-label-md text-label-md text-on-surface font-semibold truncate" id="eventBadgeName">TechConf IDN 2025</span>
+        </div>
+        <span class="font-label-sm text-label-sm text-secondary bg-secondary-container/30 px-space-xs py-0.5 rounded-full font-bold">LIVE</span>
+      </div>
+    </div>
+
+    <!-- Nav Links -->
+    <nav class="flex-1 overflow-y-auto px-space-sm py-space-xs space-y-1">
+      <div class="px-space-sm py-1 font-label-sm text-label-sm tracking-wider uppercase text-outline">Operasional Utama</div>
+      <a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=buat-event">
+        <span class="material-symbols-outlined text-[20px]">dashboard</span>
+        <span>Dashboard Utama</span>
+      </a>
+      <a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-label-lg text-label-lg bg-primary-container text-on-primary font-bold shadow-sm transition-colors" href="?page=rundown">
+        <span class="material-symbols-outlined text-[20px] text-tertiary-fixed">event_note</span>
+        <span>Jadwal & Rundown</span>
+        <span class="ml-auto w-2 h-2 rounded-full bg-secondary animate-ping"></span>
+      </a>
+      <a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=job-desk">
+        <span class="material-symbols-outlined text-[20px]">assignment_ind</span>
+        <span>Job Desk & Tim</span>
+      </a>
+      <a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=checkin">
+        <span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+        <span>Check-in Scanner</span>
+      </a>
+
+      <div class="pt-space-sm px-space-sm py-1 font-label-sm text-label-sm tracking-wider uppercase text-outline">Manajemen Tim & Peserta</div>
+      <a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=panitia">
+        <span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+        <span>Panitia & Hak Akses</span>
+      </a>
+      <a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=volunteer">
+        <span class="material-symbols-outlined text-[20px]">volunteer_activism</span>
+        <span>Volunteer & Peserta</span>
+      </a>
+      <a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=tiket">
+        <span class="material-symbols-outlined text-[20px]">confirmation_number</span>
+        <span>Registrasi Tiket</span>
+      </a>
+      <a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=keuangan">
+        <span class="material-symbols-outlined text-[20px]">payments</span>
+        <span>Keuangan & Payout</span>
+      </a>
+    </nav>
+
+    <!-- Bottom User -->
+    <div class="p-space-md bg-surface-lowest border-t border-outline-variant/30">
+      <div class="flex items-center gap-space-sm">
+        <div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-on-primary text-[18px]">podium</span>
+        </div>
+        <div class="flex flex-col min-w-0 flex-1">
+          <span class="font-label-lg text-label-lg text-on-surface font-bold truncate">Stage Director</span>
+          <span class="font-body-sm text-body-sm text-secondary font-mono truncate">FoH Intercom: CH 1</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN VIEWPORT WRAPPER -->
+  <div class="pl-64">
+    <!-- TOP HEADER -->
+    <header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-outline-variant/20">
+      <div class="h-16 w-full px-space-gutter flex items-center justify-between gap-space-md">
+        <div class="flex items-center gap-space-sm">
+          <div class="flex items-center gap-space-xs px-space-sm py-1 bg-secondary-container/30 text-secondary rounded-full font-label-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+            <span>Stage Live Control Active</span>
+          </div>
+          <span class="text-outline-variant hidden sm:inline">•</span>
+          <span class="font-body-sm text-on-surface-variant hidden sm:inline">Google Sheet Database: <strong class="text-on-surface font-mono">rundown_sessions</strong></span>
+        </div>
+
+        <div class="flex items-center gap-space-md">
+          <button onclick="fetchRundownData(true)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-lowest text-on-surface hover:bg-surface-highest transition-colors shadow-sm text-xs font-semibold border border-outline-variant/30">
+            <span class="material-symbols-outlined text-[16px]" id="refreshIcon">refresh</span>
+            <span>Sync Sheet</span>
+          </button>
+          <button onclick="openAddSessionModal()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary transition-all shadow-sm text-xs font-semibold">
+            <span class="material-symbols-outlined text-[16px]">add_circle</span>
+            <span>+ Sesi Baru</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative pt-16 bg-surface min-h-screen">
+      <div class="flex flex-col w-full">
+
+        <!-- STICKY TOP COMMAND BAR WITH MASTER CLOCKS -->
+        <section class="sticky top-16 z-30 bg-surface/95 backdrop-blur-xl px-space-gutter py-space-md shadow-[0_12px_32px_rgba(0,27,68,0.06)] border-b border-outline-variant/20">
+          <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-space-md">
+            <!-- Breadcrumb & Title Area -->
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm tracking-wider uppercase font-semibold">
+                <span>Operasional Hari-H</span>
+                <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+                <span class="text-primary font-bold">Jadwal & Rundown Acara</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-space-sm pt-0.5">
+                <h1 class="font-headline-lg text-headline-lg text-primary tracking-tight font-bold">
+                  Rundown & Stage Command Center
+                </h1>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold tracking-wide shadow-sm">
+                  <span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+                  <span id="badgeLiveStatus">LIVE BROADCAST RUNNING • DAY 1</span>
+                </span>
+                <span class="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-highest text-on-surface-variant font-label-sm text-label-sm font-mono">
+                  <span class="material-symbols-outlined text-[14px] text-secondary">wifi_tethering</span>
+                  SMPTE SYNC ACTIVE
+                </span>
+              </div>
+            </div>
+
+            <!-- Live Master Clocks & High-Contrast Timecodes -->
+            <div class="flex flex-wrap items-center gap-space-md">
+              <!-- Master Digital Clock (WIB) -->
+              <div class="flex items-center gap-space-sm bg-surface-lowest px-4 py-2 rounded-xl shadow-sm border border-outline-variant/20">
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-[10px] uppercase tracking-widest text-outline font-semibold">Master Clock (WIB)</span>
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="font-headline-md text-headline-md font-bold text-primary tracking-tight font-mono" id="liveClock">14:25:38</span>
+                    <span class="font-label-sm text-[10px] text-secondary font-bold font-mono">SYNC-NTP</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SMPTE Timecode -->
+              <div class="flex items-center gap-space-sm bg-primary text-on-primary px-4 py-2 rounded-xl shadow-md border border-primary-container">
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-[10px] uppercase tracking-widest text-outline-variant font-semibold">SMPTE Broadcast TC</span>
+                  <span class="font-headline-md text-headline-md font-bold tracking-wider font-mono text-primary-fixed" id="smpteClock">02:25:38:12</span>
+                </div>
+                <span class="material-symbols-outlined text-primary-fixed-dim text-[24px]">videocam</span>
+              </div>
+
+              <!-- Next Session Countdown Warning -->
+              <div class="flex items-center gap-space-sm bg-tertiary-fixed text-on-tertiary-fixed px-4 py-2 rounded-xl shadow-sm border border-tertiary-fixed-dim/30">
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-[10px] uppercase font-bold text-on-tertiary-fixed-variant" id="countdownLabel">Sesi Berikut Dimulai</span>
+                  <div class="flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[18px]">timer</span>
+                    <span class="font-title-md text-title-md font-bold font-mono" id="countdownTimer">04m 22s</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Command Buttons -->
+              <div class="flex items-center gap-2">
+                <button onclick="triggerNextCue()" class="group relative flex items-center gap-2 px-4 py-2 rounded-full bg-primary-container text-on-primary hover:bg-primary transition-all shadow-md active:scale-95" type="button" title="Tekan Spasi untuk Trigger Cue Cepat">
+                  <span class="material-symbols-outlined text-[18px] text-tertiary-fixed">bolt</span>
+                  <span class="font-label-lg text-label-lg font-bold tracking-wide">Trigger Cue Berikutnya</span>
+                  <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] uppercase font-mono bg-white/20 rounded font-normal">Space</kbd>
+                </button>
+                <button onclick="openAddSessionModal(true)" class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-surface-lowest text-on-surface hover:bg-surface-highest transition-colors shadow-sm border border-outline-variant/30" type="button">
+                  <span class="material-symbols-outlined text-[18px] text-error">warning</span>
+                  <span class="font-label-md text-label-md font-semibold">Sesi Darurat</span>
+                </button>
+                <button onclick="printCueSheet()" class="p-2 rounded-full bg-surface-lowest text-on-surface hover:bg-surface-highest transition-colors shadow-sm border border-outline-variant/30" title="Cetak Cue Sheet PDF">
+                  <span class="material-symbols-outlined text-[20px] text-on-surface-variant">print</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multi-Stage Selector Strip -->
+          <div class="mt-space-md pt-space-sm flex items-center gap-space-sm overflow-x-auto no-scrollbar border-t border-outline-variant/20">
+            <button onclick="switchStage('Plenary Main Stage')" id="tabStagePlenary" class="stage-tab flex items-center gap-2.5 px-4 py-2 rounded-full bg-primary-container text-on-primary shadow-sm shrink-0 transition-all font-semibold">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-fixed opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary-fixed"></span>
+              </span>
+              <span class="font-label-md text-label-md tracking-tight">Plenary Main Stage</span>
+              <span class="px-2 py-0.5 rounded-full bg-white/15 text-[11px] font-mono text-primary-fixed" id="tabPlenaryBadge">On Air</span>
+            </button>
+
+            <button onclick="switchStage('Stage B: AI & Data')" id="tabStageB" class="stage-tab flex items-center gap-2 px-4 py-2 rounded-full bg-surface-lowest hover:bg-surface-highest text-on-surface transition-all shadow-sm shrink-0 border border-outline-variant/30 font-medium">
+              <span class="w-2 h-2 rounded-full bg-secondary"></span>
+              <span class="font-label-md text-label-md">Stage B: AI & Data Hall</span>
+              <span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container text-[11px] font-semibold">On Schedule</span>
+            </button>
+
+            <button onclick="switchStage('Stage C: Cloud Lab')" id="tabStageC" class="stage-tab flex items-center gap-2 px-4 py-2 rounded-full bg-surface-lowest hover:bg-surface-highest text-on-surface transition-all shadow-sm shrink-0 border border-outline-variant/30 font-medium">
+              <span class="w-2 h-2 rounded-full bg-error"></span>
+              <span class="font-label-md text-label-md">Stage C: Cloud & DevOps Lab</span>
+              <span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-[11px] font-semibold">Buffer +5m</span>
+            </button>
+
+            <button onclick="switchStage('VIP Holding Room')" id="tabStageVIP" class="stage-tab flex items-center gap-2 px-4 py-2 rounded-full bg-surface-lowest hover:bg-surface-highest text-on-surface transition-all shadow-sm shrink-0 border border-outline-variant/30 font-medium">
+              <span class="material-symbols-outlined text-[16px] text-tertiary-fixed-dim">meeting_room</span>
+              <span class="font-label-md text-label-md">VIP Holding & Green Room</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface-highest text-on-surface-variant text-[11px] font-semibold">3 Pembicara Ready</span>
+            </button>
+
+            <div class="ml-auto hidden 2xl:flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm font-mono">
+              <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+              <span>FoH Dante Matrix: 32 Ch Mapped</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- MAIN WORKSPACE -->
+        <div class="px-space-gutter py-space-lg flex flex-col gap-space-lg">
+          <!-- HERO LIVE TELEMETRY BANNER -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+            <!-- Stage Video Feed & Telemetry Card -->
+            <div class="lg:col-span-8 bg-surface-lowest rounded-2xl p-space-md shadow-sm border border-outline-variant/20 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between pb-3 border-b border-outline-variant/10">
+                <div class="flex items-center gap-2">
+                  <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-primary-container text-on-primary">
+                    <span class="material-symbols-outlined text-[16px]">podium</span>
+                  </span>
+                  <div>
+                    <span class="font-title-md text-title-md font-bold text-on-surface block leading-tight">Live Confidence Feed & Stage Telemetry</span>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">Direct Return Stream from Plenary FoH Master Switcher</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 bg-secondary-container/40 text-on-secondary-container rounded font-mono text-[11px] font-bold">1080p59.94</span>
+                  <button onclick="toggleConfidenceFullscreen()" class="p-1 rounded hover:bg-surface-highest text-on-surface-variant transition-colors" title="Layar Penuh Monitor">
+                    <span class="material-symbols-outlined text-[18px]">fullscreen</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Monitor Visual Canvas -->
+              <div id="confidenceMonitorBox" class="relative w-full h-56 sm:h-64 rounded-xl overflow-hidden bg-primary flex items-center justify-center my-3">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary-container via-black to-primary opacity-90 flex items-center justify-center">
+                  <!-- Simulated Stage Grid / Visualizer -->
+                  <div class="text-center p-6 space-y-2">
+                    <span class="material-symbols-outlined text-5xl text-primary-fixed-dim animate-pulse">videocam</span>
+                    <p class="font-mono text-xs text-primary-fixed uppercase tracking-widest">Main Stage FoH Program Feed</p>
+                    <p class="font-title-md text-white font-bold text-lg" id="liveMonitorSessionTitle">Keynote: The Future of Sovereign AI</p>
+                  </div>
+                </div>
+
+                <!-- Live Badges -->
+                <div class="absolute top-3 left-3 flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded bg-error text-on-error font-mono font-bold text-xs flex items-center gap-1.5 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                    PGM OUT
+                  </span>
+                  <span class="px-2 py-0.5 rounded bg-black/60 backdrop-blur-md text-white font-mono text-xs">
+                    CAM 02 (Center Jib)
+                  </span>
+                </div>
+
+                <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between text-white">
+                  <div class="bg-primary/85 backdrop-blur-md p-2.5 rounded-lg max-w-md border border-white/10">
+                    <span class="text-[10px] font-mono tracking-widest text-primary-fixed uppercase block font-semibold">Active Speaker</span>
+                    <p class="font-title-md text-title-md font-bold leading-tight" id="liveMonitorSpeaker">Dr. Linda Zhao</p>
+                    <p class="font-label-sm text-label-sm text-surface-container-highest truncate" id="liveMonitorSpeakerBio">VP of Distributed Infrastructure, Google Cloud APAC</p>
+                  </div>
+                  <div class="bg-black/75 backdrop-blur-md px-3 py-1.5 rounded-lg flex items-center gap-3 font-mono text-xs border border-white/10">
+                    <div class="flex items-center gap-1 text-secondary-fixed">
+                      <span class="material-symbols-outlined text-[16px]">mic</span>
+                      <span>WL-MIC 01: -14dB</span>
+                    </div>
+                    <div class="w-px h-3 bg-white/20"></div>
+                    <div class="flex items-center gap-1 text-white">
+                      <span class="material-symbols-outlined text-[16px]">battery_5_bar</span>
+                      <span>92%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Session Progress Bar -->
+              <div class="pt-1 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between font-label-sm text-label-sm">
+                  <span class="font-medium text-on-surface" id="sessionProgressLabel">Sesi Berjalan: <strong class="text-primary font-bold">46 menit</strong> dari target 50 menit</span>
+                  <span class="text-error font-mono font-bold flex items-center gap-1" id="sessionTimeRemaining">
+                    <span class="material-symbols-outlined text-[16px]">hourglass_bottom</span>
+                    Sisa Waktu: 04m 12s
+                  </span>
+                </div>
+                <div class="w-full h-2.5 bg-surface-highest rounded-full overflow-hidden flex">
+                  <div id="liveProgressBar" class="h-full bg-primary-container transition-all duration-500" style="width: 78%;"></div>
+                  <div class="h-full bg-error animate-pulse" style="width: 14%;"></div>
+                  <div class="h-full bg-surface-highest" style="width: 8%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Telemetry & Delay Adjuster -->
+            <div class="lg:col-span-4 flex flex-col gap-space-md">
+              <!-- Confidence State Box -->
+              <div class="bg-surface-lowest rounded-2xl p-space-md shadow-sm border border-outline-variant/20 flex flex-col justify-between">
+                <div class="flex items-center justify-between pb-2 border-b border-outline-variant/10">
+                  <span class="font-label-md text-label-md font-bold text-on-surface uppercase tracking-wide flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px] text-surface-tint">slideshow</span>
+                    Confidence Monitor State
+                  </span>
+                  <span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-mono text-[11px] font-bold">DSAN Cue OK</span>
+                </div>
+                <div class="bg-surface-container-low p-3.5 rounded-xl flex items-center justify-between my-2">
+                  <div class="min-w-0 flex-1 pr-2">
+                    <span class="font-label-sm text-[11px] text-on-surface-variant block uppercase font-mono">Deck Presentasi:</span>
+                    <span class="font-title-md text-title-md font-bold text-primary truncate block" id="currentDeckName">TC25_Keynote_Zhao_v4_FINAL.pptx</span>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="font-headline-md text-headline-md font-mono font-bold text-primary">34<span class="text-on-surface-variant font-normal text-body-md">/52</span></span>
+                    <span class="block text-[10px] text-outline uppercase font-mono">Current Slide</span>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-center">
+                  <div class="p-2.5 rounded-lg bg-surface-container-low">
+                    <span class="text-[11px] text-on-surface-variant block uppercase tracking-wider font-semibold">Clicker Wireless</span>
+                    <div class="flex items-center justify-center gap-1 text-secondary font-semibold font-mono text-sm mt-0.5">
+                      <span class="material-symbols-outlined text-[16px]">sensors</span>
+                      <span>Active 2.4G</span>
+                    </div>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-surface-container-low">
+                    <span class="text-[11px] text-on-surface-variant block uppercase tracking-wider font-semibold">Teleprompter</span>
+                    <div class="flex items-center justify-center gap-1 text-primary font-semibold font-mono text-sm mt-0.5">
+                      <span class="material-symbols-outlined text-[16px]">sync</span>
+                      <span>140 WPM</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Emergency Rundown Delay Adjuster -->
+              <div class="bg-surface-lowest rounded-2xl p-space-md shadow-sm border border-outline-variant/20 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="font-label-md text-label-md font-bold text-on-surface uppercase tracking-wide flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px] text-error">update</span>
+                    Penyesuaian Waktu Live
+                  </span>
+                  <span class="font-label-sm text-[11px] text-on-surface-variant font-mono">Auto-Cascade</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant py-1">
+                  Jika sesi molor atau selesai lebih awal, tekan tombol penyesuai untuk memutakhirkan jadwal sesi lanjutan secara live.
+                </p>
+                <div class="grid grid-cols-4 gap-2 pt-1">
+                  <button onclick="adjustTimeCascade(-3)" class="py-2 rounded-lg bg-surface-container hover:bg-surface-highest text-primary font-mono font-bold text-label-md active:scale-95 transition-all">
+                    -03m
+                  </button>
+                  <button onclick="adjustTimeCascade(2)" class="py-2 rounded-lg bg-surface-container-high hover:bg-surface-highest text-primary font-mono font-bold text-label-md active:scale-95 transition-all">
+                    +02m
+                  </button>
+                  <button onclick="adjustTimeCascade(5)" class="py-2 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed hover:bg-tertiary-fixed-dim font-mono font-bold text-label-md active:scale-95 transition-all shadow-sm">
+                    +05m
+                  </button>
+                  <button onclick="adjustTimeCascade(10)" class="py-2 rounded-lg bg-error-container text-on-error-container hover:bg-error/20 font-mono font-bold text-label-md active:scale-95 transition-all shadow-sm">
+                    +10m
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MASTER STAGE CUE SHEET & SIDEBAR TELEMETRY -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg">
+            <!-- Primary Cue Sheet Timeline (8 Cols) -->
+            <div class="xl:col-span-8 flex flex-col gap-space-md">
+              <!-- Table Control Strip -->
+              <div class="bg-surface-lowest px-space-md py-3 rounded-2xl shadow-sm border border-outline-variant/20 flex flex-wrap items-center justify-between gap-space-sm">
+                <div class="flex items-center gap-space-sm">
+                  <span class="font-title-md text-title-md font-bold text-primary">Master Stage Cue Sheet</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-highest text-on-surface-variant font-label-sm text-label-sm font-semibold" id="cueSheetTotalBadge">
+                    Memuat...
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <div class="flex items-center bg-surface-container rounded-lg p-0.5">
+                    <button onclick="filterCueSheet('all')" id="filterBtnAll" class="cue-filter px-3 py-1 rounded bg-surface-lowest text-primary font-label-sm text-xs font-semibold shadow-sm transition-all">
+                      Semua
+                    </button>
+                    <button onclick="filterCueSheet('live')" id="filterBtnLive" class="cue-filter px-3 py-1 rounded hover:bg-surface-highest text-on-surface-variant font-label-sm text-xs transition-all">
+                      Live
+                    </button>
+                    <button onclick="filterCueSheet('upcoming')" id="filterBtnUpcoming" class="cue-filter px-3 py-1 rounded hover:bg-surface-highest text-on-surface-variant font-label-sm text-xs transition-all">
+                      Upcoming
+                    </button>
+                    <button onclick="filterCueSheet('done')" id="filterBtnDone" class="cue-filter px-3 py-1 rounded hover:bg-surface-highest text-on-surface-variant font-label-sm text-xs transition-all">
+                      Done
+                    </button>
+                  </div>
+                  <button onclick="openAddSessionModal()" class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary text-xs font-semibold hover:bg-primary transition-colors">
+                    <span class="material-symbols-outlined text-[16px]">add</span>
+                    <span>Tambah Sesi</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Cue Sheet List Container -->
+              <div class="flex flex-col gap-3" id="cueSheetContainer">
+                <!-- Dynamically rendered rows from Google Sheet / state -->
+              </div>
+            </div>
+
+            <!-- Stage Telemetry, Speaker Readiness & Director Notes Sidebar (4 Cols) -->
+            <div class="xl:col-span-4 flex flex-col gap-space-md">
+              <!-- Speaker Readiness Tracker -->
+              <div class="bg-surface-lowest rounded-2xl p-space-md shadow-sm border border-outline-variant/20">
+                <div class="flex items-center justify-between pb-space-sm border-b border-outline-variant/10">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[20px] text-primary">groups</span>
+                    <h3 class="font-title-md text-title-md font-bold text-on-surface">Kesiapan Pembicara Sesi Berikut</h3>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container text-label-sm text-[11px] font-bold">Live Tracking</span>
+                </div>
+
+                <div class="flex flex-col gap-3 mt-3">
+                  <!-- Speaker 1 -->
+                  <div class="bg-surface-container-low p-3 rounded-xl flex items-center justify-between">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-sm shrink-0">
+                        MC
+                      </div>
+                      <div class="min-w-0">
+                        <h5 class="font-title-md text-body-md font-bold text-primary truncate leading-tight">Michael Chen</h5>
+                        <span class="text-xs text-on-surface-variant truncate block">Managing Partner, Alpha JWC</span>
+                        <div class="flex items-center gap-1 text-[11px] text-secondary font-medium mt-0.5">
+                          <span class="material-symbols-outlined text-[13px]">location_on</span>
+                          VIP Green Room • Mic Clip Armed
+                        </div>
+                      </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[10px] font-bold block">SIAP</span>
+                      <span class="text-[10px] text-outline mt-1 block">LO: Sarah K.</span>
+                    </div>
+                  </div>
+
+                  <!-- Speaker 2 -->
+                  <div class="bg-surface-container-low p-3 rounded-xl flex items-center justify-between">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="w-10 h-10 rounded-full bg-surface-highest text-on-surface flex items-center justify-center font-bold text-sm shrink-0">
+                        NS
+                      </div>
+                      <div class="min-w-0">
+                        <h5 class="font-title-md text-body-md font-bold text-primary truncate leading-tight">Nadia Siregar</h5>
+                        <span class="text-xs text-on-surface-variant truncate block">Partner, East Ventures</span>
+                        <div class="flex items-center gap-1 text-[11px] text-secondary font-medium mt-0.5">
+                          <span class="material-symbols-outlined text-[13px]">meeting_room</span>
+                          Backstage Wing • Soundcheck Pass
+                        </div>
+                      </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[10px] font-bold block">STANDBY</span>
+                      <span class="text-[10px] text-outline mt-1 block">LO: Kevin</span>
+                    </div>
+                  </div>
+
+                  <!-- Speaker 3 -->
+                  <div class="bg-surface-container-low p-3 rounded-xl flex items-center justify-between">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="w-10 h-10 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center font-bold text-sm shrink-0">
+                        RK
+                      </div>
+                      <div class="min-w-0">
+                        <h5 class="font-title-md text-body-md font-bold text-primary truncate leading-tight">Raditya K.</h5>
+                        <span class="text-xs text-on-surface-variant truncate block">AC Ventures • Panelist</span>
+                        <div class="flex items-center gap-1 text-[11px] text-tertiary-fixed-dim font-medium mt-0.5">
+                          <span class="material-symbols-outlined text-[13px]">directions_walk</span>
+                          Menuju Backstage (2 Min)
+                        </div>
+                      </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold block">EN ROUTE</span>
+                      <span class="text-[10px] text-outline mt-1 block">LO: Rizky</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Show Director Special Notes & Audio Cue Memo -->
+              <div class="bg-surface-lowest rounded-2xl p-space-md shadow-sm border border-outline-variant/20 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[20px] text-primary">assignment</span>
+                    <h3 class="font-title-md text-title-md font-bold text-on-surface">Catatan Show Director</h3>
+                  </div>
+                  <span class="material-symbols-outlined text-[18px] text-outline">push_pin</span>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-tertiary-container/10 border border-tertiary-container/20 flex flex-col gap-1.5">
+                  <div class="flex items-center gap-1.5 text-on-tertiary-container font-label-sm text-xs font-bold uppercase tracking-wider">
+                    <span class="material-symbols-outlined text-[16px]">priority_high</span>
+                    Critical Cue - Sponsor Bumper
+                  </div>
+                  <p class="font-body-md text-xs text-on-surface font-medium leading-relaxed" id="directorNoteText">
+                    "Pastikan audio bumper video 4K diputar tepat saat MC selesai menyebut nama sponsor platinum. Fade out lampu panggung ke 20% dalam 1.5 detik."
+                  </p>
+                  <span class="text-[11px] text-on-surface-variant mt-1">Dicatat oleh: <strong>Arya Wijaya (Executive Show Dir)</strong> • 14:10 WIB</span>
+                </div>
+
+                <div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1">
+                  <div class="flex items-center justify-between text-xs text-on-surface font-semibold">
+                    <span class="flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[15px] text-surface-tint">videocam</span>
+                      Intercom Direct Call
+                    </span>
+                    <span class="text-secondary font-mono">CH 1: DIRECTOR BUS</span>
+                  </div>
+                  <div class="flex items-center gap-2 mt-2">
+                    <button onclick="playBeep(600, 150)" class="flex-1 py-1.5 rounded-lg bg-surface-lowest hover:bg-surface-highest text-on-surface text-xs font-semibold flex items-center justify-center gap-1 shadow-sm border border-outline-variant/30">
+                      <span class="material-symbols-outlined text-[16px] text-primary">mic</span>
+                      Push-to-Talk FoH
+                    </button>
+                    <button onclick="playBeep(800, 150)" class="flex-1 py-1.5 rounded-lg bg-surface-lowest hover:bg-surface-highest text-on-surface text-xs font-semibold flex items-center justify-center gap-1 shadow-sm border border-outline-variant/30">
+                      <span class="material-symbols-outlined text-[16px] text-secondary">headset</span>
+                      Call LO Lead
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Technical Asset Quick Health Monitor -->
+              <div class="bg-surface-lowest rounded-2xl p-space-md shadow-sm border border-outline-variant/20">
+                <div class="flex items-center justify-between pb-2 border-b border-outline-variant/10">
+                  <h4 class="font-label-md text-xs font-bold uppercase tracking-wider text-outline">FoH Hardware Health</h4>
+                  <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                </div>
+                <div class="space-y-2.5 pt-2">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="text-on-surface-variant flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-[16px] text-secondary">wifi</span>
+                      Main Stage Dante Redundancy
+                    </span>
+                    <span class="font-mono font-bold text-secondary">PRIMARY + SEC OK</span>
+                  </div>
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="text-on-surface-variant flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-[16px] text-surface-tint">display_settings</span>
+                      Resolume Arena Master Server
+                    </span>
+                    <span class="font-mono font-bold text-primary">60 FPS • GPU 41%</span>
+                  </div>
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="text-on-surface-variant flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-[16px] text-secondary">power</span>
+                      Main UPS Backup (120kVA)
+                    </span>
+                    <span class="font-mono font-bold text-primary">34% Load • 4h 15m Batt</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: TAMBAH SESI RUNDOWN BARU / DARURAT -->
+  <div id="addSessionModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-surface-lowest w-full max-w-lg rounded-2xl shadow-2xl border border-outline-variant/30 overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-6 py-4 bg-surface-container flex items-center justify-between border-b border-outline-variant/20">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]">add_task</span>
+          </div>
+          <div>
+            <h3 class="font-title-md text-title-md font-bold text-on-surface" id="modalTitle">Tambah Sesi Rundown</h3>
+            <p class="text-xs text-on-surface-variant">Tersimpan ke Google Sheet sheet: <strong>rundown_sessions</strong></p>
+          </div>
+        </div>
+        <button onclick="closeAddSessionModal()" class="w-8 h-8 rounded-full hover:bg-surface-highest flex items-center justify-center text-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <form id="addSessionForm" onsubmit="handleSessionSubmit(event)" class="p-6 space-y-4 overflow-y-auto">
+        <div>
+          <label class="block font-label-sm text-xs text-on-surface font-semibold mb-1">Judul Sesi Acara *</label>
+          <input type="text" id="sessionTitle" required placeholder="Contoh: Keynote 03: Distributed AI & Cloud" class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface text-sm outline-none focus:ring-2 focus:ring-primary-container">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block font-label-sm text-xs text-on-surface font-semibold mb-1">Waktu Mulai *</label>
+            <input type="time" id="sessionStartTime" required value="14:30" class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface text-sm outline-none focus:ring-2 focus:ring-primary-container font-mono">
+          </div>
+          <div>
+            <label class="block font-label-sm text-xs text-on-surface font-semibold mb-1">Waktu Selesai</label>
+            <input type="time" id="sessionEndTime" value="15:15" class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface text-sm outline-none focus:ring-2 focus:ring-primary-container font-mono">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block font-label-sm text-xs text-on-surface font-semibold mb-1">Tipe Sesi</label>
+            <select id="sessionType" class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface text-sm outline-none focus:ring-2 focus:ring-primary-container">
+              <option value="Plenary">Plenary / Keynote</option>
+              <option value="Panel">Panel Discussion</option>
+              <option value="Workshop">Workshop</option>
+              <option value="Break">Break / Networking</option>
+              <option value="Opening">Opening Ceremony</option>
+              <option value="Closing">Closing & Awarding</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-label-sm text-xs text-on-surface font-semibold mb-1">Lokasi Panggung</label>
+            <select id="sessionLocation" class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface text-sm outline-none focus:ring-2 focus:ring-primary-container">
+              <option value="Plenary Main Stage">Plenary Main Stage</option>
+              <option value="Stage B: AI & Data">Stage B: AI & Data Hall</option>
+              <option value="Stage C: Cloud Lab">Stage C: Cloud Lab</option>
+              <option value="Exhibition Hall">Exhibition Hall</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-label-sm text-xs text-on-surface font-semibold mb-1">Nama Pembicara / Pengisi Acara</label>
+          <input type="text" id="sessionSpeaker" placeholder="Contoh: Dr. Linda Zhao (Google Cloud)" class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface text-sm outline-none focus:ring-2 focus:ring-primary-container">
+        </div>
+
+        <div>
+          <label class="block font-label-sm text-xs text-on-surface font-semibold mb-1">Catatan Teknis / Cue FoH</label>
+          <textarea id="sessionNotes" rows="2" placeholder="Contoh: Lighting Scene 12, Mic Lapel, Intro Video 4K" class="w-full px-3 py-2 rounded-lg border border-outline-variant bg-surface text-on-surface text-sm outline-none focus:ring-2 focus:ring-primary-container"></textarea>
+        </div>
+
+        <div id="sessionFormError" class="hidden p-3 rounded-lg bg-error-container text-on-error-container text-xs"></div>
+        <div id="sessionFormSuccess" class="hidden p-3 rounded-lg bg-secondary-container text-on-secondary-container text-xs font-semibold"></div>
+
+        <div class="pt-4 flex items-center justify-end gap-3 border-t border-outline-variant/20">
+          <button type="button" onclick="closeAddSessionModal()" class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface text-sm font-semibold hover:bg-surface-container transition-colors">
+            Batal
+          </button>
+          <button type="submit" id="btnSaveSession" class="px-5 py-2 rounded-lg bg-primary-container text-on-primary text-sm font-semibold hover:bg-primary transition-all flex items-center gap-2 shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">save</span>
+            <span>Simpan Sesi Rundown</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPT INTEGRATION & COMMAND LOGIC -->
+  <script>
+    // SCRIPT_URL: Google Apps Script Web App service endpoint
+    const SCRIPT_URL = '<?= ScriptApp.getService().getUrl() ?>';
+
+    // Current State
+    let currentEventId = 'EVT-MAIN-001';
+    let currentStage = 'Plenary Main Stage';
+    let rundownSessions = [];
+    let currentFilter = 'all';
+    let countdownRemainingSec = 4 * 60 + 22; // 04m 22s
+
+    // Default Fallback Dataset
+    const fallbackSessions = [
+      {
+        session_id: 'RND-001',
+        event_id: 'EVT-MAIN-001',
+        order_num: 1,
+        title: 'Registrasi Peserta & Morning Coffee Reception',
+        description: 'Foyer Grand Ballroom • Background BGM: Spotify Lofi Event Playlist #02',
+        speaker_name: 'Tim Hospitality & Registration',
+        start_time: '08:30',
+        end_time: '09:30',
+        location: 'Plenary Main Stage',
+        session_type: 'Break',
+        status: 'Done',
+        notes: 'PIC: Hendra (LO Lead) • FoH Audio Ch 09-10'
+      },
+      {
+        session_id: 'RND-002',
+        event_id: 'EVT-MAIN-001',
+        order_num: 2,
+        title: 'Opening Ceremony: Tari Saman Kontemporer & Indonesia Raya',
+        description: 'Sanggar Swara Nusantara (14 Dancers) • Audio Stems 5.1 Surround',
+        speaker_name: 'MC Denny Chandra & Swara Nusantara',
+        start_time: '09:30',
+        end_time: '10:00',
+        location: 'Plenary Main Stage',
+        session_type: 'Opening',
+        status: 'Done',
+        notes: 'PIC: Dimas (Stage Dir) • Lighting Scene Cultural Red/Gold'
+      },
+      {
+        session_id: 'RND-003',
+        event_id: 'EVT-MAIN-001',
+        order_num: 3,
+        title: 'Keynote 01: The Future of Sovereign AI in Southeast Asia',
+        description: 'Keynote address mengenai infrastruktur dan regulasi model AI regional',
+        speaker_name: 'Budi Arie S. (Menkominfo) & Guest Speaker',
+        start_time: '10:00',
+        end_time: '11:30',
+        location: 'Plenary Main Stage',
+        session_type: 'Plenary',
+        status: 'Done',
+        notes: 'PIC: Sarah K. (VIP LO) • Slide Deck TC25_KN01_GovAI.key'
+      },
+      {
+        session_id: 'RND-004',
+        event_id: 'EVT-MAIN-001',
+        order_num: 4,
+        title: 'Keynote 02: Hyper-Scale Cloud Infrastructure 2026: Resiliency, Quantum & Sovereign Data',
+        description: 'Studi kasus infrastruktur cloud berdaya tahan tinggi dan quantum readiness',
+        speaker_name: 'Dr. Linda Zhao (VP Google Cloud APAC)',
+        start_time: '13:30',
+        end_time: '14:30',
+        location: 'Plenary Main Stage',
+        session_type: 'Plenary',
+        status: 'Live',
+        notes: 'LED Wall Abstract Cyber Grid • DPA 4066 Lapel + Opto Comp'
+      },
+      {
+        session_id: 'RND-005',
+        event_id: 'EVT-MAIN-001',
+        order_num: 5,
+        title: 'Panel Discussion: Venture Capital Outlook in Tech Winter & Liquidity 2026',
+        description: 'Diskusi panel seputar tren pendanaan, valuasi, dan profitabilitas startup 2026',
+        speaker_name: 'Michael Chen, Nadia Siregar, Raditya K. (Moderator: Jessica T.)',
+        start_time: '14:30',
+        end_time: '15:15',
+        location: 'Plenary Main Stage',
+        session_type: 'Panel',
+        status: 'Upcoming',
+        notes: '4 Handheld Mic Soundchecked • Sofa Staged Left Wing'
+      },
+      {
+        session_id: 'RND-006',
+        event_id: 'EVT-MAIN-001',
+        order_num: 6,
+        title: 'Coffee Break & Expo Booth Networking Session',
+        description: 'Exhibition Hall A & Startup Alley Stage • Sponsor Loop Video LED',
+        speaker_name: 'Networking Session (All Attendees)',
+        start_time: '15:15',
+        end_time: '15:45',
+        location: 'Plenary Main Stage',
+        session_type: 'Break',
+        status: 'Upcoming',
+        notes: 'PIC: Andi W. (Hospitality) • Sponsor Reel 4K 60fps'
+      },
+      {
+        session_id: 'RND-007',
+        event_id: 'EVT-MAIN-001',
+        order_num: 7,
+        title: 'Closing Keynote & Tech Startup Pitch Awards Ceremony',
+        description: 'Pengumuman pemenang kompetisi pitch startup dan penyerahan simbolis dana hibah',
+        speaker_name: 'Dewan Juri & Finalis Top 5',
+        start_time: '15:45',
+        end_time: '17:30',
+        location: 'Plenary Main Stage',
+        session_type: 'Closing',
+        status: 'Upcoming',
+        notes: 'PIC: Rian & Maya (FoH/Stage) • Confetti Cannons Armed'
+      }
+    ];
+
+    // Audio Synthesis Beep using Web Audio API
+    function playBeep(freq = 880, durationMs = 120) {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (durationMs / 1000));
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + (durationMs / 1000));
+      } catch (e) {
+        // Audio might be blocked until user interacts
+      }
+    }
+
+    // Init Page
+    document.addEventListener('DOMContentLoaded', () => {
+      startLiveClocks();
+      fetchRundownData(false);
+      setupHotkeys();
+    });
+
+    // Master Clock & SMPTE Clocks
+    function startLiveClocks() {
+      const clockEl = document.getElementById('liveClock');
+      const smpteEl = document.getElementById('smpteClock');
+      const cdEl = document.getElementById('countdownTimer');
+
+      setInterval(() => {
+        const now = new Date();
+        const h = String(now.getHours()).padStart(2, '0');
+        const m = String(now.getMinutes()).padStart(2, '0');
+        const s = String(now.getSeconds()).padStart(2, '0');
+        const ms = String(Math.floor(now.getMilliseconds() / 40)).padStart(2, '0');
+
+        if (clockEl) clockEl.textContent = `${h}:${m}:${s}`;
+        if (smpteEl) smpteEl.textContent = `02:${m}:${s}:${ms}`;
+
+        // Decrement Countdown
+        if (countdownRemainingSec > 0) {
+          countdownRemainingSec--;
+          const cM = String(Math.floor(countdownRemainingSec / 60)).padStart(2, '0');
+          const cS = String(countdownRemainingSec % 60).padStart(2, '0');
+          if (cdEl) cdEl.textContent = `${cM}m ${cS}s`;
+        }
+      }, 1000);
+    }
+
+    // Keyboard Hotkey (Spacebar to Trigger Next Cue)
+    function setupHotkeys() {
+      window.addEventListener('keydown', (e) => {
+        // Spacebar triggers next cue if not inside an input/textarea
+        if (e.code === 'Space' && e.target === document.body) {
+          e.preventDefault();
+          triggerNextCue();
+        }
+      });
+    }
+
+    // Fetch Rundown Sessions from Google Apps Script
+    async function fetchRundownData(showNotify = false) {
+      const refreshIcon = document.getElementById('refreshIcon');
+      if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
+      let loaded = false;
+
+      if (SCRIPT_URL && !SCRIPT_URL.includes('<?=') && SCRIPT_URL.startsWith('http')) {
+        try {
+          const res = await fetch(`${SCRIPT_URL}?action=get_rundown&event_id=${currentEventId}`);
+          const json = await res.json();
+          if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+            rundownSessions = json.data;
+            loaded = true;
+          }
+        } catch (err) {
+          console.warn('Gagal fetch dari GAS rundown, menggunakan fallback:', err);
+        }
+      }
+
+      if (!loaded) {
+        const local = localStorage.getItem('eventflow_rundown_sessions');
+        if (local) {
+          try {
+            rundownSessions = JSON.parse(local);
+            loaded = true;
+          } catch(e) {}
+        }
+      }
+
+      if (!loaded) {
+        rundownSessions = [...fallbackSessions];
+      }
+
+      if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+
+      renderCueSheet();
+      updateHeroLiveContext();
+
+      if (showNotify) {
+        playBeep(900, 100);
+        alert('Data Rundown berhasil disinkronkan dengan Google Sheet!');
+      }
+    }
+
+    // Update Live Hero Banner Context
+    function updateHeroLiveContext() {
+      const live = rundownSessions.find(s => s.status === 'Live');
+      if (live) {
+        document.getElementById('liveMonitorSessionTitle').textContent = live.title;
+        document.getElementById('liveMonitorSpeaker').textContent = live.speaker_name || 'Pembicara Utama';
+        document.getElementById('liveMonitorSpeakerBio').textContent = live.description || live.location || 'Plenary Main Stage';
+        document.getElementById('sessionProgressLabel').innerHTML = `Sesi Aktif: <strong class="text-primary font-bold">${live.start_time} - ${live.end_time}</strong>`;
+      }
+    }
+
+    // Filter Cue Sheet
+    function filterCueSheet(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.cue-filter').forEach(btn => {
+        btn.classList.remove('bg-surface-lowest', 'text-primary', 'font-semibold', 'shadow-sm');
+        btn.classList.add('text-on-surface-variant');
+      });
+
+      const activeBtn = document.getElementById('filterBtn' + filter.charAt(0).toUpperCase() + filter.slice(1));
+      if (activeBtn) {
+        activeBtn.classList.add('bg-surface-lowest', 'text-primary', 'font-semibold', 'shadow-sm');
+        activeBtn.classList.remove('text-on-surface-variant');
+      }
+
+      renderCueSheet();
+    }
+
+    // Switch Stage Tab
+    function switchStage(stageName) {
+      currentStage = stageName;
+      document.querySelectorAll('.stage-tab').forEach(b => {
+        b.classList.remove('bg-primary-container', 'text-on-primary');
+        b.classList.add('bg-surface-lowest', 'text-on-surface');
+      });
+
+      // Simple highlight
+      event.currentTarget.classList.add('bg-primary-container', 'text-on-primary');
+      event.currentTarget.classList.remove('bg-surface-lowest', 'text-on-surface');
+
+      renderCueSheet();
+    }
+
+    // Render Cue Sheet List
+    function renderCueSheet() {
+      const container = document.getElementById('cueSheetContainer');
+      const badgeTotal = document.getElementById('cueSheetTotalBadge');
+
+      let filtered = rundownSessions;
+
+      if (currentFilter === 'live') {
+        filtered = filtered.filter(s => s.status === 'Live');
+      } else if (currentFilter === 'upcoming') {
+        filtered = filtered.filter(s => s.status === 'Upcoming');
+      } else if (currentFilter === 'done') {
+        filtered = filtered.filter(s => s.status === 'Done');
+      }
+
+      badgeTotal.textContent = `${rundownSessions.length} Sesi Terdaftar`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-surface-lowest p-8 rounded-2xl text-center text-on-surface-variant shadow-sm border border-outline-variant/20">
+            <span class="material-symbols-outlined text-4xl text-outline mb-2">event_busy</span>
+            <p class="font-title-md font-bold text-on-surface">Tidak ada sesi rundown dalam filter ini</p>
+            <button onclick="openAddSessionModal()" class="mt-3 px-4 py-2 rounded-lg bg-primary-container text-on-primary text-xs font-semibold hover:bg-primary">
+              + Tambah Sesi Rundown
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item, idx) => {
+        const isLive = item.status === 'Live';
+        const isDone = item.status === 'Done';
+        const isUpcoming = item.status === 'Upcoming';
+
+        if (isLive) {
+          return `
+            <!-- LIVE SESSION ROW (HERO HIGHLIGHT) -->
+            <div class="relative bg-surface-lowest rounded-2xl p-space-md shadow-md border-2 border-primary-container bg-gradient-to-r from-primary-fixed/20 via-surface-lowest to-surface-lowest transition-all">
+              <div class="absolute left-0 top-3 bottom-3 w-1.5 bg-primary-container rounded-r-full"></div>
+              <div class="flex flex-col gap-3 pl-2">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 shrink-0">
+                    <div class="flex flex-col font-mono">
+                      <span class="font-title-md text-title-md font-bold text-primary">${item.start_time} - ${item.end_time || 'Selesai'}</span>
+                      <span class="text-[11px] font-semibold text-secondary flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>
+                        On Air • Sedang Berlangsung
+                      </span>
+                    </div>
+                    <div class="w-px h-8 bg-outline-variant/40 hidden lg:block"></div>
+                    <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary font-label-sm text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                      <span class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></span>
+                      SEDANG BERLANGSUNG
+                    </span>
+                  </div>
+
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded bg-primary text-on-primary text-[10px] font-mono uppercase font-bold tracking-wider">
+                        SESI ${item.order_num || (idx + 1)} • LIVE
+                      </span>
+                      <h3 class="font-title-md text-title-md font-bold text-primary truncate">${item.title}</h3>
+                    </div>
+                    <p class="font-body-md text-sm text-on-surface mt-0.5 flex items-center gap-2">
+                      <span class="material-symbols-outlined text-[16px] text-surface-tint">account_circle</span>
+                      <strong>${item.speaker_name || 'Pembicara'}</strong>
+                    </p>
+                  </div>
+
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="setSessionStatus('${item.session_id}', 'Done')" class="px-3.5 py-1.5 rounded-lg bg-secondary text-on-secondary font-label-sm text-xs font-bold flex items-center gap-1 shadow-sm hover:bg-opacity-90 transition-all">
+                      <span class="material-symbols-outlined text-[16px]">check_circle</span>
+                      Tandai Selesai
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Technical Cue Bar -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2 pt-2 bg-surface-container-low p-3 rounded-xl font-body-sm text-xs border border-outline-variant/10">
+                  <div class="flex flex-col">
+                    <span class="text-[10px] uppercase font-mono text-outline font-semibold">Panggung / Stage</span>
+                    <span class="font-medium text-on-surface truncate">${item.location || 'Main Stage'}</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span class="text-[10px] uppercase font-mono text-outline font-semibold">Tipe Sesi</span>
+                    <span class="font-medium text-on-surface truncate">${item.session_type || 'Plenary'}</span>
+                  </div>
+                  <div class="flex flex-col md:col-span-2">
+                    <span class="text-[10px] uppercase font-mono text-outline font-semibold">Catatan Cue FoH</span>
+                    <span class="font-medium text-on-surface truncate">${item.notes || '-'}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (isDone) {
+          return `
+            <!-- COMPLETED SESSION ROW -->
+            <div class="bg-surface-lowest hover:bg-surface-container-low transition-colors rounded-2xl p-space-md shadow-sm border border-outline-variant/15 opacity-75">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex items-center gap-3 shrink-0">
+                  <div class="flex flex-col font-mono">
+                    <span class="font-label-lg text-sm font-bold text-on-surface">${item.start_time} - ${item.end_time || '-'}</span>
+                    <span class="text-[11px] text-outline font-normal">Selesai tepat waktu</span>
+                  </div>
+                  <div class="w-px h-8 bg-surface-highest hidden lg:block"></div>
+                  <span class="px-2.5 py-1 rounded-full bg-secondary-container/50 text-secondary font-label-sm text-xs font-semibold flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px]">check_circle</span>
+                    SELESAI
+                  </span>
+                </div>
+
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-surface-highest text-on-surface-variant text-[10px] font-mono uppercase">${item.session_type || 'Session'}</span>
+                    <h4 class="font-title-md text-sm font-semibold text-on-surface truncate">${item.title}</h4>
+                  </div>
+                  <p class="font-body-sm text-xs text-on-surface-variant truncate mt-0.5">${item.speaker_name ? item.speaker_name + ' • ' : ''}${item.description || item.notes || ''}</p>
+                </div>
+
+                <div class="flex items-center gap-space-sm text-right shrink-0">
+                  <button onclick="setSessionStatus('${item.session_id}', 'Live')" class="px-2.5 py-1 rounded-lg bg-surface-highest hover:bg-surface-container text-on-surface text-xs font-semibold transition-colors" title="Buka Kembali ke Status Live">
+                    Re-Open Live
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // UPCOMING / READY ROW
+        return `
+          <div class="bg-surface-lowest hover:bg-surface-container-low transition-all rounded-2xl p-space-md shadow-sm border border-outline-variant/20">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="flex flex-col font-mono">
+                  <span class="font-label-lg text-sm font-bold text-on-surface">${item.start_time} - ${item.end_time || '-'}</span>
+                  <span class="text-[11px] text-on-surface-variant font-normal">${item.location || 'Main Stage'}</span>
+                </div>
+                <div class="w-px h-8 bg-surface-highest hidden lg:block"></div>
+                <span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-xs font-semibold flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[14px]">schedule</span>
+                  STANDBY
+                </span>
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container text-[10px] font-mono uppercase font-bold">
+                    SESI ${item.order_num || (idx + 1)}
+                  </span>
+                  <h4 class="font-title-md text-sm font-bold text-primary truncate">${item.title}</h4>
+                </div>
+                <p class="font-body-sm text-xs text-on-surface-variant truncate mt-0.5">${item.speaker_name ? item.speaker_name + ' • ' : ''}${item.description || item.notes || ''}</p>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="setSessionStatus('${item.session_id}', 'Live')" class="px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-sm text-xs font-bold hover:bg-primary transition-all flex items-center gap-1 shadow-sm">
+                  <span class="material-symbols-outlined text-[16px]">play_arrow</span>
+                  Arm & Cue Live
+                </button>
+                <button onclick="deleteSession('${item.session_id}')" class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/30 transition-colors" title="Hapus Sesi">
+                  <span class="material-symbols-outlined text-[18px]">delete</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Trigger Next Cue (Spacebar or Button)
+    function triggerNextCue() {
+      playBeep(1200, 150);
+
+      // Find current Live session and next Upcoming session
+      const currentLiveIdx = rundownSessions.findIndex(s => s.status === 'Live');
+      const nextUpcoming = rundownSessions.find(s => s.status === 'Upcoming');
+
+      if (!nextUpcoming) {
+        alert('Semua sesi dalam rundown telah berstatus SELESAI!');
+        return;
+      }
+
+      if (currentLiveIdx !== -1) {
+        rundownSessions[currentLiveIdx].status = 'Done';
+      }
+
+      nextUpcoming.status = 'Live';
+      countdownRemainingSec = 45 * 60; // Reset countdown to next session length
+
+      saveRundownState();
+      renderCueSheet();
+      updateHeroLiveContext();
+
+      // Show cue notification
+      const flash = document.createElement('div');
+      flash.className = 'fixed bottom-6 right-6 z-50 bg-primary-container text-on-primary px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-white/20 animate-bounce';
+      flash.innerHTML = `
+        <span class="material-symbols-outlined text-secondary-fixed text-[24px]">bolt</span>
+        <div>
+          <strong class="block text-sm">CUE TRIGGERED!</strong>
+          <span class="text-xs text-primary-fixed">Sekarang Live: ${nextUpcoming.title}</span>
+        </div>
+      `;
+      document.body.appendChild(flash);
+      setTimeout(() => flash.remove(), 2500);
+
+      // Sync to GAS
+      syncStatusToBackend(nextUpcoming.session_id, 'Live');
+    }
+
+    // Set Status (Live, Done, Upcoming)
+    function setSessionStatus(sessionId, newStatus) {
+      playBeep(950, 100);
+
+      if (newStatus === 'Live') {
+        rundownSessions.forEach(s => {
+          if (s.status === 'Live' && s.session_id !== sessionId) {
+            s.status = 'Done';
+          }
+        });
+      }
+
+      const item = rundownSessions.find(s => s.session_id === sessionId);
+      if (item) {
+        item.status = newStatus;
+      }
+
+      saveRundownState();
+      renderCueSheet();
+      updateHeroLiveContext();
+      syncStatusToBackend(sessionId, newStatus);
+    }
+
+    // Sync status change to backend
+    async function syncStatusToBackend(sessionId, newStatus) {
+      if (SCRIPT_URL && !SCRIPT_URL.includes('<?=') && SCRIPT_URL.startsWith('http')) {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+              action: 'update_session_status',
+              session_id: sessionId,
+              new_status: newStatus
+            })
+          });
+        } catch(e) {
+          console.warn('Gagal sync status ke backend:', e);
+        }
+      }
+    }
+
+    // Delay Adjuster (+/- minutes cascade)
+    function adjustTimeCascade(minutes) {
+      playBeep(700, 120);
+      const sign = minutes > 0 ? `+${minutes}m` : `${minutes}m`;
+      if (!confirm(`Terapkan pergeseran waktu (${sign}) ke seluruh sesi lanjutan? Jadwal akan disesuaikan secara live.`)) {
+        return;
+      }
+
+      rundownSessions.forEach(s => {
+        if (s.status === 'Upcoming' && s.start_time) {
+          s.start_time = shiftTimeString(s.start_time, minutes);
+          if (s.end_time) s.end_time = shiftTimeString(s.end_time, minutes);
+        }
+      });
+
+      saveRundownState();
+      renderCueSheet();
+      alert(`Jadwal lanjutan berhasil dimundurkan/dimajukan ${sign}!`);
+    }
+
+    function shiftTimeString(timeStr, deltaMinutes) {
+      const parts = timeStr.split(':');
+      if (parts.length !== 2) return timeStr;
+      let totalMins = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10) + deltaMinutes;
+      if (totalMins < 0) totalMins += 24 * 60;
+      totalMins = totalMins % (24 * 60);
+      const newH = String(Math.floor(totalMins / 60)).padStart(2, '0');
+      const newM = String(totalMins % 60).padStart(2, '0');
+      return `${newH}:${newM}`;
+    }
+
+    // Save locally
+    function saveRundownState() {
+      localStorage.setItem('eventflow_rundown_sessions', JSON.stringify(rundownSessions));
+    }
+
+    // Delete Session
+    function deleteSession(id) {
+      if (!confirm('Hapus sesi ini dari rundown?')) return;
+      rundownSessions = rundownSessions.filter(s => s.session_id !== id);
+      saveRundownState();
+      renderCueSheet();
+
+      if (SCRIPT_URL && !SCRIPT_URL.includes('<?=') && SCRIPT_URL.startsWith('http')) {
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({ action: 'delete_rundown_session', session_id: id })
+        });
+      }
+    }
+
+    // Modal Operations
+    function openAddSessionModal(isEmergency = false) {
+      document.getElementById('sessionFormError').classList.add('hidden');
+      document.getElementById('sessionFormSuccess').classList.add('hidden');
+      document.getElementById('addSessionForm').reset();
+
+      if (isEmergency) {
+        document.getElementById('modalTitle').textContent = 'Tambah Sesi Darurat Hari-H';
+        document.getElementById('sessionTitle').value = '[DARURAT] Penyesuaian Rundown Khusus';
+        document.getElementById('sessionNotes').value = 'Instruksi langsung Show Director • Intercom Bus Active';
+      } else {
+        document.getElementById('modalTitle').textContent = 'Tambah Sesi Rundown Baru';
+      }
+
+      document.getElementById('addSessionModal').classList.remove('hidden');
+      document.getElementById('addSessionModal').classList.add('flex');
+    }
+
+    function closeAddSessionModal() {
+      document.getElementById('addSessionModal').classList.add('hidden');
+      document.getElementById('addSessionModal').classList.remove('flex');
+    }
+
+    // Handle Form Submit
+    async function handleSessionSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSaveSession');
+      const errBox = document.getElementById('sessionFormError');
+      const succBox = document.getElementById('sessionFormSuccess');
+
+      errBox.classList.add('hidden');
+      succBox.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      const payload = {
+        event_id: currentEventId,
+        title: document.getElementById('sessionTitle').value.trim(),
+        start_time: document.getElementById('sessionStartTime').value,
+        end_time: document.getElementById('sessionEndTime').value,
+        session_type: document.getElementById('sessionType').value,
+        location: document.getElementById('sessionLocation').value,
+        speaker_name: document.getElementById('sessionSpeaker').value.trim(),
+        notes: document.getElementById('sessionNotes').value.trim(),
+        status: 'Upcoming'
+      };
+
+      try {
+        if (SCRIPT_URL && !SCRIPT_URL.includes('<?=') && SCRIPT_URL.startsWith('http')) {
+          const res = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ action: 'create_rundown_session', ...payload })
+          });
+          const json = await res.json();
+          if (!json.success) throw new Error(json.error || 'Gagal menyimpan ke spreadsheet.');
+        }
+
+        const newObj = {
+          session_id: 'RND-' + String(rundownSessions.length + 1).padStart(3, '0'),
+          order_num: rundownSessions.length + 1,
+          ...payload
+        };
+
+        rundownSessions.push(newObj);
+        saveRundownState();
+
+        succBox.textContent = `Sesi "${payload.title}" berhasil ditambahkan ke rundown!`;
+        succBox.classList.remove('hidden');
+        playBeep(1000, 150);
+
+        setTimeout(() => {
+          closeAddSessionModal();
+          renderCueSheet();
+          btn.disabled = false;
+          btn.innerHTML = `<span class="material-symbols-outlined text-[18px]">save</span> Simpan Sesi Rundown`;
+        }, 1000);
+
+      } catch (err) {
+        errBox.textContent = 'Kesalahan: ' + err.message;
+        errBox.classList.remove('hidden');
+        btn.disabled = false;
+        btn.innerHTML = `<span class="material-symbols-outlined text-[18px]">save</span> Simpan Sesi Rundown`;
+      }
+    }
+
+    // Toggle Fullscreen on Confidence Monitor
+    function toggleConfidenceFullscreen() {
+      const el = document.getElementById('confidenceMonitorBox');
+      if (!document.fullscreenElement) {
+        el.requestFullscreen().catch(err => alert(`Fullscreen error: ${err.message}`));
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    // Print Cue Sheet
+    function printCueSheet() {
+      window.print();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulir Registrasi & Tiket — EventFlow Pro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-highest": "#e4e2e1", "primary-container": "#001b44",
+            "outline-variant": "#c4c6d2", "tertiary-fixed": "#ffdfa0",
+            "secondary-container": "#99f2bd", "on-tertiary-fixed": "#261a00",
+            "surface-lowest": "#ffffff", "on-surface-variant": "#434750",
+            "surface-container-low": "#f5f3f2", "on-primary-container": "#7084b3",
+            "on-error-container": "#93000a", "primary": "#00020a",
+            "surface-container": "#efeded", "status-error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff", "secondary-fixed": "#9cf5c0",
+            "outline": "#75777f", "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#80d8a5", "on-error": "#ffffff",
+            "on-surface": "#1b1c1c", "on-secondary-container": "#0a7147",
+            "surface-dim": "#dbdad9", "inverse-primary": "#b1c6f9",
+            "tertiary-fixed-dim": "#fbbc01", "on-secondary-fixed": "#002111",
+            "inverse-on-surface": "#f2f0ef", "on-primary-fixed": "#001a42",
+            "surface": "#fbf9f8", "surface-container-high": "#e9e8e7",
+            "inverse-surface": "#303030", "on-primary": "#ffffff",
+            "on-background": "#1b1c1b", "on-secondary-fixed-variant": "#005231",
+            "surface-bright": "#fbf9f8", "surface-highest": "#e4e2e2",
+            "surface-tint": "#495e8a", "on-tertiary-container": "#a97e00",
+            "primary-fixed-dim": "#b1c6f9", "background": "#fbf9f8",
+            "on-tertiary": "#ffffff", "secondary": "#006d43",
+            "on-tertiary-fixed-variant": "#5c4300", "surface-low": "#f5f3f3",
+            "tertiary-container": "#271b00", "on-primary-fixed-variant": "#314671",
+            "surface-variant": "#e4e2e1", "on-secondary": "#ffffff",
+            "primary-fixed": "#d8e2ff", "error": "#ba1a1a"
+          },
+          borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+          spacing: {
+            "space-sm": "0.5rem", "space-xs": "0.25rem", "gutter": "1.5rem",
+            "space-md": "1rem", "space-xl": "2.5rem", "space-lg": "1.5rem", "margin": "2rem"
+          },
+          fontFamily: { sans: ["Inter", "ui-sans-serif"], display: ["Manrope", "ui-sans-serif"] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1,h2,h3,.font-display { font-family: 'Manrope', sans-serif; }
+    .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight:normal; font-style:normal; font-size:24px; display:inline-block; line-height:1; text-transform:none; letter-spacing:normal; word-wrap:normal; white-space:nowrap; direction:ltr; }
+    ::-webkit-scrollbar { display:none; }
+  </style>
+</head>
+
+<body class="bg-surface text-on-surface min-h-screen">
+
+  <!-- AUTH CHECK -->
+  <script>
+    const SCRIPT_URL = '<?= ScriptApp.getService().getUrl() ?>';
+    const token = localStorage.getItem('ef_token');
+    if (!token && !SCRIPT_URL.includes('<?=')) { window.location.href = '?page=login'; }
+  </script>
+
+  <!-- ============================================================ -->
+  <!-- SIDEBAR -->
+  <!-- ============================================================ -->
+  <aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col justify-between py-space-lg px-space-md">
+    <div class="flex flex-col gap-space-lg">
+      <!-- Brand -->
+      <div class="px-space-sm flex items-center gap-space-sm">
+        <div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-primary text-[18px]">event_note</span>
+        </div>
+        <span class="font-display font-bold text-primary-container text-base tracking-tight">EventFlow Pro</span>
+      </div>
+
+      <!-- Nav -->
+      <nav class="flex flex-col gap-space-xs">
+        <a href="?page=dashboard" class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard Utama</span>
+        </a>
+        <a href="?page=panitia" class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">assignment_ind</span><span>Panitia & Job Desk</span>
+        </a>
+        <a href="?page=volunteer" class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">groups</span><span>Volunteer & Peserta</span>
+        </a>
+        <a href="?page=tiket" class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg bg-primary-container text-on-primary font-semibold transition-colors text-sm" aria-current="page">
+          <span class="material-symbols-outlined text-[20px]">confirmation_number</span><span>Tiket & Registrasi</span>
+        </a>
+        <a href="?page=keuangan" class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span>Keuangan & Laporan</span>
+        </a>
+        <a href="?page=broadcast" class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">campaign</span><span>Broadcast WA</span>
+        </a>
+        <a href="?page=galeri" class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">badge</span><span>Kartu & Galeri</span>
+        </a>
+        <a href="?page=settings" class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">settings</span><span>Role & Pengaturan</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- User card -->
+    <div class="px-space-sm py-space-sm rounded-xl bg-surface-container-lowest flex items-center gap-space-sm">
+      <div class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-on-primary text-[18px]">admin_panel_settings</span>
+      </div>
+      <div class="flex flex-col min-w-0">
+        <span class="text-on-surface text-sm font-semibold truncate" id="sidebarUserName">Admin Utama</span>
+        <span class="text-on-surface-variant text-xs truncate" id="sidebarUserRole">Producer & Ops Lead</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================================================ -->
+  <!-- MAIN WRAPPER -->
+  <!-- ============================================================ -->
+  <div class="pl-64">
+
+    <!-- TOPBAR -->
+    <header class="fixed top-0 left-64 right-0 z-40 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+      <div class="h-16 w-full px-margin flex items-center justify-between gap-space-md">
+        <div class="flex items-center gap-space-md">
+          <button class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface transition-colors" id="eventSwitcher">
+            <span class="material-symbols-outlined text-[18px] text-primary-container">calendar_month</span>
+            <span class="text-sm font-medium" id="topbarEventName">TechConf Indonesia 2025</span>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span>
+          </button>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none">search</span>
+            <input class="pl-9 pr-4 py-1.5 w-72 rounded-lg bg-surface-highest text-sm text-on-surface placeholder:text-on-surface-variant focus:bg-surface-lowest focus:outline-none transition-colors" placeholder="Cari tiket, pertanyaan, atau peserta..." type="search">
+          </div>
+        </div>
+        <div class="flex items-center gap-space-md">
+          <button class="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors" id="btnNotif">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+          </button>
+          <button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-full bg-primary-container text-on-primary font-semibold text-sm hover:opacity-90 transition-opacity shadow-md">
+            <span class="material-symbols-outlined text-[18px]">add</span><span>Aksi Cepat</span>
+          </button>
+          <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="pt-16 w-full px-margin bg-surface">
+      <div class="flex flex-col w-full pb-16">
+
+        <!-- Ambient glow -->
+        <div class="relative w-full pointer-events-none">
+          <div class="absolute -top-10 left-1/3 w-96 h-40 bg-primary-fixed/30 rounded-full blur-3xl -z-10"></div>
+          <div class="absolute top-20 right-10 w-72 h-44 bg-secondary-container/20 rounded-full blur-2xl -z-10"></div>
+        </div>
+
+        <!-- Header & Breadcrumb -->
+        <div class="flex flex-col gap-space-sm pt-space-lg mb-space-lg">
+          <nav class="flex items-center gap-space-xs text-on-surface-variant text-xs">
+            <span class="hover:text-primary transition-colors cursor-pointer" id="breadcrumbEvent">TechConf Indonesia 2025</span>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <span class="hover:text-primary transition-colors cursor-pointer">Tiket & Registrasi</span>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <span class="text-on-surface font-semibold">Form Pendaftaran Peserta</span>
+          </nav>
+
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md mt-space-xs">
+            <div class="flex flex-col max-w-2xl">
+              <div class="flex items-center gap-space-xs mb-1">
+                <span class="px-space-xs py-0.5 rounded bg-primary-container text-on-primary font-bold text-[10px] uppercase tracking-wider">Form Engine v2.4</span>
+                <span class="flex items-center gap-1 text-secondary text-xs font-medium">
+                  <span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                  Sinkronisasi Otomatis
+                </span>
+              </div>
+              <h1 class="font-display font-bold text-primary-container text-2xl tracking-tight">Formulir Registrasi & Kuesioner</h1>
+              <p class="text-on-surface-variant text-sm mt-1">
+                Atur informasi yang wajib dikumpulkan dari delegasi & peserta. Anda dapat mengaktifkan kolom standar atau menambahkan kuesioner kustom manual secara fleksibel.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-space-sm shrink-0">
+              <button id="btn-preview-toggle" class="flex items-center gap-space-xs px-space-md py-2.5 rounded-full bg-surface-low hover:bg-surface-container-high text-on-surface font-medium text-sm transition-colors">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+                <span>Pratinjau Live Form</span>
+              </button>
+              <button id="btn-save-form" class="flex items-center gap-space-xs px-space-lg py-2.5 rounded-full bg-primary-container hover:opacity-90 text-on-primary font-semibold text-sm shadow-md transition-all active:scale-95">
+                <span class="material-symbols-outlined text-[18px]">save</span>
+                <span>Simpan Pengaturan Form</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode Switcher Tabs (Peserta vs Volunteer) -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-space-sm bg-surface-lowest p-1.5 rounded-xl border border-surface-container mb-space-sm shadow-sm">
+          <div class="flex items-center gap-1.5 p-1 rounded-lg bg-surface-low">
+            <button id="tab-mode-peserta" class="flex items-center gap-2 px-space-md py-2 rounded-lg bg-primary-container text-on-primary font-semibold text-sm transition-all shadow-sm">
+              <span class="material-symbols-outlined text-[18px]">confirmation_number</span>
+              <span>Tiket Peserta Umum</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-on-primary/20 text-on-primary text-[10px] font-bold">Aktif</span>
+            </button>
+            <button id="tab-mode-volunteer" class="flex items-center gap-2 px-space-md py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-semibold text-sm transition-all">
+              <span class="material-symbols-outlined text-[18px]">volunteer_activism</span>
+              <span>Pendaftaran Volunteer / Relawan</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold">Khusus Crew</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-2 px-space-sm py-1">
+            <span class="text-on-surface-variant text-xs flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
+              Mode Konfigurasi:
+            </span>
+            <span class="font-bold text-primary-container text-xs px-2 py-0.5 rounded bg-primary-fixed/30" id="modeLabel">Peserta Konferensi & Ekspo</span>
+          </div>
+        </div>
+
+        <!-- Ticket Tier Context Switcher -->
+        <div class="bg-surface-lowest p-space-sm rounded-xl shadow-sm mb-space-lg flex flex-col md:flex-row items-stretch md:items-center justify-between gap-space-md">
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" id="tier-switcher">
+            <button class="tier-tab-btn flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-primary-container text-on-primary font-semibold text-sm transition-all" data-tier="all">
+              <span class="material-symbols-outlined text-[16px]">all_inclusive</span>
+              <span>Semua Tier Tiket (Default)</span>
+              <span class="ml-1 px-1.5 py-0.5 rounded-full bg-on-primary/20 text-on-primary text-[10px] font-bold" id="totalFieldsBadge">11 Kolom</span>
+            </button>
+            <button class="tier-tab-btn flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-semibold text-sm transition-all" data-tier="early">
+              <span class="material-symbols-outlined text-[16px]">bolt</span>
+              <span>Khusus Early Bird</span>
+              <span class="ml-1 px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-[10px] font-bold">8 Kolom</span>
+            </button>
+            <button class="tier-tab-btn flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-semibold text-sm transition-all" data-tier="vip">
+              <span class="material-symbols-outlined text-[16px]">stars</span>
+              <span>Khusus VIP All-Access</span>
+              <span class="ml-1 px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold">+2 Khusus</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-space-md px-space-sm">
+            <div class="flex items-center gap-2">
+              <span class="text-on-surface-variant text-xs">Estimasi Durasi Pengisian:</span>
+              <span class="text-on-surface font-bold text-xs" id="durationEstimate">~2 Menit</span>
+            </div>
+            <div class="h-4 w-px bg-surface-container"></div>
+            <div class="flex items-center gap-2">
+              <span class="text-on-surface-variant text-xs">Completion Rate Form:</span>
+              <span class="text-secondary font-bold text-xs" id="completionRate">94.8%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAIN GRID -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+
+          <!-- ===== LEFT: Standard Fields (5 cols) ===== -->
+          <div class="xl:col-span-5 flex flex-col gap-space-md">
+            <!-- Standard Fields Card -->
+            <div class="bg-surface-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+              <div class="flex items-start justify-between pb-space-xs">
+                <div>
+                  <div class="flex items-center gap-space-xs">
+                    <span class="material-symbols-outlined text-primary-container text-[20px]">badge</span>
+                    <h2 class="font-display font-bold text-on-surface text-base">Data Bawaan Standar</h2>
+                  </div>
+                  <p class="text-on-surface-variant text-xs mt-0.5">Identitas primer peserta untuk penerbitan E-Ticket dan badge QR resmi.</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-[10px] font-semibold">7 Entitas</span>
+              </div>
+
+              <div class="flex flex-col gap-space-sm" id="standard-fields-list">
+                <!-- Nama Lengkap — Locked -->
+                <div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between gap-space-sm">
+                  <div class="flex items-center gap-space-sm min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+                      <span class="material-symbols-outlined text-[18px]">person</span>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-on-surface font-semibold text-xs truncate">Nama Lengkap</span>
+                        <span class="material-symbols-outlined text-[14px] text-outline" title="Field Wajib Sistem">lock</span>
+                      </div>
+                      <span class="text-on-surface-variant text-[11px] truncate">Sesuai identitas legal / paspor resmi</span>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-primary-container/10 text-primary-container text-[10px] font-semibold shrink-0">Selalu Wajib</span>
+                </div>
+
+                <!-- Email — Locked -->
+                <div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between gap-space-sm">
+                  <div class="flex items-center gap-space-sm min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+                      <span class="material-symbols-outlined text-[18px]">mail</span>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-on-surface font-semibold text-xs truncate">Email Konfirmasi</span>
+                        <span class="material-symbols-outlined text-[14px] text-outline" title="Field Wajib Sistem">lock</span>
+                      </div>
+                      <span class="text-on-surface-variant text-[11px] truncate">Pengiriman barcode E-Ticket & Invoice</span>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-primary-container/10 text-primary-container text-[10px] font-semibold shrink-0">Selalu Wajib</span>
+                </div>
+
+                <!-- WhatsApp — Toggleable -->
+                <div class="p-space-sm rounded-lg bg-surface-container-lowest hover:bg-surface-container-low transition-colors flex items-center justify-between gap-space-sm">
+                  <div class="flex items-center gap-space-sm min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-secondary-container/40 flex items-center justify-center shrink-0 text-secondary">
+                      <span class="material-symbols-outlined text-[18px]">chat</span>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-on-surface font-semibold text-xs truncate">Nomor WhatsApp Aktif</span>
+                        <span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[10px] font-semibold">Integrasi Bot</span>
+                      </div>
+                      <span class="text-on-surface-variant text-[11px] truncate">Kirim QR code check-in & update darurat</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-space-xs shrink-0">
+                    <button class="px-2 py-1 rounded text-secondary text-[11px] font-bold bg-secondary-container/30 hover:bg-secondary-container/60 transition-colors">Wajib</button>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                      <input checked class="sr-only peer" type="checkbox">
+                      <div class="w-9 h-5 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-lowest after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Organisasi -->
+                <div class="p-space-sm rounded-lg bg-surface-container-lowest hover:bg-surface-container-low transition-colors flex items-center justify-between gap-space-sm">
+                  <div class="flex items-center gap-space-sm min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+                      <span class="material-symbols-outlined text-[18px]">corporate_fare</span>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <div class="flex items-center gap-1 flex-wrap">
+                        <span class="text-on-surface font-semibold text-xs truncate">Organisasi / Institusi / Komunitas</span>
+                        <span class="px-1.5 py-0.5 rounded bg-surface-container text-[10px] text-on-surface-variant">Fleksibel</span>
+                      </div>
+                      <span class="text-on-surface-variant text-[11px] truncate">Bisa dikosongkan jika acara publik umum / festival</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-space-xs shrink-0">
+                    <button class="px-2 py-1 rounded text-outline text-[11px] font-semibold bg-surface-low hover:bg-surface-container transition-colors">Opsional</button>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                      <input checked class="sr-only peer" type="checkbox">
+                      <div class="w-9 h-5 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-lowest after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+                    </label>
+                    <button class="p-1 text-outline hover:text-error rounded transition-colors" title="Sembunyikan Field">
+                      <span class="material-symbols-outlined text-[16px]">visibility_off</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Role / Kategori -->
+                <div class="p-space-sm rounded-lg bg-surface-container-lowest hover:bg-surface-container-low transition-colors flex items-center justify-between gap-space-sm">
+                  <div class="flex items-center gap-space-sm min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+                      <span class="material-symbols-outlined text-[18px]">badge</span>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <div class="flex items-center gap-1 flex-wrap">
+                        <span class="text-on-surface font-semibold text-xs truncate">Role / Kategori Peserta</span>
+                        <span class="px-1.5 py-0.5 rounded bg-surface-container text-[10px] text-on-surface-variant">Fleksibel</span>
+                      </div>
+                      <span class="text-on-surface-variant text-[11px] truncate">Jabatan, status mahasiswa, atau segmentasi peserta</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-space-xs shrink-0">
+                    <button class="px-2 py-1 rounded text-outline text-[11px] font-semibold bg-surface-low hover:bg-surface-container transition-colors">Opsional</button>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                      <input checked class="sr-only peer" type="checkbox">
+                      <div class="w-9 h-5 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-lowest after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+                    </label>
+                    <button class="p-1 text-outline hover:text-error rounded transition-colors" title="Sembunyikan Field">
+                      <span class="material-symbols-outlined text-[16px]">visibility_off</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Faktur Pajak -->
+                <div class="p-space-sm rounded-lg bg-surface-container-lowest hover:bg-surface-container-low transition-colors flex items-center justify-between gap-space-sm">
+                  <div class="flex items-center gap-space-sm min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+                      <span class="material-symbols-outlined text-[18px]">receipt_long</span>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <div class="flex items-center gap-1 flex-wrap">
+                        <span class="text-on-surface font-semibold text-xs truncate">Faktur Pajak / Dokumen Tambahan</span>
+                        <span class="px-1.5 py-0.5 rounded bg-surface-container text-[10px] text-on-surface-variant">Dapat Dinonaktifkan</span>
+                      </div>
+                      <span class="text-on-surface-variant text-[11px] truncate">NPWP perusahaan atau surat tugas sponsor</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-space-xs shrink-0">
+                    <button class="px-2 py-1 rounded text-outline text-[11px] font-semibold bg-surface-low hover:bg-surface-container transition-colors">Opsional</button>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                      <input class="sr-only peer" type="checkbox">
+                      <div class="w-9 h-5 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-lowest after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+                    </label>
+                    <button class="p-1 text-outline hover:text-error rounded transition-colors" title="Sembunyikan Field">
+                      <span class="material-symbols-outlined text-[16px]">visibility_off</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Aksesibilitas -->
+                <div class="p-space-sm rounded-lg bg-surface-container-lowest hover:bg-surface-container-low transition-colors flex items-center justify-between gap-space-sm">
+                  <div class="flex items-center gap-space-sm min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+                      <span class="material-symbols-outlined text-[18px]">accessible_forward</span>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <span class="text-on-surface font-semibold text-xs truncate">Kebutuhan Aksesibilitas Khusus</span>
+                      <span class="text-on-surface-variant text-[11px] truncate">Akses kursi roda atau interpreter bahasa isyarat</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-space-xs shrink-0">
+                    <button class="px-2 py-1 rounded text-outline text-[11px] font-semibold bg-surface-low transition-colors">Mati</button>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                      <input class="sr-only peer" type="checkbox">
+                      <div class="w-9 h-5 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-lowest after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-space-sm rounded-lg bg-surface-low text-on-surface-variant flex items-start gap-space-xs text-[12px] leading-relaxed">
+                <span class="material-symbols-outlined text-[16px] text-primary-container shrink-0 mt-0.5">info</span>
+                <span>Field bertanda kunci tidak dapat dinonaktifkan guna menjamin validitas tiket dan verifikasi barcode saat di gate masuk.</span>
+              </div>
+            </div>
+
+            <!-- Template Presets Card -->
+            <div class="bg-surface-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-sm">
+              <div class="flex items-center justify-between pb-space-xs">
+                <div class="flex items-center gap-space-xs">
+                  <span class="material-symbols-outlined text-primary-container text-[20px]">auto_awesome</span>
+                  <h2 class="font-display font-bold text-on-surface text-base">Template Formulir Siap Pakai</h2>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold">1-Klik Pasang</span>
+              </div>
+              <p class="text-on-surface-variant text-xs">Pilih template standar sesuai jenis acara untuk langsung mengisi set pertanyaan kuesioner:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-xs pt-1">
+                <button class="template-btn text-left p-space-sm rounded-xl border-2 border-primary-container bg-primary-fixed/20 hover:bg-primary-fixed/30 transition-all flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-primary-container text-xs flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[16px]">business_center</span> Corporate & Biz
+                    </span>
+                    <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                  </div>
+                  <span class="text-on-surface-variant text-[11px] leading-tight">Data perusahaan, jabatan, & invoicing pajak</span>
+                </button>
+                <button class="template-btn text-left p-space-sm rounded-xl border border-surface-container bg-surface-low hover:border-primary-container hover:bg-surface-container transition-all flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-on-surface text-xs flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[16px] text-secondary">directions_run</span> Sport & Marathon
+                    </span>
+                  </div>
+                  <span class="text-on-surface-variant text-[11px] leading-tight">Golongan darah, darurat, jersey & medis</span>
+                </button>
+                <button class="template-btn text-left p-space-sm rounded-xl border border-surface-container bg-surface-low hover:border-primary-container hover:bg-surface-container transition-all flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-on-surface text-xs flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[16px]" style="color:#a97e00">family_restroom</span> Kids & Family
+                    </span>
+                  </div>
+                  <span class="text-on-surface-variant text-[11px] leading-tight">Nama wali, usia anak, alergi & consent ortu</span>
+                </button>
+                <button class="template-btn text-left p-space-sm rounded-xl border border-surface-container bg-surface-low hover:border-primary-container hover:bg-surface-container transition-all flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-on-surface text-xs flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[16px] text-on-surface-variant">festival</span> Festival Umum
+                    </span>
+                  </div>
+                  <span class="text-on-surface-variant text-[11px] leading-tight">Formulir ringkas cepat: Nama, kontak & tiket</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== RIGHT: Custom Fields Builder (7 cols) ===== -->
+          <div class="xl:col-span-7 flex flex-col gap-space-md">
+            <div class="bg-surface-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+
+              <!-- Section Header -->
+              <div class="flex flex-col gap-space-sm pb-space-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+                  <div>
+                    <div class="flex items-center gap-space-xs">
+                      <span class="material-symbols-outlined text-secondary text-[22px]">tune</span>
+                      <h2 class="font-display font-bold text-on-surface text-base">Kolom Data Kustom Manual</h2>
+                    </div>
+                    <p class="text-on-surface-variant text-xs mt-0.5">Tambahkan pertanyaan spesifik, pilihan preferensi, atau upload berkas pendukung per kategori tiket.</p>
+                  </div>
+                  <div class="flex items-center gap-space-xs shrink-0">
+                    <button id="btn-reset-custom" class="flex items-center gap-1 px-3 py-2 rounded-full bg-surface-low hover:bg-error-container/30 text-on-surface-variant hover:text-status-error font-medium text-sm transition-colors">
+                      <span class="material-symbols-outlined text-[18px]">restart_alt</span>
+                      <span>Reset Semua</span>
+                    </button>
+                    <button id="btn-open-modal" class="flex items-center justify-center gap-space-xs px-space-md py-2.5 rounded-full bg-primary-container hover:opacity-90 text-on-primary font-semibold text-sm transition-all shadow active:scale-95">
+                      <span class="material-symbols-outlined text-[18px]">add_circle</span>
+                      <span>+ Tambah Pertanyaan Kustom Baru</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low border border-surface-container flex-wrap gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[13px]">verified</span>Preset Aktif
+                    </span>
+                    <span class="text-on-surface font-semibold text-xs">Corporate & Ekspo Tech</span>
+                    <span class="text-on-surface-variant text-xs">— Dapat dihapus atau disesuaikan</span>
+                  </div>
+                  <span class="text-on-surface-variant text-[11px] italic">Opsional: Hapus semua jika ingin formulir super ringkas</span>
+                </div>
+              </div>
+
+              <!-- Custom Fields List -->
+              <div class="flex flex-col gap-space-sm" id="custom-fields-container">
+
+                <!-- Field 1: Dropdown — VIP Gala Dinner -->
+                <div class="group relative p-space-md rounded-xl bg-surface-low hover:bg-surface-container-high transition-all flex flex-col gap-space-sm">
+                  <div class="flex items-start justify-between gap-space-sm">
+                    <div class="flex items-start gap-space-sm min-w-0">
+                      <button class="mt-0.5 cursor-grab active:cursor-grabbing text-outline hover:text-on-surface p-1 rounded hover:bg-surface-container" title="Tarik untuk ubah urutan">
+                        <span class="material-symbols-outlined text-[18px]">drag_indicator</span>
+                      </button>
+                      <div class="flex flex-col min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span class="font-semibold text-on-surface text-sm truncate">Preferensi Menu Gala Dinner (VIP)</span>
+                          <span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-[11px] font-semibold flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[12px]">list</span> Dropdown Pilihan
+                          </span>
+                          <span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold">Khusus VIP</span>
+                        </div>
+                        <span class="text-on-surface-variant text-xs mt-1">Delegasi VIP memilih sajian malam keakraban networking dinner.</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-space-xs shrink-0">
+                      <span class="px-2.5 py-1 rounded bg-secondary-container/40 text-secondary text-[11px] font-bold">Wajib</span>
+                      <button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors" title="Edit Pertanyaan">
+                        <span class="material-symbols-outlined text-[18px]">edit</span>
+                      </button>
+                      <button class="btn-delete-card p-1.5 text-outline hover:text-status-error hover:bg-error-container/30 rounded-lg transition-colors" title="Hapus Pertanyaan">
+                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="pl-7 flex items-center gap-1.5 flex-wrap">
+                    <span class="text-on-surface-variant text-[11px] mr-1">Opsi Jawaban:</span>
+                    <span class="px-2 py-0.5 rounded bg-surface-lowest text-on-surface text-[11px]">Reguler Western Beef</span>
+                    <span class="px-2 py-0.5 rounded bg-surface-lowest text-on-surface text-[11px]">Asian Seafood Delight</span>
+                    <span class="px-2 py-0.5 rounded bg-surface-lowest text-on-surface text-[11px]">Vegetarian / Halal</span>
+                    <span class="px-2 py-0.5 rounded bg-surface-lowest text-on-surface text-[11px]">Bebas Gluten / Alergi Kacang</span>
+                  </div>
+                </div>
+
+                <!-- Field 2: Radio — Ukuran T-Shirt -->
+                <div class="group relative p-space-md rounded-xl bg-surface-low hover:bg-surface-container-high transition-all flex flex-col gap-space-sm">
+                  <div class="flex items-start justify-between gap-space-sm">
+                    <div class="flex items-start gap-space-sm min-w-0">
+                      <button class="mt-0.5 cursor-grab active:cursor-grabbing text-outline hover:text-on-surface p-1 rounded hover:bg-surface-container" title="Tarik untuk ubah urutan">
+                        <span class="material-symbols-outlined text-[18px]">drag_indicator</span>
+                      </button>
+                      <div class="flex flex-col min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span class="font-semibold text-on-surface text-sm truncate">Ukuran T-Shirt Resmi TechConf 2025</span>
+                          <span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-semibold flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[12px]">radio_button_checked</span> Pilihan Radio
+                          </span>
+                          <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-[11px]">Semua Tiket</span>
+                        </div>
+                        <span class="text-on-surface-variant text-xs mt-1">Merchandise eksklusif cotton combed 24s dibagikan saat registrasi ulang onsite.</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-space-xs shrink-0">
+                      <span class="px-2.5 py-1 rounded bg-secondary-container/40 text-secondary text-[11px] font-bold">Wajib</span>
+                      <button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors" title="Edit Pertanyaan">
+                        <span class="material-symbols-outlined text-[18px]">edit</span>
+                      </button>
+                      <button class="btn-delete-card p-1.5 text-outline hover:text-status-error hover:bg-error-container/30 rounded-lg transition-colors" title="Hapus Pertanyaan">
+                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="pl-7 flex items-center gap-1.5 flex-wrap">
+                    <span class="text-on-surface-variant text-[11px] mr-1">Opsi Ukuran:</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-lowest text-on-surface text-[11px] font-semibold">S</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-lowest text-on-surface text-[11px] font-semibold">M</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-lowest text-on-surface text-[11px] font-semibold">L</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-lowest text-on-surface text-[11px] font-semibold">XL</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-lowest text-on-surface text-[11px] font-semibold">XXL</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-lowest text-on-surface text-[11px] font-semibold">3XL</span>
+                  </div>
+                </div>
+
+                <!-- Field 3: File Upload -->
+                <div class="group relative p-space-md rounded-xl bg-surface-low hover:bg-surface-container-high transition-all flex flex-col gap-space-sm">
+                  <div class="flex items-start justify-between gap-space-sm">
+                    <div class="flex items-start gap-space-sm min-w-0">
+                      <button class="mt-0.5 cursor-grab active:cursor-grabbing text-outline hover:text-on-surface p-1 rounded hover:bg-surface-container" title="Tarik untuk ubah urutan">
+                        <span class="material-symbols-outlined text-[18px]">drag_indicator</span>
+                      </button>
+                      <div class="flex flex-col min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span class="font-semibold text-on-surface text-sm truncate">Bukti Kartu Pelajar / ID Korporasi Mitra</span>
+                          <span class="px-2 py-0.5 rounded-full bg-primary-fixed-dim/50 text-primary-container text-[11px] font-semibold flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[12px]">upload_file</span> Upload Berkas
+                          </span>
+                          <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-[11px]">Regular Pass</span>
+                        </div>
+                        <span class="text-on-surface-variant text-xs mt-1">Verifikasi kelayakan harga khusus subsidi asosiasi mahasiswa atau mitra ekosistem.</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-space-xs shrink-0">
+                      <span class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant text-[11px] font-semibold">Opsional</span>
+                      <button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors" title="Edit Pertanyaan">
+                        <span class="material-symbols-outlined text-[18px]">edit</span>
+                      </button>
+                      <button class="btn-delete-card p-1.5 text-outline hover:text-status-error hover:bg-error-container/30 rounded-lg transition-colors" title="Hapus Pertanyaan">
+                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="pl-7 flex items-center gap-2 text-on-surface-variant text-[11px]">
+                    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">attachment</span> Ekstensi: PDF, PNG, JPG</span>
+                    <span>•</span>
+                    <span>Ukuran Maksimal: 5 MB</span>
+                  </div>
+                </div>
+
+                <!-- Field 4: Long Text -->
+                <div class="group relative p-space-md rounded-xl bg-surface-low hover:bg-surface-container-high transition-all flex flex-col gap-space-sm">
+                  <div class="flex items-start justify-between gap-space-sm">
+                    <div class="flex items-start gap-space-sm min-w-0">
+                      <button class="mt-0.5 cursor-grab active:cursor-grabbing text-outline hover:text-on-surface p-1 rounded hover:bg-surface-container" title="Tarik untuk ubah urutan">
+                        <span class="material-symbols-outlined text-[18px]">drag_indicator</span>
+                      </button>
+                      <div class="flex flex-col min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span class="font-semibold text-on-surface text-sm truncate">Pertanyaan Utama untuk Panel Keynote AI</span>
+                          <span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-semibold flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[12px]">notes</span> Teks Panjang
+                          </span>
+                          <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-[11px]">Semua Tiket</span>
+                        </div>
+                        <span class="text-on-surface-variant text-xs mt-1">Akan dikurasi oleh moderator untuk sesi tanya jawab eksklusif di Panggung Utama.</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-space-xs shrink-0">
+                      <span class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant text-[11px] font-semibold">Opsional</span>
+                      <button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors" title="Edit Pertanyaan">
+                        <span class="material-symbols-outlined text-[18px]">edit</span>
+                      </button>
+                      <button class="btn-delete-card p-1.5 text-outline hover:text-status-error hover:bg-error-container/30 rounded-lg transition-colors" title="Hapus Pertanyaan">
+                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="pl-7 flex items-center gap-2 text-on-surface-variant text-[11px]">
+                    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">text_fields</span> Batas Karakter: 500 Kata</span>
+                  </div>
+                </div>
+
+              </div><!-- /#custom-fields-container -->
+
+              <!-- Info + Quick Add -->
+              <div class="p-space-sm rounded-lg bg-surface-low text-on-surface-variant flex items-center justify-between gap-space-xs text-[12px] leading-relaxed">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-secondary shrink-0">info</span>
+                  <span>Pertanyaan di atas bersifat fleksibel. Anda dapat menghapus (klik ikon sampah) kapan saja.</span>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-surface-container text-[10px] text-on-surface-variant shrink-0 font-medium" id="customFieldCount">4 Kuesioner Aktif</span>
+              </div>
+
+              <button id="btn-quick-add" class="w-full py-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex items-center justify-center gap-space-xs text-primary-container font-semibold text-sm">
+                <span class="material-symbols-outlined text-[20px]">add</span>
+                <span>Klik atau Tarik Tipe Komponen Baru ke Sini</span>
+              </button>
+
+            </div>
+          </div><!-- /RIGHT col -->
+
+        </div><!-- /MAIN GRID -->
+
+      </div>
+    </main>
+  </div><!-- /pl-64 -->
+
+  <!-- ============================================================ -->
+  <!-- MODAL: Tambah Pertanyaan Kustom -->
+  <!-- ============================================================ -->
+  <div id="custom-field-modal" class="fixed inset-0 z-50 bg-primary/40 backdrop-blur-sm hidden items-center justify-center p-space-md">
+    <div class="bg-surface-lowest rounded-2xl shadow-2xl max-w-xl w-full p-space-lg flex flex-col gap-space-md">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-space-xs">
+        <div class="flex items-center gap-space-xs">
+          <div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-[20px]">add_box</span>
+          </div>
+          <div class="flex flex-col">
+            <h3 class="font-display font-bold text-on-surface text-base">Tambah Pertanyaan Kustom</h3>
+            <span class="text-on-surface-variant text-xs">Buat input form khusus untuk calon delegasi tiket.</span>
+          </div>
+        </div>
+        <button id="btn-close-modal" class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-full transition-colors">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Modal Form Body -->
+      <div class="flex flex-col gap-space-md">
+        <div class="flex flex-col gap-1.5">
+          <label class="text-on-surface font-semibold text-sm">Label Pertanyaan / Instruksi Input <span class="text-error">*</span></label>
+          <input id="input-question-label" type="text" placeholder="Contoh: Akun LinkedIn / Portfolio GitHub"
+            class="w-full px-space-md py-2.5 rounded-lg bg-surface-highest text-on-surface text-sm placeholder:text-on-surface-variant focus:bg-surface-lowest focus:ring-1 focus:ring-primary-container transition-all">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label class="text-on-surface font-semibold text-sm">Teks Bantuan / Petunjuk Tambahan (Opsional)</label>
+          <input id="input-question-desc" type="text" placeholder="Contoh: Tautan aktif proyek AI yang pernah Anda selesaikan..."
+            class="w-full px-space-md py-2.5 rounded-lg bg-surface-highest text-on-surface text-sm placeholder:text-on-surface-variant focus:bg-surface-lowest focus:ring-1 focus:ring-primary-container transition-all">
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+          <div class="flex flex-col gap-1.5">
+            <label class="text-on-surface font-semibold text-sm">Tipe Format Jawaban <span class="text-error">*</span></label>
+            <select id="select-input-type" class="w-full px-space-md py-2.5 rounded-lg bg-surface-highest text-on-surface text-sm focus:bg-surface-lowest focus:ring-1 focus:ring-primary-container transition-all">
+              <option value="text">Teks Singkat (Single-line)</option>
+              <option value="textarea">Teks Panjang (Paragraf)</option>
+              <option value="dropdown">Dropdown Pilihan (Single Choice)</option>
+              <option value="radio">Pilihan Ganda / Radio Button</option>
+              <option value="checkbox">Kotak Centang (Multi Choice)</option>
+              <option value="file">Upload Dokumen / Foto</option>
+              <option value="date">Pemilih Tanggal</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-on-surface font-semibold text-sm">Berlaku untuk Kategori Tiket <span class="text-error">*</span></label>
+            <select id="select-ticket-tier" class="w-full px-space-md py-2.5 rounded-lg bg-surface-highest text-on-surface text-sm focus:bg-surface-lowest focus:ring-1 focus:ring-primary-container transition-all">
+              <option value="all">Semua Kategori Tiket</option>
+              <option value="vip">Khusus VIP All-Access</option>
+              <option value="regular">Khusus Regular Pass</option>
+              <option value="early">Khusus Early Bird</option>
+              <option value="student">Khusus Student Ticket</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Options Builder -->
+        <div id="options-builder-block" class="flex flex-col gap-2 p-space-sm rounded-xl bg-surface-container-low">
+          <div class="flex items-center justify-between">
+            <label class="text-on-surface font-semibold text-sm">Daftar Pilihan Jawaban</label>
+            <button id="btn-add-option" type="button" class="text-primary-container text-xs font-bold hover:underline flex items-center gap-0.5">
+              <span class="material-symbols-outlined text-[14px]">add</span> Tambah Opsi
+            </button>
+          </div>
+          <div class="flex flex-col gap-1.5" id="options-list-inputs">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-outline text-[16px]">drag_indicator</span>
+              <input type="text" value="Pilihan 1" class="flex-1 px-3 py-1.5 rounded-lg bg-surface-lowest text-on-surface text-xs focus:outline-none">
+              <button type="button" class="p-1 text-outline hover:text-error" onclick="this.parentElement.remove()"><span class="material-symbols-outlined text-[16px]">close</span></button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-outline text-[16px]">drag_indicator</span>
+              <input type="text" value="Pilihan 2" class="flex-1 px-3 py-1.5 rounded-lg bg-surface-lowest text-on-surface text-xs focus:outline-none">
+              <button type="button" class="p-1 text-outline hover:text-error" onclick="this.parentElement.remove()"><span class="material-symbols-outlined text-[16px]">close</span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mandatory toggle -->
+        <div class="flex items-center gap-space-sm pt-1">
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input checked id="checkbox-mandatory" class="sr-only peer" type="checkbox">
+            <div class="w-9 h-5 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-lowest after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+          </label>
+          <div class="flex flex-col">
+            <span class="text-on-surface font-semibold text-sm">Tandai sebagai Kolom Wajib Diisi (Mandatory)</span>
+            <span class="text-on-surface-variant text-[11px]">Peserta tidak dapat menyelesaikan checkout tanpa mengisi pertanyaan ini.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex items-center justify-end gap-space-sm pt-space-xs">
+        <button id="btn-cancel-modal" class="px-space-md py-2.5 rounded-full bg-surface-low hover:bg-surface-container text-on-surface font-medium text-sm transition-colors">Batal</button>
+        <button id="btn-confirm-add" class="px-space-lg py-2.5 rounded-full bg-primary-container hover:opacity-90 text-on-primary font-semibold text-sm shadow-md transition-all active:scale-95">Tambah ke Formulir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="notification-toast" class="fixed bottom-6 right-6 z-50 bg-primary-container text-on-primary px-space-md py-3 rounded-xl shadow-xl flex items-center gap-space-sm transition-all duration-300 translate-y-24 opacity-0">
+    <span class="material-symbols-outlined text-secondary text-[22px]">check_circle</span>
+    <div class="flex flex-col">
+      <span class="text-sm font-bold" id="toast-title">Perubahan Disimpan</span>
+      <span class="text-on-primary-container text-[11px]" id="toast-desc">Skema formulir berhasil diperbarui.</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- JAVASCRIPT -->
+  <!-- ============================================================ -->
+  <script>
+    (function init() {
+      const modal = document.getElementById('custom-field-modal');
+      const toast = document.getElementById('notification-toast');
+      const customFieldsContainer = document.getElementById('custom-fields-container');
+      const selectType = document.getElementById('select-input-type');
+      const optionsBlock = document.getElementById('options-builder-block');
+      const optionsListInputs = document.getElementById('options-list-inputs');
+
+      // Toast
+      function showToast(title, msg, isError) {
+        document.getElementById('toast-title').textContent = title;
+        document.getElementById('toast-desc').textContent = msg;
+        toast.classList.remove('translate-y-24', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        setTimeout(() => {
+          toast.classList.add('translate-y-24', 'opacity-0');
+          toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 3500);
+      }
+
+      // Modal open/close
+      function openModal() {
+        document.getElementById('input-question-label').value = '';
+        document.getElementById('input-question-desc').value = '';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.getElementById('btn-open-modal').addEventListener('click', openModal);
+      document.getElementById('btn-quick-add').addEventListener('click', openModal);
+      document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+      document.getElementById('btn-cancel-modal').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+      // Show/hide options block based on type
+      selectType.addEventListener('change', (e) => {
+        const val = e.target.value;
+        if (['dropdown', 'radio', 'checkbox'].includes(val)) {
+          optionsBlock.classList.remove('hidden');
+        } else {
+          optionsBlock.classList.add('hidden');
+        }
+      });
+
+      // Add option input row
+      document.getElementById('btn-add-option').addEventListener('click', () => {
+        const count = optionsListInputs.children.length + 1;
+        const div = document.createElement('div');
+        div.className = 'flex items-center gap-1.5';
+        div.innerHTML = `
+          <span class="material-symbols-outlined text-outline text-[16px]">drag_indicator</span>
+          <input type="text" value="Pilihan ${count}" class="flex-1 px-3 py-1.5 rounded-lg bg-surface-lowest text-on-surface text-xs focus:outline-none">
+          <button type="button" class="p-1 text-outline hover:text-error" onclick="this.parentElement.remove()"><span class="material-symbols-outlined text-[16px]">close</span></button>
+        `;
+        optionsListInputs.appendChild(div);
+      });
+
+      // Confirm Add Field
+      document.getElementById('btn-confirm-add').addEventListener('click', () => {
+        const label = document.getElementById('input-question-label').value.trim() || 'Pertanyaan Kustom Baru';
+        const desc = document.getElementById('input-question-desc').value.trim() || 'Silakan lengkapi informasi yang dibutuhkan.';
+        const type = selectType.value;
+        const isMandatory = document.getElementById('checkbox-mandatory').checked;
+        const tierText = document.getElementById('select-ticket-tier').selectedOptions[0].text;
+
+        const badgeMap = {
+          text: '<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-[11px] font-semibold">Teks Singkat</span>',
+          textarea: '<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-semibold">Teks Panjang</span>',
+          dropdown: '<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-[11px] font-semibold">Dropdown</span>',
+          radio: '<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-semibold">Pilihan Radio</span>',
+          checkbox: '<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-semibold">Multi Pilihan</span>',
+          file: '<span class="px-2 py-0.5 rounded-full bg-primary-fixed-dim/50 text-primary-container text-[11px] font-semibold">Upload Berkas</span>',
+          date: '<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-[11px] font-semibold">Tanggal</span>'
+        };
+        const mandatoryBadge = isMandatory
+          ? '<span class="px-2.5 py-1 rounded bg-secondary-container/40 text-secondary text-[11px] font-bold">Wajib</span>'
+          : '<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant text-[11px] font-semibold">Opsional</span>';
+
+        const card = document.createElement('div');
+        card.className = 'group relative p-space-md rounded-xl bg-surface-low hover:bg-surface-container-high transition-all flex flex-col gap-space-sm';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-space-sm">
+            <div class="flex items-start gap-space-sm min-w-0">
+              <button class="mt-0.5 cursor-grab text-outline hover:text-on-surface p-1 rounded hover:bg-surface-container" title="Tarik untuk ubah urutan">
+                <span class="material-symbols-outlined text-[18px]">drag_indicator</span>
+              </button>
+              <div class="flex flex-col min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-semibold text-on-surface text-sm truncate">${label}</span>
+                  ${badgeMap[type] || badgeMap['text']}
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-[11px]">${tierText}</span>
+                </div>
+                <span class="text-on-surface-variant text-xs mt-1">${desc}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-space-xs shrink-0">
+              ${mandatoryBadge}
+              <button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors" title="Edit">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+              </button>
+              <button class="btn-delete-card p-1.5 text-outline hover:text-status-error hover:bg-error-container/30 rounded-lg transition-colors" title="Hapus">
+                <span class="material-symbols-outlined text-[18px]">delete</span>
+              </button>
+            </div>
+          </div>
+        `;
+        card.querySelector('.btn-delete-card').addEventListener('click', () => {
+          card.remove();
+          updateFieldCount();
+          showToast('Kolom Dihapus', `Pertanyaan "${label}" berhasil dihapus dari formulir.`);
+        });
+        customFieldsContainer.appendChild(card);
+        updateFieldCount();
+        closeModal();
+        showToast('Kolom Ditambahkan', `Kolom "${label}" sukses disematkan ke formulir.`);
+      });
+
+      // Delete existing cards
+      document.querySelectorAll('.btn-delete-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.group');
+          const label = card.querySelector('.font-semibold')?.textContent || 'Pertanyaan';
+          card.remove();
+          updateFieldCount();
+          showToast('Kolom Dihapus', `Pertanyaan "${label}" berhasil dihapus dari formulir.`);
+        });
+      });
+
+      function updateFieldCount() {
+        const count = document.querySelectorAll('#custom-fields-container > div').length;
+        document.getElementById('customFieldCount').textContent = `${count} Kuesioner Aktif`;
+      }
+
+      // Reset custom fields
+      document.getElementById('btn-reset-custom').addEventListener('click', () => {
+        if (confirm('Hapus semua pertanyaan kustom?')) {
+          customFieldsContainer.innerHTML = '';
+          updateFieldCount();
+          showToast('Reset Berhasil', 'Semua pertanyaan kustom telah dihapus.');
+        }
+      });
+
+      // Save button
+      document.getElementById('btn-save-form').addEventListener('click', () => {
+        // Save to backend
+        if (!SCRIPT_URL || SCRIPT_URL.includes('<?=')) {
+          showToast('Pengaturan Disimpan!', 'Semua skema kuesioner tiket & validasi form live telah disinkronkan.');
+          return;
+        }
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'save_form_config',
+            token: localStorage.getItem('ef_token'),
+            custom_fields: getCustomFieldsData()
+          })
+        })
+        .then(r => r.json())
+        .then(res => {
+          if (res.success) {
+            showToast('Pengaturan Disimpan!', 'Skema formulir registrasi berhasil diperbarui.');
+          } else {
+            showToast('Gagal Menyimpan', res.message || 'Terjadi kesalahan. Coba lagi.');
+          }
+        })
+        .catch(() => showToast('Error Jaringan', 'Koneksi gagal. Coba lagi.'));
+      });
+
+      function getCustomFieldsData() {
+        const cards = document.querySelectorAll('#custom-fields-container > div');
+        const fields = [];
+        cards.forEach(card => {
+          const label = card.querySelector('.font-semibold')?.textContent?.trim() || '';
+          fields.push({ label });
+        });
+        return fields;
+      }
+
+      // Tier switcher
+      document.querySelectorAll('.tier-tab-btn').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.tier-tab-btn').forEach(t => {
+            t.classList.remove('bg-primary-container', 'text-on-primary');
+            t.classList.add('bg-surface-low', 'text-on-surface-variant');
+          });
+          tab.classList.add('bg-primary-container', 'text-on-primary');
+          tab.classList.remove('bg-surface-low', 'text-on-surface-variant');
+          const tierName = tab.querySelector('span:nth-child(2)')?.textContent || '';
+          showToast('Filter Tier Aktif', `Menampilkan konfigurasi kolom form untuk: ${tierName}`);
+        });
+      });
+
+      // Mode tabs (Peserta vs Volunteer)
+      document.getElementById('tab-mode-peserta').addEventListener('click', () => {
+        document.getElementById('tab-mode-peserta').classList.add('bg-primary-container', 'text-on-primary');
+        document.getElementById('tab-mode-volunteer').classList.remove('bg-primary-container', 'text-on-primary');
+        document.getElementById('tab-mode-volunteer').classList.add('text-on-surface-variant');
+        document.getElementById('modeLabel').textContent = 'Peserta Konferensi & Ekspo';
+      });
+      document.getElementById('tab-mode-volunteer').addEventListener('click', () => {
+        document.getElementById('tab-mode-volunteer').classList.add('bg-primary-container', 'text-on-primary');
+        document.getElementById('tab-mode-volunteer').classList.remove('text-on-surface-variant');
+        document.getElementById('tab-mode-peserta').classList.remove('bg-primary-container', 'text-on-primary');
+        document.getElementById('modeLabel').textContent = 'Pendaftaran Volunteer / Relawan';
+      });
+
+      // Template buttons
+      document.querySelectorAll('.template-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const name = btn.querySelector('.font-bold')?.textContent?.trim() || 'Template';
+          showToast('Template Diterapkan', `Template "${name}" berhasil dipasang ke formulir.`);
+        });
+      });
+
+      // Load event info from backend
+      if (SCRIPT_URL && !SCRIPT_URL.includes('<?=')) {
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'get_current_event', token: localStorage.getItem('ef_token') })
+        })
+        .then(r => r.json())
+        .then(data => {
+          if (data.success && data.event) {
+            const name = data.event.nama_event;
+            const topbar = document.getElementById('topbarEventName');
+            const breadcrumb = document.getElementById('breadcrumbEvent');
+            if (topbar) topbar.textContent = name;
+            if (breadcrumb) breadcrumb.textContent = name;
+          }
+          if (data.user) {
+            const n = document.getElementById('sidebarUserName');
+            const r = document.getElementById('sidebarUserRole');
+            if (n) n.textContent = data.user.nama;
+            if (r) r.textContent = data.user.role;
+          }
+        })
+        .catch(() => {});
+      }
+    })();
+  </script>
+
+</body>
+</html>

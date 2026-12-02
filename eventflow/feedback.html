@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="web_dashboard" name="shell-type"/>
+  <title>Dashboard Evaluasi & Feedback Peserta (NPS Hub) — EventFlow Pro</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <style>
+    @layer base { 
+      html, body { margin: 0; padding: 0; } 
+      body { overscroll-behavior: none; } 
+      main > :first-child { margin-top: 0 !important; } 
+      main > :last-child { margin-bottom: 0 !important; } 
+    } 
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 9999px; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#fbf9f8",
+            "tertiary-fixed": "#ffdfa0",
+            "inverse-surface": "#303030",
+            "on-tertiary-container": "#a97e00",
+            "surface-container": "#efeded",
+            "secondary-container": "#99f2bd",
+            "inverse-on-surface": "#f2f0ef",
+            "on-secondary-fixed": "#002111",
+            "primary": "#00020a",
+            "on-secondary-container": "#0a7147",
+            "on-primary": "#ffffff",
+            "primary-container": "#001b44",
+            "on-surface": "#1b1c1c",
+            "surface-low": "#f5f3f3",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-primary-fixed-variant": "#314671",
+            "surface-tint": "#495e8a",
+            "on-surface-variant": "#44474f",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "error": "#ba1a1a",
+            "surface-highest": "#e4e2e2",
+            "outline-variant": "#c5c6d0",
+            "status-error": "#ba1a1a",
+            "surface-lowest": "#ffffff",
+            "surface-container-low": "#f5f3f2",
+            "secondary-fixed": "#9cf5c0",
+            "tertiary-fixed-dim": "#fbbc01",
+            "error-container": "#ffdad6",
+            "surface-bright": "#fbf9f8",
+            "surface-variant": "#e4e2e1",
+            "surface-container-highest": "#e4e2e1",
+            "outline": "#75777f",
+            "on-secondary-fixed-variant": "#005231",
+            "secondary-fixed-dim": "#80d8a5",
+            "on-primary-container": "#7084b3",
+            "inverse-primary": "#b1c6f9",
+            "surface-dim": "#dbdad9",
+            "primary-fixed": "#d8e2ff",
+            "tertiary-container": "#271b00",
+            "surface-container-high": "#e9e8e7",
+            "primary-fixed-dim": "#b1c6f9",
+            "on-tertiary-fixed": "#261a00",
+            "surface-container-lowest": "#ffffff",
+            "tertiary": "#040200",
+            "background": "#fbf9f8",
+            "on-error": "#ffffff",
+            "on-background": "#1b1c1b",
+            "on-primary-fixed": "#001a42",
+            "secondary": "#006d43",
+            "on-secondary": "#ffffff"
+          },
+          fontFamily: {
+            "headline-md": ["Manrope"],
+            "title-md": ["Manrope"],
+            "body-sm": ["Inter"],
+            "display-lg": ["Manrope"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-sm": ["Manrope"],
+            "headline-lg": ["Manrope"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased flex min-h-screen">
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-r border-surface-container">
+    <div>
+      <div class="h-16 flex items-center px-6 gap-3 border-b border-surface-container">
+        <div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-bold text-sm">
+          EF
+        </div>
+        <div>
+          <span class="font-headline-sm font-bold text-on-surface text-base block leading-tight">EventFlow Pro</span>
+          <span class="text-[11px] text-on-surface-variant font-medium">Enterprise Management</span>
+        </div>
+      </div>
+
+      <nav class="p-3 space-y-1">
+        <a href="?page=buat-event" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">calendar_add_on</span>
+          <span>Buat Event</span>
+        </a>
+        <a href="?page=panitia" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">groups</span>
+          <span>Panitia & Kru</span>
+        </a>
+        <a href="?page=rundown" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">schedule</span>
+          <span>Live Rundown</span>
+        </a>
+        <a href="?page=checkin" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+          <span>Check-in Hari-H</span>
+        </a>
+        <a href="?page=tiket" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">confirmation_number</span>
+          <span>Tiket Peserta</span>
+        </a>
+        <a href="?page=keuangan" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">payments</span>
+          <span>Keuangan Event</span>
+        </a>
+        <a href="?page=vendor-sponsor" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">storefront</span>
+          <span>Vendor & Sponsor</span>
+        </a>
+        <a href="?page=expo-map" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">map</span>
+          <span>Denah Booth Expo</span>
+        </a>
+        <a href="?page=broadcast" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">chat</span>
+          <span>Broadcast WA</span>
+        </a>
+        <a href="?page=id-card" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">badge</span>
+          <span>ID Card Generator</span>
+        </a>
+        <a href="?page=galeri" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">photo_library</span>
+          <span>Wall of Fame</span>
+        </a>
+        <a href="?page=logistik" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+          <span>Logistik & Aset</span>
+        </a>
+        <a href="?page=feedback" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary-container text-on-primary font-semibold text-sm shadow-sm">
+          <span class="material-symbols-outlined text-[20px]">rate_review</span>
+          <span>Feedback & NPS</span>
+        </a>
+        <a href="?page=lpj" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">description</span>
+          <span>Laporan LPJ</span>
+        </a>
+        <a href="?page=settings" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+          <span>Pengaturan</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- User Profile Footer -->
+    <div class="p-4 border-t border-surface-container flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-xs">
+          QA
+        </div>
+        <div>
+          <span class="font-title-md font-semibold text-xs text-on-surface block leading-none">Audience Lead</span>
+          <span class="text-[10px] text-on-surface-variant">Evaluasi & NPS Hub</span>
+        </div>
+      </div>
+      <a href="?page=settings" class="text-on-surface-variant hover:text-on-surface p-1">
+        <span class="material-symbols-outlined text-[18px]">logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN VIEWPORT -->
+  <main class="ml-64 flex-1 flex flex-col min-w-0 bg-surface">
+
+    <!-- TOP HEADER -->
+    <header class="h-16 bg-surface-lowest px-6 border-b border-surface-container flex items-center justify-between sticky top-0 z-40">
+      <div class="flex items-center gap-3">
+        <h1 class="font-headline-sm font-bold text-on-surface text-lg">Evaluasi & Net Promoter Score (NPS Hub)</h1>
+        <span class="px-2.5 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container text-xs font-semibold flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          Live Responden Terhubung
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="openSurveyPreview()" class="px-3.5 py-2 rounded-xl bg-surface-container hover:bg-surface-highest text-on-surface text-xs font-semibold flex items-center gap-1.5 transition-colors">
+          <span class="material-symbols-outlined text-[16px]">visibility</span>
+          <span>Pratinjau Form Publik</span>
+        </button>
+        <button onclick="kirimPengingatWA()" class="px-3.5 py-2 rounded-xl bg-secondary-container text-on-secondary-container text-xs font-semibold flex items-center gap-1.5 hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[16px]">send</span>
+          <span>Kirim Pengingat WA</span>
+        </button>
+        <button onclick="eksporLaporan()" class="px-4 py-2 rounded-xl bg-primary-container text-on-primary text-xs font-semibold flex items-center gap-1.5 shadow-sm hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[16px]">download</span>
+          <span>Ekspor PDF / LPJ</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENT WRAPPER -->
+    <div class="p-6 space-y-6 max-w-[1720px] mx-auto w-full">
+
+      <!-- 1. TOP METRIC CARDS (4 Grid) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+        <!-- NPS Card -->
+        <div class="p-5 rounded-2xl bg-surface-lowest shadow-sm border border-surface-container flex flex-col justify-between">
+          <div class="flex items-start justify-between mb-2">
+            <span class="text-[11px] font-bold tracking-wider uppercase text-on-surface-variant">Net Promoter Score</span>
+            <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold">EXCELLENT</span>
+          </div>
+          <div>
+            <div class="flex items-baseline gap-2 mb-1">
+              <span id="npsScoreVal" class="font-headline-md font-bold text-primary-container text-3xl sm:text-4xl">+68</span>
+              <span class="text-xs text-on-surface-variant font-medium">/ +100 Scale</span>
+            </div>
+            <p class="text-xs text-secondary font-semibold flex items-center gap-1 mb-3">
+              <span class="material-symbols-outlined text-[15px]">verified</span>
+              Top 5% Tech Conference Asia Tenggara
+            </p>
+          </div>
+          <!-- Segmented NPS Bar -->
+          <div class="space-y-1.5 pt-2 border-t border-surface-container">
+            <div class="h-2 w-full rounded-full bg-surface-container overflow-hidden flex">
+              <div id="barPromoters" class="bg-secondary h-full rounded-l-full" style="width: 74%" title="Promoters: 74%"></div>
+              <div id="barPassives" class="bg-tertiary-fixed-dim h-full" style="width: 20%" title="Passives: 20%"></div>
+              <div id="barDetractors" class="bg-error h-full rounded-r-full" style="width: 6%" title="Detractors: 6%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-on-surface-variant font-medium">
+              <span class="text-secondary font-bold">Promoter 74%</span>
+              <span class="text-on-tertiary-container font-semibold">Pasif 20%</span>
+              <span class="text-error font-semibold">Detraktor 6%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CSAT Card -->
+        <div class="p-5 rounded-2xl bg-surface-lowest shadow-sm border border-surface-container flex flex-col justify-between">
+          <div class="flex items-start justify-between mb-2">
+            <span class="text-[11px] font-bold tracking-wider uppercase text-on-surface-variant">Indeks Kepuasan (CSAT)</span>
+            <div class="flex text-amber-500">
+              <span class="material-symbols-outlined text-[16px]">star</span>
+              <span class="material-symbols-outlined text-[16px]">star</span>
+              <span class="material-symbols-outlined text-[16px]">star</span>
+              <span class="material-symbols-outlined text-[16px]">star</span>
+              <span class="material-symbols-outlined text-[16px]">star_half</span>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-baseline gap-2 mb-1">
+              <span class="font-headline-md font-bold text-on-surface text-3xl sm:text-4xl">4.82</span>
+              <span class="text-xs text-on-surface-variant font-medium">/ 5.00</span>
+            </div>
+            <p class="text-xs text-on-surface-variant">
+              <strong class="text-on-surface">96.4%</strong> responden merasa Puas & Sangat Puas.
+            </p>
+          </div>
+          <div class="space-y-1 pt-2 border-t border-surface-container text-[11px] text-on-surface-variant">
+            <div class="flex items-center gap-2">
+              <span class="w-8 shrink-0">5 ★</span>
+              <div class="flex-1 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                <div class="bg-primary-container h-full rounded-full" style="width: 86%;"></div>
+              </div>
+              <span class="w-8 text-right font-bold text-on-surface">86%</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-8 shrink-0">4 ★</span>
+              <div class="flex-1 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                <div class="bg-primary-container/70 h-full rounded-full" style="width: 10%;"></div>
+              </div>
+              <span class="w-8 text-right font-bold text-on-surface">10%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Efektivitas Materi -->
+        <div class="p-5 rounded-2xl bg-surface-lowest shadow-sm border border-surface-container flex flex-col justify-between">
+          <div class="flex items-start justify-between mb-2">
+            <span class="text-[11px] font-bold tracking-wider uppercase text-on-surface-variant">Materi & Pembicara</span>
+            <span class="px-2 py-0.5 rounded-full bg-secondary-container/60 text-on-secondary-container text-[10px] font-bold flex items-center gap-0.5">
+              <span class="material-symbols-outlined text-[12px]">arrow_upward</span> +8.2%
+            </span>
+          </div>
+          <div>
+            <div class="flex items-baseline gap-2 mb-1">
+              <span class="font-headline-md font-bold text-on-surface text-3xl sm:text-4xl">94.8%</span>
+            </div>
+            <p class="text-xs text-on-surface-variant">
+              Materi aplikatif, arsitektur mutakhir & best practice industri.
+            </p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-surface-container-low flex items-center justify-between text-xs mt-2">
+            <span class="text-on-surface-variant flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px] text-secondary">verified_user</span>
+              Tahun Lalu: 86.6%
+            </span>
+            <span class="font-bold text-secondary">Meningkat 8.2%</span>
+          </div>
+        </div>
+
+        <!-- Venue & Fasilitas -->
+        <div class="p-5 rounded-2xl bg-surface-lowest shadow-sm border border-surface-container flex flex-col justify-between">
+          <div class="flex items-start justify-between mb-2">
+            <span class="text-[11px] font-bold tracking-wider uppercase text-on-surface-variant">Fasilitas & Venue Ops</span>
+            <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-xs font-semibold">ICE BSD</span>
+          </div>
+          <div>
+            <div class="flex items-baseline gap-2 mb-1">
+              <span class="font-headline-md font-bold text-on-surface text-3xl sm:text-4xl">4.55</span>
+              <span class="text-xs text-on-surface-variant font-medium">/ 5.00</span>
+            </div>
+            <p class="text-xs text-on-surface-variant">
+              Kecepatan check-in QR, konektivitas WiFi & kejernihan audio.
+            </p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-surface-container-low flex items-center gap-1.5 text-xs mt-2">
+            <span class="material-symbols-outlined text-[16px] text-secondary shrink-0">bolt</span>
+            <span class="text-[11px] text-on-surface leading-tight">
+              Check-in QR on-site peroleh skor tertinggi <strong class="text-secondary font-bold">4.95 / 5.00</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. DETAILED ANALYTICS (2 Columns) -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+
+        <!-- Left: Session Rankings (7 cols) -->
+        <div class="xl:col-span-7 flex flex-col gap-4">
+          <div class="p-5 rounded-2xl bg-surface-lowest shadow-sm border border-surface-container">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="font-title-md font-bold text-on-surface text-base">Peringkat Kepuasan Sesi & Pembicara</h2>
+                <p class="text-xs text-on-surface-variant">Evaluasi real-time per segmen rundown acara</p>
+              </div>
+              <div class="flex items-center gap-1 p-1 bg-surface-container-low rounded-xl text-xs">
+                <button class="px-3 py-1 rounded-lg bg-surface-lowest text-primary font-bold shadow-sm">Semua (12)</button>
+                <button class="px-3 py-1 rounded-lg text-on-surface-variant hover:text-on-surface">Plenary</button>
+                <button class="px-3 py-1 rounded-lg text-on-surface-variant hover:text-on-surface">Stage B</button>
+              </div>
+            </div>
+
+            <!-- Session Cards Stack -->
+            <div class="space-y-3">
+              <!-- Session 1 -->
+              <div class="p-4 rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors flex flex-col gap-2 border border-surface-container/40">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-primary-container/10 flex items-center justify-center font-title-md text-primary-container shrink-0 mt-0.5">
+                      <span class="material-symbols-outlined text-[20px]">smart_toy</span>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 flex-wrap mb-0.5">
+                        <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary text-[10px] font-bold">Keynote Plenary</span>
+                        <span class="text-xs text-on-surface-variant">09:30 - 10:45 WIB</span>
+                      </div>
+                      <h3 class="font-bold text-on-surface text-sm">Building Scalable AI Infrastructure in 2025</h3>
+                      <p class="text-xs text-on-surface-variant">Dr. Nadia Kusuma • Lead AI Scientist, Global Research Lab</p>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="flex items-center gap-1 justify-end font-bold text-sm text-on-surface">
+                      <span class="material-symbols-outlined text-amber-500 text-[16px]">star</span>
+                      <span>4.96</span>
+                      <span class="text-on-surface-variant text-xs font-normal">/ 5</span>
+                    </div>
+                    <span class="text-[11px] text-secondary font-medium">420 Suara • 98% Positif</span>
+                  </div>
+                </div>
+                <div class="p-2 px-3 rounded-lg bg-surface-lowest text-on-surface-variant text-xs flex items-center gap-2">
+                  <span class="material-symbols-outlined text-secondary text-[16px] shrink-0">format_quote</span>
+                  <p class="truncate italic">"Penyampaian arsitektur LLM cluster sangat jelas, benchmark teknis langsung aplikatif untuk tim kami!"</p>
+                </div>
+              </div>
+
+              <!-- Session 2 -->
+              <div class="p-4 rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors flex flex-col gap-2 border border-surface-container/40">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-secondary-container/40 flex items-center justify-center font-title-md text-secondary shrink-0 mt-0.5">
+                      <span class="material-symbols-outlined text-[20px]">payments</span>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 flex-wrap mb-0.5">
+                        <span class="px-2 py-0.5 rounded-full bg-surface-highest text-on-surface text-[10px] font-bold">Fireside Chat</span>
+                        <span class="text-xs text-on-surface-variant">11:15 - 12:15 WIB</span>
+                      </div>
+                      <h3 class="font-bold text-on-surface text-sm">The Future of Fintech & Cross-Border Payment</h3>
+                      <p class="text-xs text-on-surface-variant">Kevin Pratama • Managing Director, SEA FinTech Alliance</p>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="flex items-center gap-1 justify-end font-bold text-sm text-on-surface">
+                      <span class="material-symbols-outlined text-amber-500 text-[16px]">star</span>
+                      <span>4.88</span>
+                      <span class="text-on-surface-variant text-xs font-normal">/ 5</span>
+                    </div>
+                    <span class="text-[11px] text-secondary font-medium">310 Suara • 94% Positif</span>
+                  </div>
+                </div>
+                <div class="p-2 px-3 rounded-lg bg-surface-lowest text-on-surface-variant text-xs flex items-center gap-2">
+                  <span class="material-symbols-outlined text-secondary text-[16px] shrink-0">format_quote</span>
+                  <p class="truncate italic">"Diskusi regulasi regional & interoperabilitas QR cross-border sangat komprehensif."</p>
+                </div>
+              </div>
+
+              <!-- Session 3 -->
+              <div class="p-4 rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors flex flex-col gap-2 border border-surface-container/40">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-tertiary-fixed/60 flex items-center justify-center font-title-md text-on-tertiary-container shrink-0 mt-0.5">
+                      <span class="material-symbols-outlined text-[20px]">terminal</span>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 flex-wrap mb-0.5">
+                        <span class="px-2 py-0.5 rounded-full bg-surface-highest text-on-surface text-[10px] font-bold">Stage B Workshop</span>
+                        <span class="text-xs text-on-surface-variant">13:30 - 15:00 WIB</span>
+                      </div>
+                      <h3 class="font-bold text-on-surface text-sm">Hands-on Microservices with Rust & Kubernetes</h3>
+                      <p class="text-xs text-on-surface-variant">Arya Wicaksono • Principal Systems Engineer</p>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="flex items-center gap-1 justify-end font-bold text-sm text-on-surface">
+                      <span class="material-symbols-outlined text-amber-500 text-[16px]">star</span>
+                      <span>4.82</span>
+                      <span class="text-on-surface-variant text-xs font-normal">/ 5</span>
+                    </div>
+                    <span class="text-[11px] text-secondary font-medium">215 Suara • 91% Positif</span>
+                  </div>
+                </div>
+                <div class="p-2 px-3 rounded-lg bg-surface-lowest text-on-surface-variant text-xs flex items-center gap-2">
+                  <span class="material-symbols-outlined text-secondary text-[16px] shrink-0">format_quote</span>
+                  <p class="truncate italic">"Lab interaktifnya juara, meskipun waktu setup repo 10 menit pertama agak mepet."</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: AI Sentiment Synthesis (5 cols) -->
+        <div class="xl:col-span-5 flex flex-col gap-4">
+          <div class="p-5 rounded-2xl bg-surface-lowest shadow-sm border border-surface-container h-full flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h2 class="font-title-md font-bold text-on-surface text-base">Analisis Sentimen (AI Synthesis)</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary text-[11px] font-semibold flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[13px]">auto_awesome</span> Natural Language
+                </span>
+              </div>
+              <p class="text-xs text-on-surface-variant mb-4">
+                Diekstrak otomatis dari seluruh umpan balik terbuka responden.
+              </p>
+
+              <!-- Sentiment Stack Bar -->
+              <div class="p-4 rounded-xl bg-surface-container-low mb-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-on-surface">Distribusi Polarisasi Komentar</span>
+                  <span class="text-xs font-bold text-secondary">84% Positif</span>
+                </div>
+                <div class="h-2.5 w-full rounded-full bg-surface-container overflow-hidden flex mb-3">
+                  <div class="bg-secondary h-full rounded-l-full" style="width: 84%"></div>
+                  <div class="bg-tertiary-fixed-dim h-full" style="width: 11%"></div>
+                  <div class="bg-error h-full rounded-r-full" style="width: 5%"></div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                  <div class="p-2 rounded-lg bg-surface-lowest">
+                    <span class="text-[10px] text-on-surface-variant block uppercase font-bold">Positif</span>
+                    <span class="font-bold text-secondary text-base">84%</span>
+                    <span class="text-[10px] text-on-surface-variant block">875 ulasan</span>
+                  </div>
+                  <div class="p-2 rounded-lg bg-surface-lowest">
+                    <span class="text-[10px] text-on-surface-variant block uppercase font-bold">Netral</span>
+                    <span class="font-bold text-on-tertiary-container text-base">11%</span>
+                    <span class="text-[10px] text-on-surface-variant block">115 ulasan</span>
+                  </div>
+                  <div class="p-2 rounded-lg bg-surface-lowest">
+                    <span class="text-[10px] text-on-surface-variant block uppercase font-bold">Perbaikan</span>
+                    <span class="font-bold text-error text-base">5%</span>
+                    <span class="text-[10px] text-on-surface-variant block">52 ulasan</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Actionable Insights -->
+              <div class="space-y-2 mb-4 text-xs">
+                <div class="p-2.5 rounded-xl bg-secondary-container/20 border border-secondary/30 flex items-start gap-2">
+                  <span class="w-2 h-2 rounded-full bg-secondary shrink-0 mt-1"></span>
+                  <div>
+                    <span class="font-bold text-secondary block">Kelebihan Terbanyak:</span>
+                    <p class="text-on-surface text-[11px] leading-relaxed">
+                      Ketepatan waktu rundown panggung, kecepatan check-in QR scanner, serta kejernihan sound & LED panggung utama.
+                    </p>
+                  </div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-2">
+                  <span class="w-2 h-2 rounded-full bg-amber-600 shrink-0 mt-1"></span>
+                  <div>
+                    <span class="font-bold text-amber-900 block">Catatan Peserta:</span>
+                    <p class="text-on-surface text-[11px] leading-relaxed">
+                      Antrean coffee break sesi sore agak padat di selasar Hall B; suhu pendingin ruangan (AC) di Workshop Room sempat terlalu dingin.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Topic Tag Cloud -->
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-on-surface-variant block mb-2 font-bold">Topik & Keyword Populer</span>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <span class="px-2.5 py-0.5 rounded-full bg-secondary-container/60 text-on-secondary-container text-[11px] font-semibold">#AudioVisualJernih (412)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-secondary-container/60 text-on-secondary-container text-[11px] font-semibold">#CheckinCepat (385)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-secondary-container/60 text-on-secondary-container text-[11px] font-semibold">#MateriBobotTinggi (320)</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-semibold">#AntreanKopi (48)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. LIVE FEED KOMENTAR LANGSUNG PESERTA -->
+      <div class="p-5 rounded-2xl bg-surface-lowest shadow-sm border border-surface-container">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-title-md font-bold text-on-surface text-base">Umpan Balik & Testimonial Peserta</h2>
+            <p class="text-xs text-on-surface-variant">Komentar publik terverifikasi yang lolos pengisian survei e-sertifikat</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <select id="feedNpsFilter" onchange="renderTestimonialsFeed()" class="p-2 rounded-xl border border-surface-container bg-surface-lowest text-xs text-on-surface focus:outline-none">
+              <option value="all">Semua Responden</option>
+              <option value="promoter">Hanya Promoters (Skor 9-10)</option>
+              <option value="passive">Passives (Skor 7-8)</option>
+              <option value="detractor">Detractors (Skor 0-6)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Feed Grid -->
+        <div id="testimonialsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- MODAL: PRATINJAU FORM SURVEI PUBLIK PESERTA -->
+  <div id="modalSurveyPreview" class="fixed inset-0 bg-primary/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-surface-lowest w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden my-auto flex flex-col max-h-[90vh]">
+      <div class="p-5 bg-surface-container-low flex items-center justify-between border-b border-surface-container">
+        <div>
+          <span class="text-xs uppercase tracking-wider text-primary font-bold">Pratinjau Pengalaman Peserta</span>
+          <h2 class="font-headline-sm font-bold text-on-surface text-base">Survei Evaluasi & Klaim E-Sertifikat</h2>
+        </div>
+        <button onclick="closeSurveyPreview()" class="w-8 h-8 rounded-full bg-surface-highest hover:bg-surface-dim text-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 overflow-y-auto text-xs">
+        <div class="p-3 rounded-xl bg-secondary-container/20 border border-secondary/30 text-xs text-on-secondary-container">
+          ℹ️ Ini adalah tampilan yang dilihat peserta saat membuka link survei feedback untuk klaim e-sertifikat TechConf 2025.
+        </div>
+
+        <div>
+          <label class="block font-bold text-on-surface mb-1">1. Seberapa besar kemungkinan Anda merekomendasikan event ini ke kolega? (NPS 0-10)</label>
+          <div class="grid grid-cols-11 gap-1 my-2">
+            <button type="button" class="py-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary font-bold">0</button>
+            <button type="button" class="py-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary font-bold">1</button>
+            <button type="button" class="py-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary font-bold">2</button>
+            <button type="button" class="py-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary font-bold">3</button>
+            <button type="button" class="py-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary font-bold">4</button>
+            <button type="button" class="py-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary font-bold">5</button>
+            <button type="button" class="py-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary font-bold">6</button>
+            <button type="button" class="py-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary font-bold">7</button>
+            <button type="button" class="py-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary font-bold">8</button>
+            <button type="button" class="py-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary font-bold">9</button>
+            <button type="button" class="py-2 rounded-lg bg-secondary text-on-secondary font-bold">10</button>
+          </div>
+          <div class="flex justify-between text-[10px] text-on-surface-variant font-medium">
+            <span>Sangat Tidak Mungkin (0)</span>
+            <span>Sangat Mungkin (10)</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-on-surface mb-1">2. Rating Keseluruhan Penyelenggaraan (1-5 Bintang)</label>
+          <div class="flex items-center gap-2 text-amber-500 text-xl cursor-pointer">
+            <span class="material-symbols-outlined">star</span>
+            <span class="material-symbols-outlined">star</span>
+            <span class="material-symbols-outlined">star</span>
+            <span class="material-symbols-outlined">star</span>
+            <span class="material-symbols-outlined">star</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-on-surface mb-1">3. Ulasan / Testimonial Anda untuk Penyelenggara</label>
+          <textarea rows="3" class="w-full p-2.5 rounded-xl border border-surface-container bg-surface-container-low text-xs" placeholder="Ceritakan pengalaman Anda mengikuti sesi, fasilitas, atau pameran booth..."></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-on-surface mb-1">4. Unggah Foto Dokumentasi Momen (Opsional - Tampil di Wall of Fame)</label>
+          <div class="border-2 border-dashed border-surface-container rounded-xl p-4 text-center text-on-surface-variant cursor-pointer hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[28px] text-primary block mb-1">add_photo_alternate</span>
+            <span>Tarik foto ke sini atau klik untuk pilih file (Maks 5 foto)</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-surface-container">
+          <button type="button" onclick="closeSurveyPreview()" class="px-5 py-2 rounded-xl bg-primary-container text-on-primary text-xs font-semibold hover:opacity-95 shadow-sm">
+            Tutup Pratinjau
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 bg-primary-container text-on-primary px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 transform translate-y-24 transition-transform duration-300 z-50">
+    <span class="material-symbols-outlined text-secondary" id="toastIcon">check_circle</span>
+    <span class="text-xs font-medium" id="toastMessage">Pemberitahuan</span>
+  </div>
+
+  <script>
+    const SCRIPT_URL = '<?= ScriptApp.getService().getUrl() ?>';
+
+    // Testimonial dataset
+    let testimonialsData = [
+      {
+        id: 'FB-01',
+        name: 'Bayu Setyawan',
+        role: 'Senior DevOps • PT Bank Digital ID',
+        rating: 5,
+        nps: 10,
+        npsType: 'promoter',
+        text: 'Acara tahun ini sangat rapi. Rundown panggung tepat waktu sampai menitnya, dan materi keynote Dr. Nadia benar-benar membuka wawasan tim kami untuk scaling cluster AI.',
+        date: 'Hari ini • 16:45 WIB',
+        verified: true
+      },
+      {
+        id: 'FB-02',
+        name: 'Siti Rahmawati',
+        role: 'Product Designer • FinTech Asia',
+        rating: 5,
+        nps: 9,
+        npsType: 'promoter',
+        text: 'Check-in on-site dengan barcode super kilat, tidak sampai 5 detik badge sudah tercetak. Booth expo di Hall 1 juga sangat interaktif!',
+        date: 'Hari ini • 15:30 WIB',
+        verified: true
+      },
+      {
+        id: 'FB-03',
+        name: 'Denny Prasetya',
+        role: 'Fullstack Lead • Software House Jakarta',
+        rating: 4,
+        nps: 8,
+        npsType: 'passive',
+        text: 'Workshop Stage B Kubernetes sangat berbobot dan hands-on. Saran untuk tahun depan: mohon waktu Q&A ditambah karena banyak yang belum sempat bertanya.',
+        date: 'Hari ini • 14:15 WIB',
+        verified: true
+      },
+      {
+        id: 'FB-04',
+        name: 'Jessica Tan',
+        role: 'Data Scientist • Unicorn Retail',
+        rating: 5,
+        nps: 10,
+        npsType: 'promoter',
+        text: 'Sangat puas dengan fasilitas venue dan kualitas audio di plenary hall. Jaringan WiFi juga stabil sepanjang acara untuk demo live code.',
+        date: 'Hari ini • 13:50 WIB',
+        verified: true
+      },
+      {
+        id: 'FB-05',
+        name: 'Ahmad Fauzi',
+        role: 'IT Security Analyst • BUMN Consulting',
+        rating: 4,
+        nps: 7,
+        npsType: 'passive',
+        text: 'Materi compliance UU PDP sangat tajam. Hanya saja antrean kopi di selasar agak padat saat pergantian sesi.',
+        date: 'Hari ini • 12:20 WIB',
+        verified: true
+      },
+      {
+        id: 'FB-06',
+        name: 'Rudi Wijaya',
+        role: 'Cloud Architect • Freelance',
+        rating: 3,
+        nps: 6,
+        npsType: 'detractor',
+        text: 'Suhu pendingin ruangan di Hall 2 sempat terlalu dingin saat sesi siang. Mohon kru teknis HVAC lebih responsif.',
+        date: 'Hari ini • 11:30 WIB',
+        verified: true
+      }
+    ];
+
+    function renderTestimonialsFeed() {
+      const grid = document.getElementById('testimonialsGrid');
+      grid.innerHTML = '';
+
+      const filter = document.getElementById('feedNpsFilter').value;
+      const filtered = testimonialsData.filter(item => {
+        if (filter === 'all') return true;
+        return item.npsType === filter;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-3 p-8 text-center text-on-surface-variant">
+            <span class="material-symbols-outlined text-[32px] text-outline mb-1 block">feedback</span>
+            Tidak ada testimoni untuk kategori filter ini.
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(item => {
+        let npsBadge = '';
+        if (item.npsType === 'promoter') {
+          npsBadge = `<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold">NPS ${item.nps} ★ Promoter</span>`;
+        } else if (item.npsType === 'passive') {
+          npsBadge = `<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-container text-[10px] font-bold">NPS ${item.nps} • Pasif</span>`;
+        } else {
+          npsBadge = `<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-[10px] font-bold">NPS ${item.nps} • Perbaikan</span>`;
+        }
+
+        let stars = '';
+        for (let i = 0; i < item.rating; i++) stars += '<span class="material-symbols-outlined text-[14px]">star</span>';
+
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors border border-surface-container flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-xs shrink-0">
+                  ${item.name.split(' ').map(n=>n[0]).join('').substring(0,2)}
+                </div>
+                <div>
+                  <span class="font-bold text-on-surface text-xs block leading-tight">${item.name}</span>
+                  <span class="text-[10px] text-on-surface-variant">${item.role}</span>
+                </div>
+              </div>
+              ${npsBadge}
+            </div>
+            <div class="flex items-center text-amber-500 mb-2">
+              ${stars}
+            </div>
+            <p class="text-xs text-on-surface-variant italic leading-relaxed">
+              "${item.text}"
+            </p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-surface-container/60 flex items-center justify-between text-[10px] text-on-surface-variant">
+            <span>${item.date}</span>
+            <span class="text-secondary font-semibold flex items-center gap-0.5">
+              <span class="material-symbols-outlined text-[12px]">verified</span> Terverifikasi
+            </span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Modal Handlers
+    function openSurveyPreview() {
+      document.getElementById('modalSurveyPreview').classList.remove('hidden');
+    }
+
+    function closeSurveyPreview() {
+      document.getElementById('modalSurveyPreview').classList.add('hidden');
+    }
+
+    function kirimPengingatWA() {
+      showToast('Pengingat WhatsApp pengisian survei berhasil dikirim ke 450 peserta aktif!');
+    }
+
+    function eksporLaporan() {
+      showToast('Mengunduh Laporan Lengkap Evaluasi & NPS Hub (PDF)...');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-24');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24');
+      }, 3500);
+    }
+
+    // Dynamic GSheet Loader
+    function loadDynamicEvaluations() {
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res && res.data && res.data.length > 0) {
+              testimonialsData = res.data.map((item, idx) => ({
+                id: item.eval_id || `FB-${idx+1}`,
+                name: item.recipient_name || `Peserta #${idx+1}`,
+                role: 'Peserta Terdaftar TechConf 2025',
+                rating: item.overall_score || 5,
+                nps: item.nps_score || 10,
+                npsType: item.nps_score >= 9 ? 'promoter' : (item.nps_score >= 7 ? 'passive' : 'detractor'),
+                text: item.testimonial || 'Sangat berkesan dan terstruktur dengan rapi!',
+                date: item.submitted_at || 'Baru saja',
+                verified: true
+              }));
+              renderTestimonialsFeed();
+              console.log('Evaluations loaded from Google Sheet:', res.data.length);
+            }
+          })
+          .withFailureHandler((err) => {
+            console.warn('GSheet evaluation fetch warning, using default dataset:', err);
+          })
+          .handleGetEvaluations({ event_id: 'EVT-2025-001' });
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res && res.nps !== null && typeof res.nps !== 'undefined') {
+              document.getElementById('npsScoreVal').textContent = res.nps > 0 ? `+${res.nps}` : res.nps;
+            }
+          })
+          .handleGetNPSSummary({ event_id: 'EVT-2025-001' });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTestimonialsFeed();
+      loadDynamicEvaluations();
+    });
+  </script>
+</body>
+</html>

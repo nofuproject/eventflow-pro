@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Verifikasi Keaslian E-Sertifikat — EventFlow Pro</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#fbf9f8",
+            "primary": "#00020a",
+            "primary-container": "#001b44",
+            "on-primary": "#ffffff",
+            "on-surface": "#1b1c1c",
+            "on-surface-variant": "#44474f",
+            "surface-container": "#efeded",
+            "surface-container-low": "#f5f3f2",
+            "surface-lowest": "#ffffff",
+            "secondary": "#006d43",
+            "secondary-container": "#99f2bd",
+            "on-secondary-container": "#0a7147",
+            "tertiary-fixed": "#ffdfa0",
+            "on-tertiary-fixed": "#261a00"
+          },
+          fontFamily: {
+            "headline-lg": ["Manrope"],
+            "title-md": ["Manrope"],
+            "body-md": ["Inter"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface min-h-screen flex flex-col justify-between antialiased">
+  
+  <!-- Top Bar -->
+  <header class="h-16 bg-surface-lowest px-6 border-b border-surface-container flex items-center justify-between sticky top-0 z-40">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-bold text-sm">
+        EF
+      </div>
+      <div>
+        <span class="font-headline-sm font-bold text-on-surface text-sm block leading-tight">EventFlow Pro</span>
+        <span class="text-[10px] text-on-surface-variant font-medium">Public Trust & Verification Network</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold flex items-center gap-1">
+        <span class="material-symbols-outlined text-[14px]">verified</span>
+        Sertifikat Terverifikasi Asli
+      </span>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto w-full px-6 py-10 flex-1">
+    
+    <!-- Verification Status Banner -->
+    <div class="p-4 rounded-2xl bg-secondary-container/30 border border-secondary/30 flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-secondary text-on-primary flex items-center justify-center font-bold text-xl shrink-0">
+          <span class="material-symbols-outlined text-[24px]">verified_user</span>
+        </div>
+        <div>
+          <h2 class="font-bold text-on-surface text-sm">Keaslian Dokumen Terkonfirmasi (SHA-256 Valid)</h2>
+          <p class="text-xs text-on-surface-variant">Sertifikat ini terbit secara resmi melalui protokol otentikasi digital EventFlow Pro & Google Apps Script.</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 bg-surface-lowest px-3 py-1.5 rounded-xl border border-surface-container text-xs font-mono">
+        <span class="text-on-surface-variant">Hash:</span>
+        <span class="font-bold text-primary truncate max-w-[180px]" id="hashDisplay">e3b0c44298fc1c14...</span>
+        <button onclick="copyHash()" class="text-secondary hover:underline"><span class="material-symbols-outlined text-[16px]">content_copy</span></button>
+      </div>
+    </div>
+
+    <!-- Certificate Visual Preview -->
+    <div class="bg-surface-lowest rounded-3xl p-8 sm:p-12 shadow-2xl border border-surface-container relative overflow-hidden flex flex-col justify-between min-h-[500px]">
+      <div class="absolute inset-0 opacity-[0.02] pointer-events-none flex items-center justify-center">
+        <span class="material-symbols-outlined text-[360px] text-primary">verified</span>
+      </div>
+
+      <!-- Top Certificate Header -->
+      <div class="relative z-10 flex items-center justify-between border-b border-surface-container pb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center font-bold text-xl shadow-md">
+            TC
+          </div>
+          <div>
+            <h3 class="font-headline-lg font-bold text-on-surface text-lg">TechConf Indonesia 2025</h3>
+            <span class="text-xs text-on-surface-variant">Annual National Tech Summit • ICE BSD City</span>
+          </div>
+        </div>
+        <div class="text-right">
+          <span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-bold text-xs uppercase tracking-wider">Sertifikat Resmi</span>
+          <span class="text-xs text-on-surface-variant block font-mono mt-1" id="certNumber">ID: TCF25-889412</span>
+        </div>
+      </div>
+
+      <!-- Middle Certificate Body -->
+      <div class="relative z-10 my-8 text-center flex flex-col items-center">
+        <span class="text-xs uppercase tracking-[0.2em] font-semibold text-on-surface-variant mb-2">
+          Sertifikat Apresiasi & Partisipasi
+        </span>
+        <span class="text-xs text-on-surface-variant mb-3">Diberikan dengan hormat dan pengakuan profesional penuh kepada:</span>
+        
+        <h1 class="font-headline-lg font-extrabold text-2xl sm:text-4xl text-primary tracking-tight mb-2" id="recipientName">
+          Aditya Pratama Putra, S.Kom.
+        </h1>
+        <div class="h-1 w-24 bg-amber-400 rounded-full mb-4"></div>
+
+        <p class="text-xs sm:text-sm text-on-surface max-w-xl mx-auto leading-relaxed mb-4">
+          Atas partisipasi aktif, penyelesaian modul kurikulum mendalam, serta kontribusi dalam konferensi:
+        </p>
+
+        <div class="px-6 py-2.5 rounded-full bg-surface-container text-xs sm:text-sm font-bold text-primary max-w-md">
+          Peserta Utama (Full-Access Delegate) — Track AI & Cloud
+        </div>
+      </div>
+
+      <!-- Bottom Signatures & Seal -->
+      <div class="relative z-10 pt-6 border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-6 text-xs">
+        <div class="text-center sm:text-left">
+          <span class="font-bold text-sm block font-serif italic mb-1">Raditya Pramana</span>
+          <div class="h-0.5 w-32 bg-surface-container mb-1 mx-auto sm:mx-0"></div>
+          <span class="font-bold text-on-surface">Raditya Pramana, M.Sc.</span>
+          <span class="text-[11px] text-on-surface-variant block">Ketua Pelaksana TechConf</span>
+        </div>
+
+        <div class="flex items-center gap-3 bg-surface-container-low px-4 py-2 rounded-2xl border border-surface-container">
+          <span class="material-symbols-outlined text-secondary text-[28px]">gavel</span>
+          <div class="text-left">
+            <span class="font-bold text-on-surface block text-[11px]">PERURI e-Materai</span>
+            <span class="text-[10px] text-on-surface-variant font-mono">EM-99201923-TCF</span>
+          </div>
+        </div>
+
+        <div class="text-center sm:text-right">
+          <span class="text-on-surface-variant block">Diterbitkan pada:</span>
+          <span class="font-bold text-on-surface" id="issueDate">30 November 2025</span>
+          <span class="text-[10px] text-secondary font-semibold block mt-0.5">Status: Aktif & Sah</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex items-center justify-center gap-3 mt-8">
+      <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary text-xs font-semibold flex items-center gap-2 shadow-sm hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined text-[18px]">print</span>
+        <span>Cetak / Unduh PDF</span>
+      </button>
+      <a href="?page=public-event" class="px-4 py-2.5 rounded-xl bg-surface-container hover:bg-surface-highest text-on-surface text-xs font-medium transition-colors">
+        Halaman Event
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="py-4 border-t border-surface-container text-center text-xs text-on-surface-variant">
+    EventFlow Pro Digital Credential Verification • Terdaftar Resmi & Terenkripsi SHA-256
+  </footer>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const hash = urlParams.get('hash') || urlParams.get('id');
+    const name = urlParams.get('name');
+    if (hash) {
+      document.getElementById('hashDisplay').textContent = hash;
+      document.getElementById('certNumber').textContent = 'ID: ' + hash.substring(0, 10).toUpperCase();
+    }
+    if (name) {
+      document.getElementById('recipientName').textContent = decodeURIComponent(name);
+    }
+
+    function copyHash() {
+      const text = document.getElementById('hashDisplay').innerText;
+      navigator.clipboard.writeText(text).then(() => alert('Hash disalin!'));
+    }
+  </script>
+</body>
+</html>

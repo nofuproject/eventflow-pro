@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registrasi Tiket — EventFlow Pro</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-highest": "#e4e2e1",
+            "primary-container": "#001b44",
+            "outline-variant": "#c4c6d2",
+            "tertiary-fixed": "#ffdfa0",
+            "secondary-container": "#99f2bd",
+            "on-tertiary-fixed": "#261a00",
+            "surface-lowest": "#ffffff",
+            "on-surface-variant": "#434750",
+            "surface-container-low": "#f5f3f2",
+            "on-primary-container": "#7084b3",
+            "on-error-container": "#93000a",
+            "primary": "#00020a",
+            "surface-container": "#efeded",
+            "status-error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed": "#9cf5c0",
+            "outline": "#75777f",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#80d8a5",
+            "on-error": "#ffffff",
+            "on-surface": "#1b1c1c",
+            "on-secondary-container": "#0a7147",
+            "surface-dim": "#dbdad9",
+            "inverse-primary": "#b1c6f9",
+            "tertiary-fixed-dim": "#fbbc01",
+            "on-secondary-fixed": "#002111",
+            "inverse-on-surface": "#f2f0ef",
+            "on-primary-fixed": "#001a42",
+            "surface": "#fbf9f8",
+            "surface-container-high": "#e9e8e7",
+            "inverse-surface": "#303030",
+            "on-primary": "#ffffff",
+            "on-background": "#1b1c1b",
+            "on-secondary-fixed-variant": "#005231",
+            "surface-bright": "#fbf9f8",
+            "surface-highest": "#e4e2e2",
+            "surface-tint": "#495e8a",
+            "on-tertiary-container": "#a97e00",
+            "primary-fixed-dim": "#b1c6f9",
+            "background": "#fbf9f8",
+            "on-tertiary": "#ffffff",
+            "secondary": "#006d43",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "surface-low": "#f5f3f3",
+            "tertiary-container": "#271b00",
+            "on-primary-fixed-variant": "#314671",
+            "surface-variant": "#e4e2e1",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#d8e2ff",
+            "error": "#ba1a1a"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "margin": "2rem"
+          },
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui"],
+            display: ["Manrope", "ui-sans-serif", "system-ui"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Manrope', sans-serif; }
+    .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 24px; display: inline-block; line-height: 1; text-transform: none; letter-spacing: normal; word-wrap: normal; white-space: nowrap; direction: ltr; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    .tier-card { transition: all 0.2s ease; }
+    .tier-card.selected { box-shadow: 0 0 0 2px #006d43; }
+    .step-content { display: none; }
+    .step-content.active { display: block; }
+  </style>
+</head>
+
+<body class="bg-background text-on-surface min-h-screen">
+
+  <!-- ============================================================ -->
+  <!-- DUAL HEADER: Preview Bar + Navigation -->
+  <!-- ============================================================ -->
+
+  <!-- Top Preview Bar (10px height) -->
+  <div class="fixed top-0 left-0 w-full h-[10px] bg-primary-container z-50"></div>
+
+  <!-- Main Navigation -->
+  <header class="fixed top-[10px] left-0 w-full h-16 bg-surface/90 backdrop-blur-md border-b border-outline-variant z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-gutter h-full flex items-center justify-between gap-space-md">
+      <!-- Brand -->
+      <div class="flex items-center gap-space-sm">
+        <div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-primary-container text-[18px]">bolt</span>
+        </div>
+        <span class="font-display font-bold text-primary text-lg" id="navEventName">EventFlow Pro</span>
+      </div>
+
+      <!-- Center: Event Name -->
+      <div class="hidden md:flex items-center gap-space-xs text-on-surface-variant font-medium text-sm" id="navEventBreadcrumb">
+        <span id="navEventTitle">TechConf Indonesia 2025</span>
+        <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+        <span class="text-primary font-semibold">Registrasi Tiket</span>
+      </div>
+
+      <!-- Right: Copy Link -->
+      <div class="flex items-center gap-space-sm">
+        <button id="copyPublicLinkBtn" class="inline-flex items-center gap-space-xs px-space-md py-2 rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-container text-sm transition-colors">
+          <span class="material-symbols-outlined text-[18px]">link</span>
+          <span id="copyBtnText">Salin Tautan</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Preview Mode Sub-bar -->
+  <div class="fixed top-[74px] left-0 w-full z-30 bg-primary-container/95 backdrop-blur py-1.5 px-gutter flex items-center justify-between" id="previewBar">
+    <div class="flex items-center gap-space-xs text-on-primary-container text-sm">
+      <span class="material-symbols-outlined text-[16px]">visibility</span>
+      <span class="font-semibold">Mode Pratinjau Publik</span>
+      <span class="opacity-70">— Halaman ini terlihat seperti yang dilihat peserta. Transaksi tidak akan diproses.</span>
+    </div>
+    <div class="flex items-center gap-space-xs">
+      <a href="#" class="text-on-primary-container opacity-80 hover:opacity-100 text-xs underline">Kembali ke Dashboard</a>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MAIN CONTENT (pt accounts for dual header + preview bar) -->
+  <!-- ============================================================ -->
+  <main class="pt-[130px]">
+
+    <!-- ============================================================ -->
+    <!-- HERO SECTION -->
+    <!-- ============================================================ -->
+    <section class="w-full bg-surface-container-low border-b border-outline-variant py-space-xl">
+      <div class="max-w-7xl mx-auto px-gutter">
+        <div class="grid grid-cols-12 gap-space-lg items-start">
+
+          <!-- Left: 7 cols — Event Info -->
+          <div class="col-span-12 md:col-span-7 flex flex-col gap-space-md">
+            <!-- Badge -->
+            <div class="flex items-center gap-space-xs">
+              <span class="inline-flex items-center gap-1 px-space-sm py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">
+                <span class="material-symbols-outlined text-[14px]">event_available</span>
+                Registrasi Dibuka
+              </span>
+              <span class="inline-flex items-center gap-1 px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant text-xs font-medium">
+                <span class="material-symbols-outlined text-[14px]">sell</span>
+                3 Kategori Tiket
+              </span>
+            </div>
+
+            <!-- Title -->
+            <div>
+              <h1 class="font-display font-bold text-primary text-3xl md:text-4xl leading-tight" id="heroEventName">TechConf Indonesia 2025</h1>
+              <p class="text-on-surface-variant mt-space-xs text-base" id="heroEventSubtitle">Konferensi Teknologi & Transformasi Digital Terbesar di Indonesia</p>
+            </div>
+
+            <!-- Info Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm mt-space-xs">
+              <!-- Date Card -->
+              <div class="flex items-start gap-space-sm p-space-md rounded-xl bg-surface-lowest shadow-sm border border-outline-variant">
+                <div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-on-primary-container text-[20px]">calendar_today</span>
+                </div>
+                <div>
+                  <p class="font-semibold text-primary text-sm" id="heroEventDate">14–16 Juni 2025</p>
+                  <p class="text-on-surface-variant text-xs" id="heroEventTime">08.00 – 21.00 WIB</p>
+                  <p class="text-on-surface-variant text-xs mt-0.5" id="heroEventDays">3 Hari Konferensi</p>
+                </div>
+              </div>
+
+              <!-- Venue Card -->
+              <div class="flex items-start gap-space-sm p-space-md rounded-xl bg-surface-lowest shadow-sm border border-outline-variant">
+                <div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-on-primary-container text-[20px]">location_on</span>
+                </div>
+                <div>
+                  <p class="font-semibold text-primary text-sm" id="heroEventVenue">ICE BSD City, Tangerang</p>
+                  <p class="text-on-surface-variant text-xs" id="heroEventVenueDetail">Hall 7 & 8 — International Convention Exhibition</p>
+                  <div class="flex items-center gap-1 mt-0.5">
+                    <span class="material-symbols-outlined text-secondary text-[12px]">directions</span>
+                    <a href="#map" class="text-secondary text-xs underline">Lihat Peta Lokasi</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="flex flex-wrap items-center gap-space-md text-on-surface-variant text-sm mt-space-xs">
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px] text-secondary">group</span>
+                <span id="heroParticipantCount">+2.500 peserta terdaftar</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px] text-secondary">mic</span>
+                <span>45 pembicara global</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
+                <span>Tersertifikasi CPD</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 5 cols — Countdown Card -->
+          <div class="col-span-12 md:col-span-5">
+            <div class="rounded-2xl bg-primary-container text-on-primary-container p-space-lg shadow-xl">
+              <div class="flex items-center justify-between mb-space-md">
+                <div>
+                  <p class="text-on-primary-container/70 text-xs font-semibold uppercase tracking-widest">Hitung Mundur</p>
+                  <p class="font-display font-bold text-lg mt-0.5">Event Dimulai</p>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-on-primary-container/10 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-on-primary-container text-[22px]">timer</span>
+                </div>
+              </div>
+
+              <!-- Countdown Boxes -->
+              <div class="grid grid-cols-4 gap-space-sm mb-space-md">
+                <div class="flex flex-col items-center bg-surface-lowest/10 backdrop-blur-sm rounded-xl p-space-sm">
+                  <span class="font-display font-bold text-2xl" id="timerDays">00</span>
+                  <span class="text-on-primary-container/70 text-xs mt-0.5">Hari</span>
+                </div>
+                <div class="flex flex-col items-center bg-surface-lowest/10 backdrop-blur-sm rounded-xl p-space-sm">
+                  <span class="font-display font-bold text-2xl" id="timerHours">00</span>
+                  <span class="text-on-primary-container/70 text-xs mt-0.5">Jam</span>
+                </div>
+                <div class="flex flex-col items-center bg-surface-lowest/10 backdrop-blur-sm rounded-xl p-space-sm">
+                  <span class="font-display font-bold text-2xl" id="timerMins">00</span>
+                  <span class="text-on-primary-container/70 text-xs mt-0.5">Menit</span>
+                </div>
+                <div class="flex flex-col items-center bg-surface-lowest/10 backdrop-blur-sm rounded-xl p-space-sm">
+                  <span class="font-display font-bold text-2xl" id="timerSecs">45</span>
+                  <span class="text-on-primary-container/70 text-xs mt-0.5">Detik</span>
+                </div>
+              </div>
+
+              <!-- Tier Quick Info -->
+              <div class="flex flex-col gap-space-xs text-sm">
+                <div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-lowest/5 border border-on-primary-container/10">
+                  <div class="flex items-center gap-space-xs">
+                    <span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim inline-block"></span>
+                    <span class="text-on-primary-container/80 text-xs">Early Bird Pass</span>
+                  </div>
+                  <span class="font-bold text-xs text-on-primary-container" id="tierEarlyPrice">Rp 250.000</span>
+                </div>
+                <div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-lowest/5 border border-on-primary-container/10">
+                  <div class="flex items-center gap-space-xs">
+                    <span class="w-2 h-2 rounded-full bg-secondary-fixed-dim inline-block"></span>
+                    <span class="text-on-primary-container/80 text-xs">Regular Conference</span>
+                  </div>
+                  <span class="font-bold text-xs text-on-primary-container" id="tierRegularPrice">Rp 350.000</span>
+                </div>
+                <div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-lowest/5 border border-on-primary-container/10">
+                  <div class="flex items-center gap-space-xs">
+                    <span class="w-2 h-2 rounded-full bg-primary-fixed inline-block"></span>
+                    <span class="text-on-primary-container/80 text-xs">VIP All-Access</span>
+                  </div>
+                  <span class="font-bold text-xs text-on-primary-container" id="tierVipPrice">Rp 750.000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- CHECKOUT SECTION: 12-col grid -->
+    <!-- ============================================================ -->
+    <section class="w-full py-space-xl bg-background">
+      <div class="max-w-7xl mx-auto px-gutter">
+        <div class="grid grid-cols-12 gap-space-lg items-start">
+
+          <!-- ===================== LEFT: 8 cols ===================== -->
+          <div class="col-span-12 lg:col-span-8 flex flex-col gap-space-lg">
+
+            <!-- STEP INDICATORS -->
+            <div class="flex items-center gap-space-xs">
+              <div class="step-indicator flex items-center gap-space-xs" id="stepInd1">
+                <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-sm">1</div>
+                <span class="font-semibold text-primary text-sm hidden sm:inline">Pilih Tiket</span>
+              </div>
+              <div class="flex-1 h-px bg-outline-variant mx-1"></div>
+              <div class="step-indicator flex items-center gap-space-xs opacity-40" id="stepInd2">
+                <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-sm">2</div>
+                <span class="font-semibold text-primary text-sm hidden sm:inline">Data Peserta</span>
+              </div>
+              <div class="flex-1 h-px bg-outline-variant mx-1"></div>
+              <div class="step-indicator flex items-center gap-space-xs opacity-40" id="stepInd3">
+                <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-sm">3</div>
+                <span class="font-semibold text-primary text-sm hidden sm:inline">Pembayaran</span>
+              </div>
+            </div>
+
+            <!-- ==================== STEP 1: PILIH TIKET ==================== -->
+            <div class="step-content active" id="step1">
+              <div class="flex flex-col gap-space-sm">
+                <h2 class="font-display font-bold text-xl text-primary">Pilih Kategori Tiket</h2>
+                <p class="text-on-surface-variant text-sm">Pilih tiket sesuai kebutuhan Anda. Harga sudah termasuk pajak & akses seluruh sesi.</p>
+
+                <!-- Tier Cards -->
+                <div class="flex flex-col gap-space-sm mt-space-xs" id="tierCardsContainer">
+
+                  <!-- Early Bird -->
+                  <div class="tier-card relative rounded-2xl bg-surface-lowest shadow-sm border border-outline-variant overflow-hidden cursor-pointer hover:shadow-md" data-tier="early" onclick="selectTier('early')">
+                    <div class="absolute left-0 top-0 h-full w-1.5 bg-tertiary-fixed-dim"></div>
+                    <div class="p-space-md pl-5">
+                      <div class="flex items-start justify-between gap-space-md">
+                        <div class="flex-1">
+                          <div class="flex items-center gap-space-xs mb-1">
+                            <span class="font-display font-bold text-primary text-base">Early Bird Pass</span>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">🔥 Terbatas</span>
+                          </div>
+                          <p class="text-on-surface-variant text-sm mb-space-sm">Akses 3 hari penuh ke semua sesi konferensi + 1x Gala Dinner Night.</p>
+                          <!-- Benefits Grid -->
+                          <div class="grid grid-cols-2 gap-x-space-md gap-y-1 text-xs text-on-surface-variant">
+                            <div class="flex items-center gap-1"><span class="material-symbols-outlined text-secondary text-[14px]">check_circle</span>Akses 3 Hari Penuh</div>
+                            <div class="flex items-center gap-1"><span class="material-symbols-outlined text-secondary text-[14px]">check_circle</span>Makan Siang & Coffee Break</div>
+                            <div class="flex items-center gap-1"><span class="material-symbols-outlined text-secondary text-[14px]">check_circle</span>Sertifikat CPD Digital</div>
+                            <div class="flex items-center gap-1"><span class="material-symbols-outlined text-secondary text-[14px]">check_circle</span>Goodie Bag Eksklusif</div>
+                          </div>
+                        </div>
+                        <!-- Price + Qty -->
+                        <div class="flex flex-col items-end gap-space-sm shrink-0">
+                          <div class="text-right">
+                            <div class="text-on-surface-variant text-xs line-through">Rp 450.000</div>
+                            <div class="font-display font-bold text-primary text-lg">Rp 250.000</div>
+                            <div class="text-on-surface-variant text-xs">/peserta</div>
+                          </div>
+                          <!-- Qty Stepper -->
+                          <div class="flex items-center gap-space-xs">
+                            <button onclick="event.stopPropagation(); updateQty('early', -1)" class="rounded-full bg-surface-low p-1.5 hover:bg-surface-container border border-outline-variant transition-colors">
+                              <span class="material-symbols-outlined text-[16px] text-on-surface">remove</span>
+                            </button>
+                            <span class="w-8 text-center font-bold text-primary" id="qty-early">0</span>
+                            <button onclick="event.stopPropagation(); updateQty('early', 1)" class="rounded-full bg-surface-low p-1.5 hover:bg-surface-container border border-outline-variant transition-colors">
+                              <span class="material-symbols-outlined text-[16px] text-on-surface">add</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Regular -->
+                  <div class="tier-card relative rounded-2xl bg-surface-lowest shadow-sm border border-outline-variant overflow-hidden cursor-pointer hover:shadow-md" data-tier="regular" onclick="selectTier('regular')">
+                    <div class="absolute left-0 top-0 h-full w-1.5 bg-secondary"></div>
+                    <div class="p-space-md pl-5">
+                      <div class="flex items-start justify-between gap-space-md">
+                        <div class="flex-1">
+                          <div class="flex items-center gap-space-xs mb-1">
+                            <span class="font-display font-bold text-primary text-base">Regular Conference Pass</span>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-xs font-semibold">Populer</span>
+                          </div>
+                          <p class="text-on-surface-variant text-sm mb-space-sm">Semua manfaat Early Bird + Networking Dinner malam pertama & Recording sesi eksklusif.</p>
+                          <div class="grid grid-cols-2 gap-x-space-md gap-y-1 text-xs text-on-surface-variant">
+                            <div class="flex items-center gap-1"><span class="material-symbols-outlined text-secondary text-[14px]">check_circle</span>Semua Benefit Early Bird</div>
+                            <div class="flex items-center gap-1"><span class="material-symbols-outlined text-secondary text-[14px]">check_circle</span>Networking Dinner Night</div>
+                            <div class="flex items-center gap-1"><span class="material-symbols-outlined text-secondary text-[14px]">check_circle</span>Video Recording Sesi</div>
+                            <div class="flex items-center gap-1"><span class="material-symbols-outlined text-secondary text-[14px]">check_circle</span>Priority Check-in Lane</div>
+                          </div>
+                        </div>
+                        <div class="flex flex-col items-end gap-space-sm shrink-0">
+                          <div class="text-right">
+                            <div class="text-on-surface-variant text-xs line-through">Rp 500.000</div>
+                            <div class="font-display font-bold text-primary text-lg">Rp 350.000</div>
+                            <div class="text-on-surface-variant text-xs">/peserta</div>
+                          </div>
+                          <div class="flex items-center gap-space-xs">
+                            <button onclick="event.stopPropagation(); updateQty('regular', -1)" class="rounded-full bg-surface-low p-1.5 hover:bg-surface-container border border-outline-variant transition-colors">
+                              <span class="material-symbols-outlined text-[16px] text-on-surface">remove</span>
+                            </button>
+                            <span class="w-8 text-center font-bold text-primary" id="qty-regular">0</span>
+                            <button onclick="event.stopPropagation(); updateQty('regular', 1)" class="rounded-full bg-surface-low p-1.5 hover:bg-surface-container border border-outline-variant transition-colors">
+                              <span class="material-symbols-outlined text-[16px] text-on-surface">add</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- VIP -->
+                  <div class="tier-card relative rounded-2xl bg-surface-lowest shadow-sm border border-outline-variant overflow-hidden cursor-pointer hover:shadow-md" data-tier="vip" onclick="selectTier('vip')">
+                    <div class="absolute left-0 top-0 h-full w-1.5 bg-primary-container"></div>
+                    <div class="p-space-md pl-5">
+                      <div class="flex items-start justify-between gap-space-md">
+                        <div class="flex-1">
+                          <div class="flex items-center gap-space-xs mb-1">
+                            <span class="font-display font-bold text-primary text-base">VIP All-Access & Dinner</span>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container text-on-primary text-xs font-semibold">⭐ Premium</span>
+                          </div>
+                          <p class="text-on-surface-variant text-sm mb-space-sm">Pengalaman premium penuh: kursi baris depan, executive dinner bersama keynote speakers & VIP lounge.</p>
+                          <div class="grid grid-cols-2 gap-x-space-md gap-y-1 text-xs text-on-surface-variant">
+                            <div class="flex items-center gap-1"><span class="material-symbols-outlined text-secondary text-[14px]">check_circle</span>Semua Benefit Regular</div>
+                            <div class="flex items-center gap-1"><span class="material-symbols-outlined text-secondary text-[14px]">check_circle</span>Executive Gala Dinner</div>
+                            <div class="flex items-center gap-1"><span class="material-symbols-outlined text-secondary text-[14px]">check_circle</span>VIP Lounge & Parkir</div>
+                            <div class="flex items-center gap-1"><span class="material-symbols-outlined text-secondary text-[14px]">check_circle</span>Dedicated Concierge</div>
+                          </div>
+                        </div>
+                        <div class="flex flex-col items-end gap-space-sm shrink-0">
+                          <div class="text-right">
+                            <div class="text-on-surface-variant text-xs line-through">Rp 1.200.000</div>
+                            <div class="font-display font-bold text-primary text-lg">Rp 750.000</div>
+                            <div class="text-on-surface-variant text-xs">/peserta (maks. 5)</div>
+                          </div>
+                          <div class="flex items-center gap-space-xs">
+                            <button onclick="event.stopPropagation(); updateQty('vip', -1)" class="rounded-full bg-surface-low p-1.5 hover:bg-surface-container border border-outline-variant transition-colors">
+                              <span class="material-symbols-outlined text-[16px] text-on-surface">remove</span>
+                            </button>
+                            <span class="w-8 text-center font-bold text-primary" id="qty-vip">0</span>
+                            <button onclick="event.stopPropagation(); updateQty('vip', 1)" class="rounded-full bg-surface-low p-1.5 hover:bg-surface-container border border-outline-variant transition-colors">
+                              <span class="material-symbols-outlined text-[16px] text-on-surface">add</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div><!-- /#tierCardsContainer -->
+
+                <!-- Error Message -->
+                <div id="step1Error" class="hidden flex items-center gap-space-xs p-space-sm rounded-lg bg-error-container text-error text-sm">
+                  <span class="material-symbols-outlined text-[18px]">error</span>
+                  <span>Pilih minimal 1 tiket untuk melanjutkan.</span>
+                </div>
+
+                <!-- Next Button -->
+                <div class="flex justify-end mt-space-sm">
+                  <button onclick="goToStep(2)" class="inline-flex items-center gap-space-xs px-space-lg py-3 rounded-full bg-primary-container text-on-primary font-semibold text-sm hover:opacity-90 transition-opacity shadow-md">
+                    Lanjut ke Data Peserta
+                    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ==================== STEP 2: DATA PESERTA ==================== -->
+            <div class="step-content" id="step2">
+              <div class="flex flex-col gap-space-md">
+                <div class="flex items-center gap-space-sm">
+                  <button onclick="goToStep(1)" class="inline-flex items-center gap-1 text-on-surface-variant hover:text-primary text-sm transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                    Kembali
+                  </button>
+                  <div class="h-4 w-px bg-outline-variant"></div>
+                  <h2 class="font-display font-bold text-xl text-primary">Data Peserta</h2>
+                </div>
+                <p class="text-on-surface-variant text-sm">Isi data di bawah dengan benar. E-ticket & konfirmasi akan dikirim ke email & WhatsApp yang didaftarkan.</p>
+
+                <form id="attendeeForm" class="flex flex-col gap-space-md" novalidate>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+                    <!-- Nama Lengkap -->
+                    <div class="flex flex-col gap-1">
+                      <label class="font-semibold text-sm text-on-surface" for="fieldNama">Nama Lengkap <span class="text-error">*</span></label>
+                      <input type="text" id="fieldNama" name="nama" placeholder="Sesuai KTP / ID Resmi"
+                        class="w-full px-space-md py-2.5 rounded-xl border border-outline-variant bg-surface-lowest text-on-surface text-sm focus:outline-none focus:border-primary transition-colors" />
+                    </div>
+                    <!-- Email -->
+                    <div class="flex flex-col gap-1">
+                      <label class="font-semibold text-sm text-on-surface" for="fieldEmail">Alamat Email <span class="text-error">*</span></label>
+                      <input type="email" id="fieldEmail" name="email" placeholder="email@contoh.com"
+                        class="w-full px-space-md py-2.5 rounded-xl border border-outline-variant bg-surface-lowest text-on-surface text-sm focus:outline-none focus:border-primary transition-colors" />
+                    </div>
+                    <!-- WhatsApp -->
+                    <div class="flex flex-col gap-1">
+                      <label class="font-semibold text-sm text-on-surface" for="fieldWa">Nomor WhatsApp <span class="text-error">*</span></label>
+                      <div class="flex items-center rounded-xl border border-outline-variant bg-surface-lowest overflow-hidden focus-within:border-primary transition-colors">
+                        <span class="px-space-sm text-on-surface-variant text-sm border-r border-outline-variant bg-surface-container-low py-2.5 shrink-0">+62</span>
+                        <input type="tel" id="fieldWa" name="whatsapp" placeholder="8123456789"
+                          class="flex-1 px-space-sm py-2.5 bg-transparent text-on-surface text-sm focus:outline-none" />
+                      </div>
+                    </div>
+                    <!-- Perusahaan -->
+                    <div class="flex flex-col gap-1">
+                      <label class="font-semibold text-sm text-on-surface" for="fieldPerusahaan">Perusahaan / Instansi</label>
+                      <input type="text" id="fieldPerusahaan" name="perusahaan" placeholder="Nama perusahaan (opsional)"
+                        class="w-full px-space-md py-2.5 rounded-xl border border-outline-variant bg-surface-lowest text-on-surface text-sm focus:outline-none focus:border-primary transition-colors" />
+                    </div>
+                    <!-- Jabatan (full width) -->
+                    <div class="flex flex-col gap-1 sm:col-span-2">
+                      <label class="font-semibold text-sm text-on-surface" for="fieldJabatan">Jabatan / Posisi</label>
+                      <input type="text" id="fieldJabatan" name="jabatan" placeholder="Misal: Software Engineer, Product Manager, dll."
+                        class="w-full px-space-md py-2.5 rounded-xl border border-outline-variant bg-surface-lowest text-on-surface text-sm focus:outline-none focus:border-primary transition-colors" />
+                    </div>
+                  </div>
+
+                  <!-- Replicate Checkbox (for multi-ticket) -->
+                  <div class="flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-low border border-outline-variant">
+                    <input type="checkbox" id="replicateDataCheck" class="w-4 h-4 accent-secondary">
+                    <label for="replicateDataCheck" class="text-sm text-on-surface-variant cursor-pointer">
+                      Gunakan data yang sama untuk semua tiket dalam pesanan ini
+                    </label>
+                  </div>
+
+                  <!-- Error -->
+                  <div id="step2Error" class="hidden flex items-center gap-space-xs p-space-sm rounded-lg bg-error-container text-error text-sm">
+                    <span class="material-symbols-outlined text-[18px]">error</span>
+                    <span id="step2ErrorMsg">Mohon lengkapi semua field yang wajib diisi.</span>
+                  </div>
+
+                  <!-- Next Button -->
+                  <div class="flex justify-end">
+                    <button type="button" onclick="goToStep(3)" class="inline-flex items-center gap-space-xs px-space-lg py-3 rounded-full bg-primary-container text-on-primary font-semibold text-sm hover:opacity-90 transition-opacity shadow-md">
+                      Lanjut ke Pembayaran
+                      <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- ==================== STEP 3: PEMBAYARAN ==================== -->
+            <div class="step-content" id="step3">
+              <div class="flex flex-col gap-space-md">
+                <div class="flex items-center gap-space-sm">
+                  <button onclick="goToStep(2)" class="inline-flex items-center gap-1 text-on-surface-variant hover:text-primary text-sm transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                    Kembali
+                  </button>
+                  <div class="h-4 w-px bg-outline-variant"></div>
+                  <h2 class="font-display font-bold text-xl text-primary">Metode Pembayaran</h2>
+                </div>
+                <p class="text-on-surface-variant text-sm">Pilih metode pembayaran yang paling nyaman untuk Anda.</p>
+
+                <!-- Payment Methods Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+                  <!-- QRIS -->
+                  <label class="payment-method-card cursor-pointer" for="payQRIS">
+                    <input type="radio" name="paymentMethod" id="payQRIS" value="qris" class="sr-only" checked>
+                    <div class="flex flex-col items-center gap-space-sm p-space-md rounded-2xl border-2 border-secondary bg-secondary-container/20 text-center transition-all payment-label" data-for="payQRIS">
+                      <div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-on-primary text-[24px]">qr_code_scanner</span>
+                      </div>
+                      <div>
+                        <p class="font-bold text-primary text-sm">QRIS</p>
+                        <p class="text-on-surface-variant text-xs mt-0.5">Semua dompet digital & mobile banking</p>
+                      </div>
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold">✓ Dipilih</span>
+                    </div>
+                  </label>
+
+                  <!-- Virtual Account -->
+                  <label class="payment-method-card cursor-pointer" for="payVA">
+                    <input type="radio" name="paymentMethod" id="payVA" value="va" class="sr-only">
+                    <div class="flex flex-col items-center gap-space-sm p-space-md rounded-2xl border border-outline-variant bg-surface-lowest text-center transition-all payment-label" data-for="payVA">
+                      <div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-on-surface-variant text-[24px]">account_balance</span>
+                      </div>
+                      <div>
+                        <p class="font-bold text-primary text-sm">Virtual Account</p>
+                        <p class="text-on-surface-variant text-xs mt-0.5">BCA, Mandiri, BNI, BRI & bank lainnya</p>
+                      </div>
+                    </div>
+                  </label>
+
+                  <!-- Kartu Kredit -->
+                  <label class="payment-method-card cursor-pointer" for="payCC">
+                    <input type="radio" name="paymentMethod" id="payCC" value="cc" class="sr-only">
+                    <div class="flex flex-col items-center gap-space-sm p-space-md rounded-2xl border border-outline-variant bg-surface-lowest text-center transition-all payment-label" data-for="payCC">
+                      <div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-on-surface-variant text-[24px]">credit_card</span>
+                      </div>
+                      <div>
+                        <p class="font-bold text-primary text-sm">Kartu Kredit/Debit</p>
+                        <p class="text-on-surface-variant text-xs mt-0.5">Visa, Mastercard, JCB — cicilan 0%</p>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+
+                <!-- Payment Info Note -->
+                <div class="flex items-start gap-space-sm p-space-md rounded-xl bg-surface-container-low border border-outline-variant text-sm text-on-surface-variant">
+                  <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">info</span>
+                  <div>
+                    <p class="font-semibold text-on-surface mb-0.5">Pembayaran Aman & Terverifikasi</p>
+                    <p>Transaksi Anda dilindungi enkripsi 256-bit SSL. E-ticket akan dikirim otomatis ke email & WhatsApp dalam 5 menit setelah pembayaran terverifikasi.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /LEFT 8-col -->
+
+          <!-- ===================== RIGHT: 4 cols sticky ===================== -->
+          <div class="col-span-12 lg:col-span-4">
+            <div class="sticky top-[140px]">
+              <div class="rounded-2xl shadow-xl bg-surface-lowest border border-outline-variant overflow-hidden">
+
+                <!-- Order Summary Header -->
+                <div class="p-space-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+                  <h3 class="font-display font-bold text-primary text-base">Ringkasan Pesanan</h3>
+                  <span class="inline-flex items-center px-space-sm py-0.5 rounded-full bg-primary-container text-on-primary text-xs font-bold" id="totalTicketsBadge">0 Tiket</span>
+                </div>
+
+                <div class="p-space-md flex flex-col gap-space-md">
+
+                  <!-- Order Items -->
+                  <div class="flex flex-col gap-space-sm min-h-[60px]" id="orderItemsContainer">
+                    <span class="text-on-surface-variant italic text-sm">Belum ada tiket yang dipilih. Silakan pilih minimal 1 tiket di langkah 1.</span>
+                  </div>
+
+                  <div class="h-px bg-outline-variant"></div>
+
+                  <!-- Promo Code -->
+                  <div class="flex flex-col gap-space-xs">
+                    <label class="font-semibold text-sm text-on-surface">Kode Promo / Kupon</label>
+                    <div class="flex gap-space-xs">
+                      <input type="text" id="couponInput" placeholder="MASUKKAN KODE"
+                        class="flex-1 px-space-sm py-2 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface text-sm focus:outline-none focus:border-secondary uppercase tracking-widest" />
+                      <button onclick="applyPromo()" class="px-space-md py-2 rounded-lg bg-primary-container text-on-primary font-semibold text-sm hover:opacity-90 transition-opacity shrink-0">
+                        Terapkan
+                      </button>
+                    </div>
+                    <div id="promoFeedback" class="font-label-sm text-xs text-on-surface-variant"></div>
+                  </div>
+
+                  <div class="h-px bg-outline-variant"></div>
+
+                  <!-- Price Breakdown -->
+                  <div class="flex flex-col gap-space-xs text-sm">
+                    <div class="flex justify-between text-on-surface-variant">
+                      <span>Subtotal</span>
+                      <span id="subtotalDisplay">Rp 0</span>
+                    </div>
+                    <div class="flex justify-between text-secondary" id="discountRow" style="display:none!important">
+                      <span>Diskon Promo</span>
+                      <span id="discountDisplay">- Rp 0</span>
+                    </div>
+                    <div class="flex justify-between text-on-surface-variant">
+                      <span>Biaya Layanan</span>
+                      <span class="text-secondary font-semibold">Gratis</span>
+                    </div>
+                  </div>
+
+                  <div class="h-px bg-outline-variant"></div>
+
+                  <!-- Grand Total -->
+                  <div class="flex justify-between items-center">
+                    <span class="font-display font-bold text-primary text-base">Total Pembayaran</span>
+                    <span class="font-display font-bold text-primary text-xl" id="grandTotalDisplay">Rp 0</span>
+                  </div>
+
+                  <!-- Checkout Button -->
+                  <button id="checkoutButton" onclick="submitRegistration()" disabled
+                    class="w-full inline-flex items-center justify-center gap-space-xs px-space-lg py-3.5 rounded-full bg-primary-container text-on-primary font-display font-bold text-sm shadow-lg hover:opacity-90 transition-opacity opacity-50 cursor-not-allowed">
+                    <span class="material-symbols-outlined text-[20px]">lock</span>
+                    <span id="btnCheckoutText">Lanjut ke Pembayaran Aman</span>
+                  </button>
+
+                  <!-- Security Badges -->
+                  <div class="grid grid-cols-3 gap-space-xs text-center">
+                    <div class="flex flex-col items-center gap-1 p-space-xs rounded-lg bg-surface-container-low">
+                      <span class="material-symbols-outlined text-secondary text-[18px]">lock</span>
+                      <span class="text-on-surface-variant text-[10px] leading-tight">256-bit SSL</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1 p-space-xs rounded-lg bg-surface-container-low">
+                      <span class="material-symbols-outlined text-secondary text-[18px]">qr_code</span>
+                      <span class="text-on-surface-variant text-[10px] leading-tight">QR Anti-Duplikasi</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1 p-space-xs rounded-lg bg-surface-container-low">
+                      <span class="material-symbols-outlined text-secondary text-[18px]">receipt_long</span>
+                      <span class="text-on-surface-variant text-[10px] leading-tight">Faktur Pajak</span>
+                    </div>
+                  </div>
+
+                  <!-- Support -->
+                  <div class="flex items-center gap-space-xs p-space-sm rounded-lg bg-surface-container-low text-xs text-on-surface-variant">
+                    <span class="material-symbols-outlined text-[16px] text-secondary">support_agent</span>
+                    <span>Butuh bantuan? <a href="https://wa.me/6221556789" target="_blank" class="text-secondary font-semibold underline">Chat CS kami</a></span>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div><!-- /RIGHT 4-col -->
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- INFO SECTION: 3 Guide Cards + Map -->
+    <!-- ============================================================ -->
+    <section class="w-full py-space-xl bg-surface-container-low border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter flex flex-col gap-space-lg">
+        <div class="text-center">
+          <span class="font-semibold text-secondary uppercase tracking-wider text-xs">Informasi Penting</span>
+          <h2 class="font-display font-bold text-2xl text-primary mt-space-xs">Panduan Peserta</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+          <!-- Check-in Digital -->
+          <div class="flex flex-col gap-space-sm p-space-md rounded-2xl bg-surface-lowest shadow-sm border border-outline-variant">
+            <div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-on-primary text-[24px]">qr_code_scanner</span>
+            </div>
+            <h3 class="font-display font-bold text-primary text-base">Check-in Digital</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed">Tunjukkan QR Code e-ticket dari WhatsApp/email Anda ke petugas di pintu masuk. Proses hanya 10 detik — tidak perlu cetak.</p>
+          </div>
+
+          <!-- Akses & Parkir -->
+          <div class="flex flex-col gap-space-sm p-space-md rounded-2xl bg-surface-lowest shadow-sm border border-outline-variant">
+            <div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-on-primary text-[24px]">directions_car</span>
+            </div>
+            <h3 class="font-display font-bold text-primary text-base">Akses & Parkir</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed">ICE BSD tersedia dari jalur tol BSD & Serpong. Parkir gratis tersedia untuk 3.000 kendaraan. Shuttle dari stasiun KRL Rawa Buntu tersedia.</p>
+          </div>
+
+          <!-- Transfer Tiket -->
+          <div class="flex flex-col gap-space-sm p-space-md rounded-2xl bg-surface-lowest shadow-sm border border-outline-variant">
+            <div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-on-primary text-[24px]">swap_horiz</span>
+            </div>
+            <h3 class="font-display font-bold text-primary text-base">Pemindahan Tiket</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed">Tiket dapat dipindahtangankan paling lambat H-3 sebelum event. Hubungi CS kami dengan menyertakan bukti pembelian asli.</p>
+          </div>
+        </div>
+
+        <!-- Map Card -->
+        <div id="map" class="rounded-2xl bg-surface-lowest shadow-sm border border-outline-variant overflow-hidden">
+          <div class="p-space-md border-b border-outline-variant flex items-center justify-between">
+            <div class="flex items-center gap-space-sm">
+              <span class="material-symbols-outlined text-primary text-[20px]">map</span>
+              <h3 class="font-display font-bold text-primary text-base">Lokasi Venue</h3>
+            </div>
+            <a href="https://maps.google.com/?q=ICE+BSD+City+Tangerang" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-secondary text-sm font-semibold hover:underline">
+              Buka di Google Maps
+              <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+            </a>
+          </div>
+          <div class="bg-surface-container-low h-48 flex items-center justify-center">
+            <div class="text-center text-on-surface-variant">
+              <span class="material-symbols-outlined text-[48px] text-outline">location_on</span>
+              <p class="font-semibold text-primary mt-space-xs">ICE BSD City, Tangerang Selatan</p>
+              <p class="text-sm mt-1">Jl. BSD Grand Boulevard No.1, Sampora, Cisauk, Tangerang, Banten 15345</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FAQ SECTION -->
+    <!-- ============================================================ -->
+    <section class="w-full py-space-xl bg-background border-t border-outline-variant">
+      <div class="max-w-4xl mx-auto px-gutter flex flex-col gap-space-lg">
+        <div class="text-center flex flex-col items-center gap-space-xs">
+          <span class="font-semibold text-secondary uppercase tracking-wider text-xs">Tanya Jawab</span>
+          <h2 class="font-display font-bold text-2xl text-primary">Pertanyaan yang Sering Diajukan</h2>
+          <p class="text-on-surface-variant text-sm">Informasi lengkap seputar pembelian tiket dan fasilitas event.</p>
+        </div>
+
+        <div class="flex flex-col gap-space-sm">
+          <details class="group p-space-md rounded-xl bg-surface-lowest shadow-sm cursor-pointer">
+            <summary class="flex items-center justify-between font-display font-bold text-primary text-base">
+              <span>Apakah saya bisa meminta Faktur Pajak resmi untuk reimburse korporasi?</span>
+              <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180 text-on-surface-variant shrink-0">expand_more</span>
+            </summary>
+            <div class="pt-space-sm text-on-surface-variant text-sm leading-relaxed">
+              Ya, tentu. Setelah pembayaran terverifikasi, Anda akan mendapatkan invoice resmi bertanda tangan digital serta link input formulir NPWP perusahaan untuk penerbitan e-Faktur Pajak resmi dalam kurun waktu 3×24 jam kerja.
+            </div>
+          </details>
+
+          <details class="group p-space-md rounded-xl bg-surface-lowest shadow-sm cursor-pointer" open>
+            <summary class="flex items-center justify-between font-display font-bold text-primary text-base">
+              <span>Bagaimana jika saya membeli tiket dalam jumlah besar (Grup Delegasi)?</span>
+              <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180 text-on-surface-variant shrink-0">expand_more</span>
+            </summary>
+            <div class="pt-space-sm text-on-surface-variant text-sm leading-relaxed">
+              Untuk pemesanan lebih dari 10 tiket dalam satu institusi, Anda berhak mendapatkan diskon korporasi 15% tambahan. Silakan hubungi langsung tim Sales kami di <span class="font-semibold text-primary">corporate@techconf.id</span> untuk penawaran PO resmi.
+            </div>
+          </details>
+
+          <details class="group p-space-md rounded-xl bg-surface-lowest shadow-sm cursor-pointer">
+            <summary class="flex items-center justify-between font-display font-bold text-primary text-base">
+              <span>Apakah peserta VIP otomatis mendapatkan akses Gala Dinner bersama Keynote Speakers?</span>
+              <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180 text-on-surface-variant shrink-0">expand_more</span>
+            </summary>
+            <div class="pt-space-sm text-on-surface-variant text-sm leading-relaxed">
+              Benar. Pemegang tiket VIP All-Access mendapatkan invitation card khusus ke Executive Dinner bersama para pembicara global & perwakilan kementerian.
+            </div>
+          </details>
+
+          <details class="group p-space-md rounded-xl bg-surface-lowest shadow-sm cursor-pointer">
+            <summary class="flex items-center justify-between font-display font-bold text-primary text-base">
+              <span>Apakah tiket bisa di-refund jika saya tidak bisa hadir?</span>
+              <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180 text-on-surface-variant shrink-0">expand_more</span>
+            </summary>
+            <div class="pt-space-sm text-on-surface-variant text-sm leading-relaxed">
+              Refund dapat diajukan paling lambat H-7 sebelum event dengan pengembalian 80% dari nilai tiket. Setelah batas tersebut, tiket hanya dapat dipindahtangankan. Ajukan refund melalui email ke hello@techconf.id dengan subjek "REFUND - [Nama Pemesan]".
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER -->
+  <!-- ============================================================ -->
+  <footer class="w-full bg-surface-container-low text-on-surface py-space-xl border-t border-outline-variant">
+    <div class="w-full px-gutter max-w-7xl mx-auto flex flex-col gap-space-xl">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-space-lg">
+        <div class="flex flex-col gap-space-sm md:col-span-1">
+          <span class="font-display font-bold text-primary text-base" id="footerEventName">EventFlow Pro</span>
+          <p class="text-on-surface-variant text-sm" id="footerEventDesc">Platform manajemen event terpadu untuk penyelenggaraan event profesional.</p>
+          <div class="flex items-center gap-space-xs mt-space-sm">
+            <span class="material-symbols-outlined text-secondary text-[20px]">verified_user</span>
+            <span class="text-on-surface-variant text-xs">Powered by EventFlow Pro Security Guard</span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-space-xs">
+          <span class="font-bold text-primary text-sm mb-space-xs">Navigasi Cepat</span>
+          <a class="text-on-surface-variant hover:text-on-surface transition-colors text-sm" href="#">Tentang Event</a>
+          <a class="text-on-surface-variant hover:text-on-surface transition-colors text-sm" href="#">Agenda & Jadwal</a>
+          <a class="text-on-surface-variant hover:text-on-surface transition-colors text-sm" href="#">Kategori Tiket</a>
+          <a class="text-on-surface-variant hover:text-on-surface transition-colors text-sm" href="#">Akses & Transportasi</a>
+        </div>
+        <div class="flex flex-col gap-space-xs">
+          <span class="font-bold text-primary text-sm mb-space-xs">Bantuan & Layanan</span>
+          <a class="text-on-surface-variant hover:text-on-surface transition-colors text-sm" href="#">Pusat Bantuan & FAQ</a>
+          <a class="text-on-surface-variant hover:text-on-surface transition-colors text-sm" href="#">Faktur Pajak & Tiket Korporasi</a>
+          <a class="text-on-surface-variant hover:text-on-surface transition-colors text-sm" href="#">Syarat & Ketentuan Tiket</a>
+          <a class="text-on-surface-variant hover:text-on-surface transition-colors text-sm" href="#">Kebijakan Privasi Data</a>
+        </div>
+        <div class="flex flex-col gap-space-xs">
+          <span class="font-bold text-primary text-sm mb-space-xs">Kontak Penyelenggara</span>
+          <p class="text-on-surface-variant text-sm" id="footerEmail">Email: hello@event.id</p>
+          <p class="text-on-surface-variant text-sm" id="footerPhone">Hotline: —</p>
+          <div class="mt-space-xs inline-flex items-center gap-space-xs px-space-sm py-1 rounded bg-surface-container-high text-on-surface text-xs w-fit">
+            <span class="material-symbols-outlined text-[16px] text-secondary">lock</span>
+            <span>256-bit SSL Encrypted Checkout</span>
+          </div>
+        </div>
+      </div>
+      <div class="pt-space-md flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant text-sm border-t border-outline-variant">
+        <p id="footerCopyright">© 2025 EventFlow Pro. Hak cipta dilindungi undang-undang.</p>
+        <div class="flex items-center gap-space-md">
+          <span class="text-secondary font-semibold">Status Sistem: Semua Gerbang Tiket Siap</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- SUCCESS MODAL -->
+  <!-- ============================================================ -->
+  <div id="successModal" class="fixed inset-0 z-50 flex items-center justify-center bg-primary/60 backdrop-blur-sm hidden">
+    <div class="bg-surface-lowest rounded-3xl shadow-2xl max-w-md w-full mx-space-md p-space-xl flex flex-col items-center gap-space-md text-center">
+      <div class="w-20 h-20 rounded-full bg-secondary-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-secondary text-[48px]">check_circle</span>
+      </div>
+      <div>
+        <h2 class="font-display font-bold text-2xl text-primary">Registrasi Berhasil!</h2>
+        <p class="text-on-surface-variant text-sm mt-space-xs">E-ticket & konfirmasi pembayaran telah dikirim ke WhatsApp dan email Anda. Simpan QR Code untuk check-in di hari event.</p>
+      </div>
+      <div class="w-full p-space-md rounded-xl bg-surface-container-low border border-outline-variant flex flex-col gap-space-xs text-left text-sm">
+        <div class="flex justify-between">
+          <span class="text-on-surface-variant">ID Transaksi</span>
+          <span class="font-bold text-primary" id="successTxId">#TXN-2025-00001</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-on-surface-variant">Nama Peserta</span>
+          <span class="font-bold text-primary" id="successName">—</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-on-surface-variant">Total Dibayar</span>
+          <span class="font-bold text-primary" id="successTotal">Rp 0</span>
+        </div>
+      </div>
+      <div class="flex gap-space-sm w-full">
+        <button onclick="closeSuccessModal()" class="flex-1 py-2.5 rounded-full border border-outline-variant text-on-surface-variant font-semibold text-sm hover:bg-surface-container transition-colors">
+          Tutup
+        </button>
+        <button class="flex-1 py-2.5 rounded-full bg-primary-container text-on-primary font-semibold text-sm hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[18px] align-middle">download</span>
+          Unduh E-Ticket
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- JAVASCRIPT -->
+  <!-- ============================================================ -->
+  <script>
+    const SCRIPT_URL = '<?= ScriptApp.getService().getUrl() ?>';
+
+    // ---- State ----
+    const prices = { early: 250000, regular: 350000, vip: 750000 };
+    const counts = { early: 0, regular: 0, vip: 0 };
+    const tierNames = {
+      early: 'Early Bird Pass',
+      regular: 'Regular Conference Pass',
+      vip: 'VIP All-Access & Dinner'
+    };
+    let promoDiscount = 0;
+    let promoCode = '';
+    let currentStep = 1;
+    let eventData = null;
+
+    // ---- Init: Read URL params & load event data ----
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('slug') || '';
+      const presetTier = params.get('tier') || '';
+
+      if (presetTier && counts.hasOwnProperty(presetTier)) {
+        counts[presetTier] = 1;
+        document.getElementById('qty-' + presetTier).innerText = 1;
+      }
+
+      renderSummary();
+      startCountdown();
+
+      if (slug && SCRIPT_URL && !SCRIPT_URL.includes('<?=')) {
+        loadEventData(slug);
+      }
+    })();
+
+    // ---- Load event data from backend ----
+    function loadEventData(slug) {
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'get_public_event', slug: slug })
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data.success && data.event) {
+          eventData = data.event;
+          populateEventUI(eventData);
+          if (data.tiers) populateTiers(data.tiers);
+        }
+      })
+      .catch(() => {}); // fail silently for preview mode
+    }
+
+    function populateEventUI(ev) {
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
+      setTxt('navEventTitle', ev.nama_event);
+      setTxt('heroEventName', ev.nama_event);
+      setTxt('heroEventSubtitle', ev.deskripsi);
+      setTxt('heroEventDate', ev.tanggal_mulai + (ev.tanggal_selesai ? ' – ' + ev.tanggal_selesai : ''));
+      setTxt('heroEventVenue', ev.lokasi);
+      setTxt('footerEventName', ev.nama_event);
+      if (ev.tanggal_mulai) startCountdown(new Date(ev.tanggal_mulai));
+    }
+
+    function populateTiers(tiers) {
+      // Update prices from backend if provided
+      tiers.forEach(t => {
+        if (prices.hasOwnProperty(t.key)) {
+          prices[t.key] = t.harga;
+        }
+      });
+      renderSummary();
+    }
+
+    // ---- Qty controls ----
+    function updateQty(tier, delta) {
+      const nextVal = counts[tier] + delta;
+      if (nextVal < 0) return;
+      if (tier === 'vip' && nextVal > 5) {
+        alert('Maksimal pembelian tiket VIP per transaksi adalah 5 tiket.');
+        return;
+      }
+      counts[tier] = nextVal;
+      document.getElementById('qty-' + tier).innerText = nextVal;
+      renderSummary();
+    }
+
+    function selectTier(tier) {
+      if (counts[tier] === 0) {
+        counts[tier] = 1;
+        document.getElementById('qty-' + tier).innerText = 1;
+        renderSummary();
+      }
+    }
+
+    // ---- Render order summary ----
+    function renderSummary() {
+      const container = document.getElementById('orderItemsContainer');
+      container.innerHTML = '';
+      let subtotal = 0;
+      let totalTickets = 0;
+
+      for (const [key, qty] of Object.entries(counts)) {
+        if (qty > 0) {
+          const itemTotal = qty * prices[key];
+          subtotal += itemTotal;
+          totalTickets += qty;
+          const row = document.createElement('div');
+          row.className = 'flex justify-between items-start';
+          row.innerHTML = `
+            <div class="flex flex-col">
+              <span class="font-semibold text-primary text-sm">${tierNames[key]}</span>
+              <span class="text-on-surface-variant text-xs">${qty}x @ Rp ${prices[key].toLocaleString('id-ID')}</span>
+            </div>
+            <span class="font-bold text-primary text-sm">Rp ${itemTotal.toLocaleString('id-ID')}</span>
+          `;
+          container.appendChild(row);
+        }
+      }
+
+      if (totalTickets === 0) {
+        container.innerHTML = `<span class="text-on-surface-variant italic text-sm">Belum ada tiket yang dipilih. Silakan pilih minimal 1 tiket di langkah 1.</span>`;
+      }
+
+      const discounted = subtotal - promoDiscount;
+      document.getElementById('totalTicketsBadge').innerText = `${totalTickets} Tiket`;
+      document.getElementById('subtotalDisplay').innerText = `Rp ${subtotal.toLocaleString('id-ID')}`;
+      document.getElementById('grandTotalDisplay').innerText = `Rp ${Math.max(0, discounted).toLocaleString('id-ID')}`;
+
+      const checkoutBtn = document.getElementById('checkoutButton');
+      if (totalTickets === 0) {
+        checkoutBtn.setAttribute('disabled', 'true');
+        checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        checkoutBtn.classList.remove('hover:opacity-90');
+      } else {
+        checkoutBtn.removeAttribute('disabled');
+        checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        checkoutBtn.classList.add('hover:opacity-90');
+      }
+    }
+
+    // ---- Promo ----
+    function applyPromo() {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      const feedback = document.getElementById('promoFeedback');
+
+      if (!code) return;
+
+      if (!SCRIPT_URL || SCRIPT_URL.includes('<?=')) {
+        // Preview mode demo
+        if (code === 'TECHCONFPRO') {
+          feedback.innerHTML = `<span class="material-symbols-outlined text-[13px] text-secondary">check_circle</span> Kupon TECHCONFPRO valid: Prioritas Check-in Diterapkan!`;
+          feedback.className = 'text-secondary flex items-center gap-1 text-xs';
+        } else {
+          feedback.innerHTML = `<span class="material-symbols-outlined text-[13px] text-error">error</span> Kupon "${code}" tidak ditemukan atau kuota habis.`;
+          feedback.className = 'text-error flex items-center gap-1 text-xs';
+        }
+        return;
+      }
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'validate_promo_code', kode: code })
+      })
+      .then(r => r.json())
+      .then(res => {
+        if (res.success && res.valid) {
+          promoCode = code;
+          promoDiscount = res.diskon || 0;
+          feedback.innerHTML = `<span class="material-symbols-outlined text-[13px] text-secondary">check_circle</span> Kupon ${code} valid! Diskon Rp ${promoDiscount.toLocaleString('id-ID')} diterapkan.`;
+          feedback.className = 'text-secondary flex items-center gap-1 text-xs';
+          renderSummary();
+        } else {
+          feedback.innerHTML = `<span class="material-symbols-outlined text-[13px] text-error">error</span> Kupon "${code}" tidak ditemukan atau kuota habis.`;
+          feedback.className = 'text-error flex items-center gap-1 text-xs';
+        }
+      })
+      .catch(() => {
+        feedback.innerHTML = `<span class="material-symbols-outlined text-[13px] text-error">error</span> Gagal memvalidasi kupon. Coba lagi.`;
+        feedback.className = 'text-error flex items-center gap-1 text-xs';
+      });
+    }
+
+    // ---- Step navigation ----
+    function goToStep(step) {
+      // Validate step 1
+      if (step > 1) {
+        const totalTickets = Object.values(counts).reduce((a, b) => a + b, 0);
+        if (totalTickets === 0) {
+          document.getElementById('step1Error').classList.remove('hidden');
+          if (currentStep !== 1) showStep(1);
+          return;
+        }
+        document.getElementById('step1Error').classList.add('hidden');
+      }
+      // Validate step 2
+      if (step > 2) {
+        const nama = document.getElementById('fieldNama').value.trim();
+        const email = document.getElementById('fieldEmail').value.trim();
+        const wa = document.getElementById('fieldWa').value.trim();
+        const errEl = document.getElementById('step2Error');
+        const errMsg = document.getElementById('step2ErrorMsg');
+        if (!nama || !email || !wa) {
+          errEl.classList.remove('hidden');
+          errMsg.textContent = 'Mohon lengkapi semua field yang wajib diisi (nama, email, WhatsApp).';
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          errEl.classList.remove('hidden');
+          errMsg.textContent = 'Format email tidak valid.';
+          return;
+        }
+        errEl.classList.add('hidden');
+      }
+      showStep(step);
+    }
+
+    function showStep(step) {
+      currentStep = step;
+      document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+      document.getElementById('step' + step).classList.add('active');
+
+      // Update step indicators
+      [1, 2, 3].forEach(s => {
+        const ind = document.getElementById('stepInd' + s);
+        if (s <= step) {
+          ind.classList.remove('opacity-40');
+        } else {
+          ind.classList.add('opacity-40');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---- Submit registration ----
+    function submitRegistration() {
+      const totalTickets = Object.values(counts).reduce((a, b) => a + b, 0);
+      if (totalTickets === 0) return;
+
+      // Check if still in preview mode
+      if (!SCRIPT_URL || SCRIPT_URL.includes('<?=')) {
+        simulateCheckout();
+        return;
+      }
+
+      goToStep(3);
+
+      const btn = document.getElementById('checkoutButton');
+      const text = document.getElementById('btnCheckoutText');
+      btn.disabled = true;
+      btn.classList.add('animate-pulse');
+      text.textContent = 'Memproses...';
+
+      const nama = document.getElementById('fieldNama').value.trim();
+      const email = document.getElementById('fieldEmail').value.trim();
+      const wa = '+62' + document.getElementById('fieldWa').value.trim();
+      const perusahaan = document.getElementById('fieldPerusahaan').value.trim();
+      const jabatan = document.getElementById('fieldJabatan').value.trim();
+      const payMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'qris';
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('slug') || '';
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'register_participant',
+          slug: slug,
+          nama: nama,
+          email: email,
+          whatsapp: wa,
+          perusahaan: perusahaan,
+          jabatan: jabatan,
+          tikets: counts,
+          promo_code: promoCode,
+          payment_method: payMethod
+        })
+      })
+      .then(r => r.json())
+      .then(res => {
+        btn.classList.remove('animate-pulse');
+        btn.disabled = false;
+        text.textContent = 'Lanjut ke Pembayaran Aman';
+
+        if (res.success) {
+          if (res.payment_url) {
+            window.location.href = res.payment_url;
+          } else {
+            showSuccessModal(res.tx_id || '#TXN-2025-00001', nama, res.total || 0);
+          }
+        } else {
+          alert('Gagal melakukan registrasi: ' + (res.message || 'Silakan coba lagi.'));
+        }
+      })
+      .catch(() => {
+        btn.classList.remove('animate-pulse');
+        btn.disabled = false;
+        text.textContent = 'Lanjut ke Pembayaran Aman';
+        alert('Terjadi kesalahan jaringan. Silakan coba lagi.');
+      });
+    }
+
+    // ---- Preview mode simulate checkout ----
+    function simulateCheckout() {
+      const btn = document.getElementById('checkoutButton');
+      const text = document.getElementById('btnCheckoutText');
+      text.textContent = 'Menyiapkan Gate QRIS...';
+      btn.classList.add('animate-pulse');
+      setTimeout(() => {
+        btn.classList.remove('animate-pulse');
+        text.textContent = 'Lanjut ke Pembayaran Aman';
+        showSuccessModal('#TXN-PREVIEW', document.getElementById('fieldNama').value || 'Peserta', Object.entries(counts).reduce((total, [k, v]) => total + prices[k] * v, 0));
+      }, 900);
+    }
+
+    // ---- Success Modal ----
+    function showSuccessModal(txId, nama, total) {
+      document.getElementById('successTxId').textContent = txId;
+      document.getElementById('successName').textContent = nama || '—';
+      document.getElementById('successTotal').textContent = 'Rp ' + Number(total).toLocaleString('id-ID');
+      document.getElementById('successModal').classList.remove('hidden');
+    }
+
+    function closeSuccessModal() {
+      document.getElementById('successModal').classList.add('hidden');
+    }
+
+    // ---- Countdown Timer ----
+    function startCountdown(targetDate) {
+      const target = targetDate || new Date(new Date().getTime() + (30 * 24 * 60 * 60 * 1000)); // default: 30 days from now
+
+      function tick() {
+        const now = new Date();
+        const diff = target - now;
+        if (diff <= 0) {
+          document.getElementById('timerDays').textContent = '00';
+          document.getElementById('timerHours').textContent = '00';
+          document.getElementById('timerMins').textContent = '00';
+          document.getElementById('timerSecs').textContent = '00';
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+        document.getElementById('timerDays').textContent = String(days).padStart(2, '0');
+        document.getElementById('timerHours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('timerMins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('timerSecs').textContent = String(secs).padStart(2, '0');
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    // ---- Copy Link ----
+    document.getElementById('copyPublicLinkBtn')?.addEventListener('click', function () {
+      navigator.clipboard.writeText(window.location.href).catch(() => {});
+      const textSpan = document.getElementById('copyBtnText');
+      textSpan.textContent = 'Tersalin!';
+      setTimeout(() => { textSpan.textContent = 'Salin Tautan'; }, 2000);
+    });
+
+    // ---- Payment Method UX ----
+    document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        document.querySelectorAll('.payment-label').forEach(label => {
+          label.classList.remove('border-secondary', 'bg-secondary-container/20', 'border-2');
+          label.classList.add('border', 'border-outline-variant', 'bg-surface-lowest');
+          const badge = label.querySelector('.pay-badge');
+          if (badge) badge.remove();
+        });
+        const selectedLabel = document.querySelector(`.payment-label[data-for="${radio.id}"]`);
+        if (selectedLabel) {
+          selectedLabel.classList.remove('border', 'border-outline-variant', 'bg-surface-lowest');
+          selectedLabel.classList.add('border-secondary', 'bg-secondary-container/20', 'border-2');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

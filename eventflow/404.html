@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>404 — Halaman Tidak Ditemukan | EventFlow Pro</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#fbf9f8",
+            "primary": "#00020a",
+            "primary-container": "#001b44",
+            "on-primary": "#ffffff",
+            "on-surface": "#1b1c1c",
+            "on-surface-variant": "#44474f",
+            "surface-container": "#efeded",
+            "surface-lowest": "#ffffff",
+            "secondary": "#006d43"
+          },
+          fontFamily: {
+            "headline-lg": ["Manrope"],
+            "title-md": ["Manrope"],
+            "body-md": ["Inter"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface min-h-screen flex items-center justify-center p-6 antialiased">
+  <div class="max-w-md w-full bg-surface-lowest rounded-3xl p-8 shadow-xl text-center border border-surface-container flex flex-col items-center">
+    <div class="w-16 h-16 rounded-2xl bg-primary-container text-on-primary flex items-center justify-center font-bold text-2xl mb-4 shadow-sm">
+      EF
+    </div>
+    
+    <span class="text-xs uppercase tracking-widest font-bold text-secondary px-3 py-1 rounded-full bg-secondary/10 mb-2">Error 404</span>
+    <h1 class="font-headline-lg font-bold text-2xl sm:text-3xl text-on-surface mb-2">Halaman Tidak Ditemukan</h1>
+    <p class="text-xs sm:text-sm text-on-surface-variant mb-6 leading-relaxed">
+      Halaman yang Anda tuju mungkin telah dipindahkan, URL salah, atau modul belum diaktifkan pada event ini.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-3 w-full">
+      <a href="?page=dashboard" class="flex-1 py-3 px-4 rounded-xl bg-primary-container text-on-primary font-semibold text-xs flex items-center justify-center gap-2 shadow-sm hover:opacity-95 transition-opacity">
+        <span class="material-symbols-outlined text-[18px]">dashboard</span>
+        <span>Ke Dashboard</span>
+      </a>
+      <a href="?page=login" class="flex-1 py-3 px-4 rounded-xl bg-surface-container hover:bg-surface-container/80 text-on-surface font-semibold text-xs flex items-center justify-center gap-2 transition-colors">
+        <span class="material-symbols-outlined text-[18px]">login</span>
+        <span>Halaman Login</span>
+      </a>
+    </div>
+
+    <div class="mt-8 pt-4 border-t border-surface-container/60 w-full flex items-center justify-between text-[11px] text-on-surface-variant">
+      <span>EventFlow Pro v1.0</span>
+      <a href="javascript:history.back()" class="hover:underline flex items-center gap-1">
+        <span class="material-symbols-outlined text-[14px]">arrow_back</span> Kembali
+      </a>
+    </div>
+  </div>
+</body>
+</html>

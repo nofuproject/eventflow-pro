@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>ID Card Generator & Batch Print Studio — EventFlow Pro</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#fbf9f8",
+            "surface-dim": "#dbdad9",
+            "surface-container": "#efeded",
+            "surface-highest": "#e4e2e2",
+            "on-primary-fixed-variant": "#314671",
+            "secondary": "#006d43",
+            "error": "#ba1a1a",
+            "tertiary-fixed-dim": "#fbbc01",
+            "error-container": "#ffdad6",
+            "inverse-primary": "#b1c6f9",
+            "surface-variant": "#e4e2e1",
+            "surface-bright": "#fbf9f8",
+            "on-primary": "#ffffff",
+            "surface-lowest": "#ffffff",
+            "surface-container-high": "#e9e8e7",
+            "primary-fixed-dim": "#b1c6f9",
+            "secondary-fixed": "#9cf5c0",
+            "surface-container-low": "#f5f3f2",
+            "on-secondary-fixed-variant": "#005231",
+            "on-secondary-fixed": "#002111",
+            "surface-container-highest": "#e4e2e1",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed": "#261a00",
+            "inverse-on-surface": "#f2f0ef",
+            "primary-fixed": "#d8e2ff",
+            "on-primary-fixed": "#001a42",
+            "surface-low": "#f5f3f3",
+            "tertiary-container": "#271b00",
+            "secondary-fixed-dim": "#80d8a5",
+            "tertiary": "#040200",
+            "status-error": "#ba1a1a",
+            "on-error-container": "#93000a",
+            "outline": "#75777f",
+            "on-error": "#ffffff",
+            "on-surface-variant": "#44474f",
+            "background": "#fbf9f8",
+            "inverse-surface": "#303030",
+            "outline-variant": "#c4c6d2",
+            "on-surface": "#1b1c1b",
+            "primary-container": "#001b44",
+            "surface-tint": "#495e8a",
+            "on-background": "#1b1c1b",
+            "on-secondary-container": "#0a7147",
+            "on-tertiary-container": "#a97e00",
+            "surface-container-lowest": "#ffffff",
+            "secondary-container": "#99f2bd",
+            "tertiary-fixed": "#ffdfa0",
+            "primary": "#00020a",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#7084b3",
+            "on-tertiary-fixed-variant": "#5c4300"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xs": "0.25rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem"
+          },
+          fontFamily: {
+            "label-lg": ["Inter", "sans-serif"],
+            "headline-lg": ["Manrope", "sans-serif"],
+            "headline-md": ["Manrope", "sans-serif"],
+            "label-sm": ["Inter", "sans-serif"],
+            "display-lg": ["Manrope", "sans-serif"],
+            "headline-sm": ["Manrope", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "label-md": ["Inter", "sans-serif"],
+            "title-md": ["Manrope", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #c5c6d0; border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+
+    /* Print Styles for Batch Printing on A4 / B4 */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printArea, #printArea * {
+        visibility: visible;
+      }
+      #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 10mm;
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 15mm !important;
+      }
+      .printable-card {
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px dashed #999 !important;
+      }
+      aside, header, #sidebar, .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface font-body-md text-body-md text-on-surface antialiased">
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-hidden">
+    <div class="flex flex-col flex-1 min-h-0">
+      <div class="h-16 px-space-lg flex items-center gap-space-sm">
+        <div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-primary text-[20px]">hub</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-title-md text-title-md text-on-surface tracking-tight leading-none font-bold">EventFlow</span>
+          <span class="font-label-sm text-label-sm text-secondary tracking-widest uppercase font-semibold">ENT PRO</span>
+        </div>
+      </div>
+
+      <nav class="flex-1 px-space-sm py-space-sm space-y-space-xs overflow-y-auto">
+        <a class="group flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=buat-event">
+          <span class="material-symbols-outlined text-[20px]">grid_view</span>
+          <span class="font-label-lg text-label-lg">Dashboard Utama</span>
+        </a>
+        <a class="group flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=rundown">
+          <span class="material-symbols-outlined text-[20px]">event_note</span>
+          <span class="font-label-lg text-label-lg">Jadwal & Rundown</span>
+        </a>
+        <a class="group flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=job-desk">
+          <span class="material-symbols-outlined text-[20px]">assignment_ind</span>
+          <span class="font-label-lg text-label-lg">Job Desk & Tim</span>
+        </a>
+        <a class="group flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=volunteer">
+          <span class="material-symbols-outlined text-[20px]">group</span>
+          <span class="font-label-lg text-label-lg">Volunteer & Peserta</span>
+        </a>
+        <a class="group flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=tiket">
+          <span class="material-symbols-outlined text-[20px]">confirmation_number</span>
+          <span class="font-label-lg text-label-lg">Tiket & Registrasi</span>
+        </a>
+        <a class="group flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=checkin">
+          <span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+          <span class="font-label-lg text-label-lg">Check-in Scanner</span>
+        </a>
+        <a class="group flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=panitia">
+          <span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+          <span class="font-label-lg text-label-lg">Panitia & Akses</span>
+        </a>
+        <a class="group flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=broadcast">
+          <span class="material-symbols-outlined text-[20px]">chat</span>
+          <span class="font-label-lg text-label-lg">Broadcast WA</span>
+        </a>
+        <a class="group flex items-center justify-between px-space-md py-space-sm rounded-xl bg-primary-container text-on-primary transition-colors font-semibold shadow-sm" href="?page=id-card">
+          <div class="flex items-center gap-space-sm">
+            <span class="material-symbols-outlined text-[20px] text-tertiary-fixed">badge</span>
+            <span class="font-label-lg text-label-lg">Kartu & ID Studio</span>
+          </div>
+          <span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+        </a>
+        <a class="group flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=galeri">
+          <span class="material-symbols-outlined text-[20px]">photo_library</span>
+          <span class="font-label-lg text-label-lg">Galeri Wall of Fame</span>
+        </a>
+        <a class="group flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="?page=keuangan">
+          <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+          <span class="font-label-lg text-label-lg">Keuangan & Laporan</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Storage & User Status -->
+    <div class="p-space-md flex flex-col gap-space-md bg-surface-container-low border-t border-outline-variant/20">
+      <div class="p-space-sm rounded-xl bg-surface-lowest shadow-sm border border-outline-variant/30">
+        <div class="flex items-center justify-between mb-1.5">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-secondary">cloud_done</span>
+            <span class="font-label-sm text-xs text-on-surface font-semibold">Cloud Sync</span>
+          </div>
+          <span class="font-label-sm text-xs text-secondary font-bold font-mono">300 DPI Ready</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+          <div class="h-full bg-secondary rounded-full w-[88%]"></div>
+        </div>
+      </div>
+
+      <div class="p-space-sm rounded-xl bg-surface-lowest shadow-sm flex items-center gap-space-sm border border-outline-variant/20">
+        <div class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+        </div>
+        <div class="flex flex-col min-w-0 flex-1">
+          <span class="font-label-lg text-xs font-bold text-on-surface truncate">Admin ID Studio</span>
+          <span class="font-label-sm text-[11px] text-on-surface-variant truncate">Batch Printing Operator</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="pl-64">
+    <!-- TOP HEADER -->
+    <header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg border-b border-outline-variant/20">
+      <div class="flex items-center gap-space-md">
+        <div class="flex items-center gap-space-sm px-space-md py-1.5 rounded-full bg-surface-container-low shadow-sm border border-outline-variant/30">
+          <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+          <span class="font-label-lg text-sm font-semibold text-on-surface">TechConf Indonesia 2025</span>
+          <span class="font-label-sm text-xs text-secondary font-bold">(Aktif)</span>
+        </div>
+        <div class="relative w-80 hidden lg:block">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+          <input id="headerSearchInput" class="w-full h-9 pl-9 pr-space-md rounded-lg bg-surface-highest text-on-surface placeholder:text-on-surface-variant font-body-sm text-xs focus:outline-none focus:bg-surface-lowest border border-outline-variant/20 transition-all" placeholder="Cari nama, ID tiket, atau divisi..." type="text">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-space-md">
+        <button onclick="triggerBatchPrint()" class="flex items-center gap-1.5 h-9 px-space-md rounded-full bg-primary-container text-on-primary hover:bg-primary transition-colors shadow-sm font-label-lg text-xs font-semibold">
+          <span class="material-symbols-outlined text-[18px]">print</span>
+          <span>Cetak Terpilih (A4)</span>
+        </button>
+        <button onclick="fetchCardsData(true)" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-surface-container-high transition-colors text-on-surface-variant" title="Sinkronkan Data">
+          <span class="material-symbols-outlined text-[20px]" id="refreshIcon">refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENT BODY -->
+    <main class="w-full pt-16 bg-surface">
+      <div class="flex flex-col w-full">
+
+        <!-- Top Breadcrumb & Action Banner -->
+        <div class="px-margin pt-space-lg pb-space-md flex flex-col gap-space-md">
+          <div class="flex flex-wrap items-center justify-between gap-space-sm">
+            <div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-xs">
+              <span>Kartu & ID Studio</span>
+              <span class="material-symbols-outlined text-[16px] text-outline-variant">chevron_right</span>
+              <span class="text-on-surface font-semibold">ID Card Generator & Batch Printing</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+              <span>Siap Cetak • Format Standard A4 / B4 Lanyard / CR80 RFID</span>
+            </div>
+          </div>
+
+          <!-- Title Bar & Primary Actions -->
+          <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+            <div>
+              <h1 class="font-headline-lg text-headline-lg text-primary-container tracking-tight font-bold">
+                ID Card Generator & Batch Print Studio
+              </h1>
+              <p class="font-body-md text-sm text-on-surface-variant mt-1">
+                Otomatisasi pencetakan tiket lanyard, enkripsi QR Gate masuk, kalibrasi crop-mark resolusi 300 DPI siap cetak massal.
+              </p>
+            </div>
+
+            <!-- Action Button Group -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="triggerBatchPrint()" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-surface-lowest text-on-surface shadow-sm hover:bg-surface-container transition-all font-label-lg text-xs font-semibold border border-outline-variant/30">
+                <span class="material-symbols-outlined text-[19px] text-secondary">print</span>
+                <span>Cetak Lembar PDF</span>
+              </button>
+              <button onclick="openNewBadgeModal()" class="inline-flex items-center gap-1.5 h-10 px-5 rounded-xl bg-primary-container text-on-primary hover:bg-primary transition-all shadow-md font-label-lg text-xs font-semibold">
+                <span class="material-symbols-outlined text-[20px]">add_card</span>
+                <span>+ Buat Desain ID Baru</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Category Tabs -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-1 mt-2 no-scrollbar">
+            <button onclick="filterCategory('all')" id="tabCatAll" class="cat-tab px-4 py-2 rounded-full bg-primary-container text-on-primary font-label-md text-xs font-semibold shrink-0 shadow-sm transition-colors">
+              Semua Kategori <span class="ml-1 opacity-80" id="badgeAllTotal">(1.450)</span>
+            </button>
+            <button onclick="filterCategory('panitia')" id="tabCatPanitia" class="cat-tab px-4 py-2 rounded-full bg-surface-lowest hover:bg-surface-container text-on-surface font-label-md text-xs shrink-0 transition-colors shadow-sm border border-outline-variant/30">
+              Panitia & Core Team <span class="ml-1 text-on-surface-variant font-medium">(64)</span>
+            </button>
+            <button onclick="filterCategory('vip')" id="tabCatVIP" class="cat-tab px-4 py-2 rounded-full bg-surface-lowest hover:bg-surface-container text-on-surface font-label-md text-xs shrink-0 transition-colors shadow-sm border border-outline-variant/30">
+              Peserta VIP & Speaker <span class="ml-1 text-secondary font-semibold">(120)</span>
+            </button>
+            <button onclick="filterCategory('delegasi')" id="tabCatDelegasi" class="cat-tab px-4 py-2 rounded-full bg-surface-lowest hover:bg-surface-container text-on-surface font-label-md text-xs shrink-0 transition-colors shadow-sm border border-outline-variant/30">
+              Delegasi & Reguler <span class="ml-1 text-on-surface-variant font-medium">(1.120)</span>
+            </button>
+            <button onclick="filterCategory('volunteer')" id="tabCatVolunteer" class="cat-tab px-4 py-2 rounded-full bg-surface-lowest hover:bg-surface-container text-on-surface font-label-md text-xs shrink-0 transition-colors shadow-sm border border-outline-variant/30">
+              Volunteer & Crew <span class="ml-1 text-on-surface-variant font-medium">(146)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Metric Summary Row (4 Columns) -->
+        <div class="px-margin pb-space-lg grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+          <!-- Card 1 -->
+          <div class="p-space-lg rounded-2xl bg-surface-lowest shadow-sm flex flex-col justify-between border border-outline-variant/20">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="font-label-sm text-xs uppercase tracking-wider text-on-surface-variant font-semibold">Total Kartu Terverifikasi</span>
+                <div class="font-headline-lg text-2xl font-bold text-primary-container mt-1">1.450</div>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary-container">
+                <span class="material-symbols-outlined text-[22px]">verified_user</span>
+              </div>
+            </div>
+            <div class="mt-3 pt-2 flex items-center justify-between border-t border-outline-variant/20 text-xs">
+              <span class="inline-flex items-center gap-1 text-secondary font-semibold">
+                <span class="material-symbols-outlined text-[15px]">check_circle</span> 100% Data Lengkap
+              </span>
+              <span class="text-on-surface-variant font-medium">+48 hari ini</span>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="p-space-lg rounded-2xl bg-surface-lowest shadow-sm flex flex-col justify-between border border-outline-variant/20">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="font-label-sm text-xs uppercase tracking-wider text-on-surface-variant font-semibold">Status Cetak Massal</span>
+                <div class="font-headline-lg text-2xl font-bold text-on-surface mt-1">
+                  1.280 <span class="text-sm text-on-surface-variant font-normal">/ 1.450</span>
+                </div>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-secondary-container flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined text-[22px]">print</span>
+              </div>
+            </div>
+            <div class="mt-3">
+              <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full bg-secondary rounded-full" style="width: 88.2%"></div>
+              </div>
+              <div class="mt-1 flex items-center justify-between text-xs">
+                <span class="text-secondary font-semibold">88.2% Selesai Dicetak</span>
+                <span class="text-error font-medium">170 Antrean Baru</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="p-space-lg rounded-2xl bg-surface-lowest shadow-sm flex flex-col justify-between border border-outline-variant/20">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="font-label-sm text-xs uppercase tracking-wider text-on-surface-variant font-semibold">Foto Profil HD Matched</span>
+                <div class="font-headline-lg text-2xl font-bold text-primary-container mt-1">1.428</div>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-on-surface-variant">
+                <span class="material-symbols-outlined text-[22px]">face</span>
+              </div>
+            </div>
+            <div class="mt-3 pt-2 flex items-center justify-between border-t border-outline-variant/20 text-xs">
+              <span class="text-secondary font-medium">98.5% Resolusi HD Lolos</span>
+              <span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-semibold">
+                22 Review
+              </span>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="p-space-lg rounded-2xl bg-surface-lowest shadow-sm flex flex-col justify-between border border-outline-variant/20">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="font-label-sm text-xs uppercase tracking-wider text-on-surface-variant font-semibold">QR Gate Encrypted</span>
+                <div class="font-headline-lg text-2xl font-bold text-on-surface mt-1">1.450</div>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary-container">
+                <span class="material-symbols-outlined text-[22px]">qr_code_2</span>
+              </div>
+            </div>
+            <div class="mt-3 pt-2 flex items-center justify-between border-t border-outline-variant/20 text-xs">
+              <span class="text-on-surface-variant flex items-center gap-1 font-mono">
+                <span class="material-symbols-outlined text-[15px] text-secondary">lock</span> SHA-256 Otentik
+              </span>
+              <span class="text-secondary font-semibold">Gate Synced</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STUDIO WORKSPACE (8 COLS VS 4 COLS) -->
+        <div class="px-margin pb-space-xl grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+          <!-- LEFT COLUMN: Grid & Card Previews (8 cols) -->
+          <div class="lg:col-span-8 flex flex-col gap-space-md">
+            <!-- Studio Controls Bar -->
+            <div class="p-4 rounded-2xl bg-surface-lowest shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border border-outline-variant/20">
+              <div class="flex items-center gap-2 flex-1">
+                <div class="relative flex-1">
+                  <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+                  <input id="searchInput" class="w-full h-10 pl-9 pr-3 rounded-xl bg-surface-highest text-on-surface font-body-sm text-xs focus:outline-none focus:bg-surface-lowest border border-outline-variant/20 transition-all" placeholder="Cari nama, ID tiket (mis. TC-2025-001), atau instansi..." type="text">
+                </div>
+                <div class="relative">
+                  <select id="gateAccessFilter" onchange="applyFilters()" class="h-10 pl-3 pr-8 rounded-xl bg-surface-highest text-on-surface font-label-md text-xs appearance-none focus:outline-none cursor-pointer border border-outline-variant/20">
+                    <option value="all">Semua Akses Gate</option>
+                    <option value="vip">VIP Lounge & Stage</option>
+                    <option value="plenary">Plenary Hall Only</option>
+                    <option value="backstage">Backstage Crew</option>
+                  </select>
+                  <span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+                </div>
+              </div>
+
+              <!-- Format Active Info -->
+              <div class="flex items-center gap-2 justify-end">
+                <span class="px-3 py-1.5 rounded-lg bg-surface-container font-mono text-xs text-on-surface font-semibold" id="paperSpecBadge">
+                  Standard B4 Lanyard (105 × 148 mm)
+                </span>
+              </div>
+            </div>
+
+            <!-- VISUAL ID CARDS GRID (RENDERED HERE) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-lg" id="idCardsGrid">
+              <!-- Dynamically populated or rendered -->
+            </div>
+
+            <!-- FLOATING BATCH SELECTION BAR -->
+            <div class="p-4 rounded-2xl bg-primary-container text-on-primary shadow-xl flex flex-col md:flex-row items-center justify-between gap-4 mt-2">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-surface-lowest/15 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-secondary-fixed text-[20px]">library_add_check</span>
+                </div>
+                <div>
+                  <div class="font-title-md text-sm font-semibold text-on-primary flex items-center gap-2">
+                    <span id="selectedCountBadge">4 Kartu Terpilih</span>
+                    <span class="px-2 py-0.5 rounded-full bg-secondary text-on-secondary text-[11px] font-semibold">Siap Antrean Cetak</span>
+                  </div>
+                  <div class="font-body-sm text-xs text-on-primary-container">
+                    Format: Lembar A4 (Grid 4x2 ID Cards) dengan Crop Marks & Barcode Verifikasi
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="sendEBadgeWhatsApp()" class="px-3.5 py-2 rounded-xl bg-surface-lowest/10 hover:bg-surface-lowest/20 text-on-primary font-label-md text-xs transition-colors flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]">chat</span>
+                  <span>Kirim E-Badge WA</span>
+                </button>
+                <button onclick="triggerBatchPrint()" class="px-4 py-2 rounded-xl bg-secondary text-on-secondary hover:bg-secondary/90 font-label-md text-xs font-bold transition-all shadow-md flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[18px]">print</span>
+                  <span>Cetak Lembar A4 Sekarang</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: STUDIO SETUP & PRINT SETTINGS (4 cols) -->
+          <div class="lg:col-span-4 flex flex-col gap-space-md">
+            <div class="p-space-lg rounded-2xl bg-surface-lowest shadow-sm flex flex-col gap-space-md border border-outline-variant/20">
+              <div class="flex items-center justify-between pb-3 border-b border-outline-variant/10">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+                    <span class="material-symbols-outlined text-[18px]">tune</span>
+                  </div>
+                  <h2 class="font-title-md text-sm text-on-surface font-bold">Studio Setup & Cetak</h2>
+                </div>
+                <span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-xs font-semibold">Preset V2.4</span>
+              </div>
+
+              <!-- Preset Selector -->
+              <div class="flex flex-col gap-1.5">
+                <label class="font-label-sm text-xs font-semibold text-on-surface uppercase tracking-wider">Template Preset Event</label>
+                <select id="presetSelect" onchange="changePreset()" class="w-full h-10 px-3 rounded-xl bg-surface-highest text-on-surface font-body-sm text-xs outline-none border border-outline-variant/20 cursor-pointer">
+                  <option value="b4" selected>TechConf Official Enterprise 2025 (Standard B4)</option>
+                  <option value="cr80">Minimalist Monolith VIP Badge (CR80 Plastic)</option>
+                  <option value="a4_grid">A4 Sheet Grid (8 Cards per Sheet)</option>
+                </select>
+              </div>
+
+              <!-- Media Specification Box -->
+              <div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col gap-2 border border-outline-variant/10">
+                <div class="font-label-sm text-xs font-semibold text-primary-container flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[17px] text-secondary">layers</span>
+                  <span>Spesifikasi Kertas & Laminasi</span>
+                </div>
+                <p class="font-body-sm text-xs text-on-surface" id="specDesc">
+                  Art Carton 310gsm + Doff Lamination • Ukuran Potong B4 (105 × 148 mm) • Lubang Tali Oval 14mm
+                </p>
+                <div class="flex items-center gap-3 pt-1 text-on-surface-variant font-label-sm text-[11px]">
+                  <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-secondary">check</span> Bleed 3mm</span>
+                  <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-secondary">check</span> Crop Marks On</span>
+                  <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-secondary">check</span> 300 DPI</span>
+                </div>
+              </div>
+
+              <!-- Dynamic Toggles -->
+              <div class="flex flex-col gap-2 pt-1 text-xs">
+                <span class="font-label-sm text-xs font-semibold text-on-surface uppercase tracking-wider mb-1">Komponen Elemen Kartu</span>
+
+                <label class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer border border-outline-variant/10">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary-container text-[18px]">qr_code</span>
+                    <span>Enkripsi QR Gate Masuk</span>
+                  </div>
+                  <input type="checkbox" checked class="accent-primary-container w-4 h-4 cursor-pointer">
+                </label>
+
+                <label class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer border border-outline-variant/10">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+                    <span>Stempel Hologram Keamanan</span>
+                  </div>
+                  <input type="checkbox" checked class="accent-primary-container w-4 h-4 cursor-pointer">
+                </label>
+
+                <label class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer border border-outline-variant/10">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px]">face</span>
+                    <span>Foto Profil Peserta / Kru</span>
+                  </div>
+                  <input type="checkbox" checked class="accent-primary-container w-4 h-4 cursor-pointer">
+                </label>
+              </div>
+
+              <button onclick="triggerBatchPrint()" class="w-full py-2.5 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-semibold text-xs transition-colors flex items-center justify-center gap-2 shadow-sm mt-2">
+                <span class="material-symbols-outlined text-[18px]">print</span>
+                <span>Mulai Cetak Studio (Dialog Print)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- HIDDEN PRINT AREA FOR WINDOW.PRINT() -->
+  <div id="printArea" class="hidden">
+    <!-- Cloned cards for printing will be placed here dynamically -->
+  </div>
+
+  <!-- SCRIPT INTEGRATION -->
+  <script>
+    const SCRIPT_URL = '<?= ScriptApp.getService().getUrl() ?>';
+
+    // Mock Sample Data
+    const cardData = [
+      {
+        id: 'TC-PAN-001',
+        name: 'Rian Pratama',
+        role: 'Project Director / Head of Ops',
+        category: 'panitia',
+        tier: 'CORE PANITIA',
+        access: 'ALL ACCESS • STAGE • VIP BACKSTAGE',
+        theme: 'primary',
+        gateId: '#001-DIR',
+        photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80',
+        nfc: true
+      },
+      {
+        id: 'TC-VIP-014',
+        name: 'Dr. Nadia Siregar',
+        role: 'Keynote Speaker (Google Cloud APAC)',
+        category: 'vip',
+        tier: 'VIP SPEAKER',
+        access: 'VIP LOUNGE • STAGE A • SPEAKER ROOM',
+        theme: 'secondary',
+        gateId: 'SPEAKER VIP-PASS',
+        photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&auto=format&fit=crop&q=80',
+        nfc: true
+      },
+      {
+        id: 'TC-VOL-089',
+        name: 'Sarah Amelia',
+        role: 'Volunteer - Divisi Acara & Gate',
+        category: 'volunteer',
+        tier: 'VOLUNTEER',
+        access: 'HALL A • REGISTRATION DESK • LOGISTICS',
+        theme: 'info',
+        gateId: 'SHIFT 01: PAGI',
+        photo: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&auto=format&fit=crop&q=80',
+        nfc: false
+      },
+      {
+        id: 'TC-DEL-412',
+        name: 'Budi Santoso',
+        role: 'Corporate Delegate - Cloud Asia Inc',
+        category: 'delegasi',
+        tier: 'DELEGASI',
+        access: 'PLENARY HALL • WORKSHOP 1-4 • EXPO',
+        theme: 'neutral',
+        gateId: 'Cloud Asia Inc',
+        photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&auto=format&fit=crop&q=80',
+        nfc: false
+      }
+    ];
+
+    let currentCategory = 'all';
+    let selectedCards = new Set(['TC-PAN-001', 'TC-VIP-014', 'TC-VOL-089', 'TC-DEL-412']);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCards();
+      setupSearch();
+    });
+
+    function setupSearch() {
+      const headerSearch = document.getElementById('headerSearchInput');
+      const searchBox = document.getElementById('searchInput');
+
+      if (headerSearch) {
+        headerSearch.addEventListener('input', (e) => {
+          if (searchBox) searchBox.value = e.target.value;
+          applyFilters();
+        });
+      }
+      if (searchBox) searchBox.addEventListener('input', applyFilters);
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-tab').forEach(b => {
+        b.classList.remove('bg-primary-container', 'text-on-primary');
+        b.classList.add('bg-surface-lowest', 'text-on-surface');
+      });
+
+      const active = document.getElementById('tabCat' + cat.charAt(0).toUpperCase() + cat.slice(1));
+      if (active) {
+        active.classList.add('bg-primary-container', 'text-on-primary');
+        active.classList.remove('bg-surface-lowest', 'text-on-surface');
+      }
+
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+      const gate = document.getElementById('gateAccessFilter')?.value || 'all';
+
+      renderCards(q, gate);
+    }
+
+    function renderCards(query = '', gateFilter = 'all') {
+      const grid = document.getElementById('idCardsGrid');
+
+      let filtered = cardData.filter(c => {
+        const matchCat = (currentCategory === 'all') || (c.category === currentCategory);
+        const matchQuery = !query || 
+          c.name.toLowerCase().includes(query) ||
+          c.id.toLowerCase().includes(query) ||
+          c.role.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-2 p-8 text-center text-on-surface-variant bg-surface-lowest rounded-2xl shadow-sm border border-outline-variant/20">
+            <span class="material-symbols-outlined text-4xl text-outline mb-2">badge</span>
+            <p class="font-bold">Tidak ada kartu yang sesuai dengan filter</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(card => {
+        const isChecked = selectedCards.has(card.id);
+        const isDarkCard = card.theme === 'primary';
+        const isEmerald = card.theme === 'secondary';
+
+        let headerBg = 'bg-primary-container text-on-primary';
+        let badgeBg = 'bg-primary-container text-on-primary';
+
+        if (isEmerald) {
+          headerBg = 'bg-secondary text-on-secondary';
+          badgeBg = 'bg-secondary text-on-secondary';
+        } else if (card.theme === 'info') {
+          headerBg = 'bg-primary-fixed text-on-primary-fixed';
+          badgeBg = 'bg-primary-fixed text-on-primary-fixed';
+        } else if (card.theme === 'neutral') {
+          headerBg = 'bg-surface-container-high text-on-surface';
+          badgeBg = 'bg-surface-container-high text-on-surface';
+        }
+
+        return `
+          <div class="p-space-md rounded-2xl bg-surface-lowest shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col items-center relative group border border-outline-variant/20">
+            <div class="w-full flex items-center justify-between mb-3 px-1">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSelectCard('${card.id}', this.checked)" class="w-4 h-4 rounded text-primary-container focus:ring-0 accent-primary-container cursor-pointer">
+                <span class="font-label-sm text-xs font-mono font-bold text-primary-container">${card.id}</span>
+              </label>
+              <div class="flex items-center gap-1">
+                <span class="px-2 py-0.5 rounded-full ${badgeBg} font-label-sm text-[11px] font-bold">${card.tier}</span>
+              </div>
+            </div>
+
+            <!-- Lanyard Slot -->
+            <div class="w-14 h-3.5 rounded-full bg-surface-dim shadow-inner mb-2 flex items-center justify-center">
+              <div class="w-10 h-1.5 rounded-full bg-on-surface-variant/30"></div>
+            </div>
+
+            <!-- Card Body Container -->
+            <div class="card-render w-full max-w-[280px] rounded-2xl overflow-hidden ${isDarkCard ? 'bg-primary-container text-on-primary' : 'bg-surface-lowest text-on-surface'} shadow-xl relative flex flex-col justify-between aspect-[1/1.42] border border-outline-variant/30">
+              <!-- Top Stripe -->
+              <div class="p-3.5 ${headerBg} flex items-center justify-between">
+                <div>
+                  <div class="font-label-sm text-xs tracking-widest uppercase font-bold text-white/90">TechConf ID 2025</div>
+                  <div class="text-[10px] tracking-wider opacity-80 uppercase">${card.tier} PASS</div>
+                </div>
+                <div class="w-7 h-7 rounded-lg bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
+                  <span class="material-symbols-outlined text-[18px]">hub</span>
+                </div>
+              </div>
+
+              <!-- Avatar & Details -->
+              <div class="px-4 py-2 flex flex-col items-center text-center">
+                <div class="relative mb-2">
+                  <div class="w-20 h-24 rounded-xl overflow-hidden shadow-md border-2 border-white/80 bg-surface-lowest">
+                    <img src="${card.photo}" class="w-full h-full object-cover">
+                  </div>
+                  ${card.nfc ? `
+                    <div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-surface-lowest shadow-md flex items-center justify-center text-primary-container text-[12px]" title="NFC Enkripsi">
+                      <span class="material-symbols-outlined text-[13px]">nfc</span>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <h3 class="font-headline-sm text-base font-bold tracking-tight truncate max-w-[220px]">${card.name}</h3>
+                <p class="text-[11px] font-semibold opacity-90 truncate max-w-[220px] mt-0.5">${card.role}</p>
+
+                <div class="mt-2 px-2.5 py-0.5 rounded-md ${isDarkCard ? 'bg-primary/80 text-tertiary-fixed' : 'bg-surface-container text-on-surface'} text-[9px] uppercase font-bold tracking-wider truncate max-w-[240px]">
+                  ${card.access}
+                </div>
+              </div>
+
+              <!-- Card Bottom with QR -->
+              <div class="p-2.5 ${isDarkCard ? 'bg-surface-lowest text-on-surface' : 'bg-surface-low text-on-surface'} flex items-center justify-between border-t border-outline-variant/10">
+                <div class="flex items-center gap-1.5">
+                  <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-tertiary-fixed to-secondary-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-primary-container text-[16px]">verified</span>
+                  </div>
+                  <div class="text-left">
+                    <div class="text-[8px] uppercase font-bold text-on-surface-variant">Gate Code</div>
+                    <div class="text-[9px] font-mono font-bold text-primary truncate max-w-[100px]">${card.gateId}</div>
+                  </div>
+                </div>
+                <div class="w-8 h-8 p-0.5 bg-surface-lowest rounded shadow-xs border border-surface-container flex items-center justify-center">
+                  <svg class="w-full h-full fill-current text-primary" viewBox="0 0 24 24">
+                    <path d="M2 2h6v6H2V2zm2 2v2h2V4H4zm6-2h4v2h-4V2zm6 0h6v6h-6V2zm2 2v2h2V4h-2zM2 10h2v4H2v-4zm4 0h2v2H6v-2zm4 0h2v4h-2v-4zm4 2h2v2h-2v-2zm4-2h4v2h-4v-2zm-8 4h2v2h-2v-2zm4 0h4v2h-4v-2zm-6 2h2v4h-2v-4zm-4-2H2v6h6v-6H4zm2 4H4v-2h2v2zm12-2h4v4h-4v-4z"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer Controls -->
+            <div class="w-full mt-3 pt-2 flex items-center justify-between text-xs text-on-surface-variant border-t border-outline-variant/10">
+              <span class="flex items-center gap-1 text-secondary font-medium">
+                <span class="material-symbols-outlined text-[14px]">check_circle</span> 300 DPI Siap Cetak
+              </span>
+              <button onclick="downloadSingleCardSvg('${card.id}')" class="p-1 rounded hover:bg-surface-highest transition-colors" title="Unduh File Card">
+                <span class="material-symbols-outlined text-[17px]">download</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleSelectCard(id, checked) {
+      if (checked) selectedCards.add(id);
+      else selectedCards.delete(id);
+      document.getElementById('selectedCountBadge').textContent = `${selectedCards.size} Kartu Terpilih`;
+    }
+
+    function changePreset() {
+      const preset = document.getElementById('presetSelect').value;
+      const desc = document.getElementById('specDesc');
+      const badge = document.getElementById('paperSpecBadge');
+
+      if (preset === 'cr80') {
+        desc.textContent = 'PVC Card CR80 (85.6 × 53.98 mm) • Ketebalan 0.76mm • Chip RFID 13.56 MHz Enkripsi';
+        badge.textContent = 'CR80 Plastic Badge (85.6 × 54 mm)';
+      } else if (preset === 'a4_grid') {
+        desc.textContent = 'Lembar A4 (210 × 297 mm) • Grid 4x2 Kartu • Bleed 3mm + Garis Potong Crop Marks';
+        badge.textContent = 'Lembar A4 Grid 8 Cards (210 × 297 mm)';
+      } else {
+        desc.textContent = 'Art Carton 310gsm + Doff Lamination • Ukuran Potong B4 (105 × 148 mm) • Lubang Tali Oval 14mm';
+        badge.textContent = 'Standard B4 Lanyard (105 × 148 mm)';
+      }
+    }
+
+    // Batch Print Execution
+    function triggerBatchPrint() {
+      const printBox = document.getElementById('printArea');
+      printBox.innerHTML = '';
+
+      const cardsToPrint = cardData.filter(c => selectedCards.has(c.id));
+      if (cardsToPrint.length === 0) {
+        alert('Pilih setidaknya 1 kartu untuk dicetak.');
+        return;
+      }
+
+      cardsToPrint.forEach(card => {
+        const div = document.createElement('div');
+        div.className = 'printable-card p-4 border border-dashed border-gray-400 flex flex-col items-center justify-center';
+        div.innerHTML = `
+          <div style="width: 105mm; height: 148mm; border: 1px solid #333; padding: 10px; font-family: sans-serif; display: flex; flex-direction: column; justify-content: space-between;">
+            <div style="background: #001b44; color: white; padding: 8px; text-align: center; border-radius: 6px;">
+              <h2 style="margin: 0; font-size: 16px;">TECHCONF INDONESIA 2025</h2>
+              <p style="margin: 2px 0 0 0; font-size: 10px; letter-spacing: 1px;">${card.tier}</p>
+            </div>
+            <div style="text-align: center; margin: 15px 0;">
+              <h1 style="margin: 0; font-size: 20px; font-weight: bold;">${card.name}</h1>
+              <p style="margin: 5px 0 0 0; font-size: 12px; color: #555;">${card.role}</p>
+              <div style="margin-top: 10px; padding: 4px; background: #eee; font-size: 10px; font-weight: bold;">
+                ${card.access}
+              </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #ccc; padding-top: 8px;">
+              <div>
+                <p style="margin: 0; font-size: 9px; color: #666;">ID TIKET / GATE:</p>
+                <p style="margin: 0; font-size: 11px; font-weight: bold;">${card.id} (${card.gateId})</p>
+              </div>
+              <div style="width: 45px; height: 45px; border: 1px solid #000; display: flex; align-items: center; justify-content: center; font-size: 10px;">
+                [QR]
+              </div>
+            </div>
+          </div>
+        `;
+        printBox.appendChild(div);
+      });
+
+      window.print();
+    }
+
+    function sendEBadgeWhatsApp() {
+      alert(`Menyiapkan pengiriman E-Badge WhatsApp ke ${selectedCards.size} peserta terpilih...`);
+    }
+
+    function downloadSingleCardSvg(id) {
+      alert(`Mengunduh file cetak vektor resolusi 300 DPI untuk ID: ${id}`);
+    }
+
+    function openNewBadgeModal() {
+      const name = prompt('Masukkan Nama Penerima Badge Baru:');
+      if (name && name.trim()) {
+        const newCard = {
+          id: 'TC-NEW-' + String(cardData.length + 1).padStart(3, '0'),
+          name: name.trim(),
+          role: 'Participant / Attendee',
+          category: 'delegasi',
+          tier: 'DELEGASI',
+          access: 'PLENARY HALL & EXPO',
+          theme: 'neutral',
+          gateId: 'GENERAL ACCESS',
+          photo: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300&auto=format&fit=crop&q=80',
+          nfc: false
+        };
+        cardData.unshift(newCard);
+        selectedCards.add(newCard.id);
+        renderCards();
+        alert(`ID Card untuk "${name}" berhasil dibuat dan siap dicetak!`);
+      }
+    }
+
+    async function fetchCardsData(showNotify = false) {
+      if (showNotify) alert('Data ID Card berhasil disinkronkan dengan data Registrasi & Panitia Google Sheet!');
+    }
+  </script>
+</body>
+</html>

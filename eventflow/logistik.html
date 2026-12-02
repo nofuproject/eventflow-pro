@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="web_dashboard" name="shell-type"/>
+  <title>Pusat Logistik & Inventaris Asset Hari-H — EventFlow Pro</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <style>
+    @layer base { 
+      html, body { margin: 0; padding: 0; } 
+      body { overscroll-behavior: none; } 
+      main > :first-child { margin-top: 0 !important; } 
+      main > :last-child { margin-bottom: 0 !important; } 
+    } 
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 9999px; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#fbf9f8",
+            "tertiary-fixed": "#ffdfa0",
+            "inverse-surface": "#303030",
+            "on-tertiary-container": "#a97e00",
+            "surface-container": "#efeded",
+            "secondary-container": "#99f2bd",
+            "inverse-on-surface": "#f2f0ef",
+            "on-secondary-fixed": "#002111",
+            "primary": "#00020a",
+            "on-secondary-container": "#0a7147",
+            "on-primary": "#ffffff",
+            "primary-container": "#001b44",
+            "on-surface": "#1b1c1c",
+            "surface-low": "#f5f3f3",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-primary-fixed-variant": "#314671",
+            "surface-tint": "#495e8a",
+            "on-surface-variant": "#44474f",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "error": "#ba1a1a",
+            "surface-highest": "#e4e2e2",
+            "outline-variant": "#c5c6d0",
+            "status-error": "#ba1a1a",
+            "surface-lowest": "#ffffff",
+            "surface-container-low": "#f5f3f2",
+            "secondary-fixed": "#9cf5c0",
+            "tertiary-fixed-dim": "#fbbc01",
+            "error-container": "#ffdad6",
+            "surface-bright": "#fbf9f8",
+            "surface-variant": "#e4e2e1",
+            "surface-container-highest": "#e4e2e1",
+            "outline": "#75777f",
+            "on-secondary-fixed-variant": "#005231",
+            "secondary-fixed-dim": "#80d8a5",
+            "on-primary-container": "#7084b3",
+            "inverse-primary": "#b1c6f9",
+            "surface-dim": "#dbdad9",
+            "primary-fixed": "#d8e2ff",
+            "tertiary-container": "#271b00",
+            "surface-container-high": "#e9e8e7",
+            "primary-fixed-dim": "#b1c6f9",
+            "on-tertiary-fixed": "#261a00",
+            "surface-container-lowest": "#ffffff",
+            "tertiary": "#040200",
+            "background": "#fbf9f8",
+            "on-error": "#ffffff",
+            "on-background": "#1b1c1b",
+            "on-primary-fixed": "#001a42",
+            "secondary": "#006d43",
+            "on-secondary": "#ffffff"
+          },
+          fontFamily: {
+            "headline-md": ["Manrope"],
+            "title-md": ["Manrope"],
+            "body-sm": ["Inter"],
+            "display-lg": ["Manrope"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-sm": ["Manrope"],
+            "headline-lg": ["Manrope"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased flex min-h-screen">
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-r border-surface-container">
+    <div>
+      <div class="h-16 flex items-center px-6 gap-3 border-b border-surface-container">
+        <div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-bold text-sm">
+          EF
+        </div>
+        <div>
+          <span class="font-headline-sm font-bold text-on-surface text-base block leading-tight">EventFlow Pro</span>
+          <span class="text-[11px] text-on-surface-variant font-medium">Enterprise Management</span>
+        </div>
+      </div>
+
+      <nav class="p-3 space-y-1">
+        <a href="?page=buat-event" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">calendar_add_on</span>
+          <span>Buat Event</span>
+        </a>
+        <a href="?page=panitia" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">groups</span>
+          <span>Panitia & Kru</span>
+        </a>
+        <a href="?page=rundown" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">schedule</span>
+          <span>Live Rundown</span>
+        </a>
+        <a href="?page=checkin" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+          <span>Check-in Hari-H</span>
+        </a>
+        <a href="?page=tiket" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">confirmation_number</span>
+          <span>Tiket Peserta</span>
+        </a>
+        <a href="?page=keuangan" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">payments</span>
+          <span>Keuangan Event</span>
+        </a>
+        <a href="?page=vendor-sponsor" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">storefront</span>
+          <span>Vendor & Sponsor</span>
+        </a>
+        <a href="?page=expo-map" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">map</span>
+          <span>Denah Booth Expo</span>
+        </a>
+        <a href="?page=broadcast" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">chat</span>
+          <span>Broadcast WA</span>
+        </a>
+        <a href="?page=id-card" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">badge</span>
+          <span>ID Card Generator</span>
+        </a>
+        <a href="?page=galeri" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">photo_library</span>
+          <span>Wall of Fame</span>
+        </a>
+        <a href="?page=logistik" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary-container text-on-primary font-semibold text-sm shadow-sm">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+          <span>Logistik & Aset</span>
+        </a>
+        <a href="?page=feedback" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">rate_review</span>
+          <span>Feedback & NPS</span>
+        </a>
+        <a href="?page=lpj" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">description</span>
+          <span>Laporan LPJ</span>
+        </a>
+        <a href="?page=settings" class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-sm font-medium">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+          <span>Pengaturan</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- User Profile Footer -->
+    <div class="p-4 border-t border-surface-container flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-xs">
+          LO
+        </div>
+        <div>
+          <span class="font-title-md font-semibold text-xs text-on-surface block leading-none">Head of Logistics</span>
+          <span class="text-[10px] text-on-surface-variant">Divisi Perlengkapan</span>
+        </div>
+      </div>
+      <a href="?page=settings" class="text-on-surface-variant hover:text-on-surface p-1">
+        <span class="material-symbols-outlined text-[18px]">logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN VIEWPORT -->
+  <main class="ml-64 flex-1 flex flex-col min-w-0 bg-surface">
+
+    <!-- TOP HEADER -->
+    <header class="h-16 bg-surface-lowest px-6 border-b border-surface-container flex items-center justify-between sticky top-0 z-40">
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 text-xs uppercase tracking-wider text-outline font-semibold">
+          <span>Hari-H Ops</span>
+          <span>/</span>
+          <span class="text-primary">Logistik & Aset</span>
+        </div>
+        <span class="px-2.5 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container text-xs font-semibold flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+          Live Monitoring Aktif
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="openModalAddAsset()" class="px-4 py-2 rounded-xl bg-primary-container text-on-primary font-semibold text-xs flex items-center gap-1.5 shadow-sm hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[16px]">add_box</span>
+          <span>+ Tambah / Check-out Aset</span>
+        </button>
+        <button onclick="triggerBarcodeScan()" class="px-3.5 py-2 rounded-xl bg-surface-container hover:bg-surface-highest text-on-surface text-xs font-semibold flex items-center gap-1.5 transition-colors">
+          <span class="material-symbols-outlined text-[16px]">barcode_scanner</span>
+          <span>Pindai Barcode / RFID</span>
+        </button>
+        <button onclick="exportBAST()" class="p-2 rounded-xl bg-surface-container hover:bg-surface-highest text-on-surface-variant hover:text-on-surface transition-colors" title="Ekspor Berita Acara (BAST) PDF">
+          <span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENT WRAPPER -->
+    <div class="p-6 space-y-6 max-w-[1720px] mx-auto w-full">
+
+      <!-- 1. TELEMETRY STATUS BAR -->
+      <div class="bg-surface-lowest rounded-2xl p-5 shadow-sm border border-surface-container flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <h1 class="font-headline-sm font-bold text-on-surface text-xl">Pusat Logistik & Inventaris Asset Hari-H</h1>
+            <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-xs font-semibold text-on-surface">Depot Hall B Room 104</span>
+          </div>
+          <p class="text-xs text-on-surface-variant mt-1">
+            Tracking barcode/RFID real-time seluruh sound system, videowall, HT komunikasi, kursi, dan peralatan panggung utama.
+          </p>
+        </div>
+
+        <!-- Real-time telemetry indicators -->
+        <div class="flex items-center gap-4 text-xs font-medium text-on-surface-variant flex-wrap">
+          <div class="flex items-center gap-1.5 text-on-surface">
+            <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            <span id="statTotalItems" class="font-bold">438 Total Item Terdaftar</span>
+          </div>
+          <span class="text-outline-variant">•</span>
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-primary">sensors</span>
+            <span>Laser RFID Active</span>
+          </div>
+          <span class="text-outline-variant">•</span>
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-amber-500">battery_charging_full</span>
+            <span>HT Dock 96% Charged</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. TELEMETRY METRIC CARDS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <!-- Card 1 -->
+        <div class="bg-surface-lowest rounded-2xl p-5 shadow-sm border border-surface-container flex flex-col justify-between">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-on-surface-variant font-bold">Total Valuasi Perlengkapan</span>
+              <div class="font-headline-md font-bold text-on-surface text-2xl mt-1">Rp 1,485 M</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary-container">
+              <span class="material-symbols-outlined text-[20px]">shield_with_heart</span>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 flex items-center justify-between border-t border-surface-container text-xs">
+            <span class="text-secondary font-medium flex items-center gap-1">
+              <span class="material-symbols-outlined text-[14px]">verified</span>
+              Polis Zurich / ACA All-Risk
+            </span>
+            <span class="text-on-surface-variant">Klaim: Rp 0</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-surface-lowest rounded-2xl p-5 shadow-sm border border-surface-container flex flex-col justify-between">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-on-surface-variant font-bold">Asset Terdistribusi (In-Use)</span>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="metricInUse" class="font-headline-md font-bold text-on-surface text-2xl">342</span>
+                <span class="text-xs text-on-surface-variant font-medium">/ 438 Item (78%)</span>
+              </div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-secondary-container/40 flex items-center justify-center text-secondary">
+              <span class="material-symbols-outlined text-[20px]">podium</span>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 flex items-center justify-between border-t border-surface-container text-xs">
+            <span class="text-on-surface-variant">Panggung Utama & Workshop</span>
+            <span class="text-secondary font-bold">Deploy 78%</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-surface-lowest rounded-2xl p-5 shadow-sm border border-surface-container flex flex-col justify-between">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-on-surface-variant font-bold">Asset Siap di Gudang (Standby)</span>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="metricStandby" class="font-headline-md font-bold text-on-surface text-2xl">84</span>
+                <span class="text-xs text-on-surface-variant font-medium">Unit Standby</span>
+              </div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-on-surface">
+              <span class="material-symbols-outlined text-[20px]">inventory</span>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 flex items-center justify-between border-t border-surface-container text-xs">
+            <span class="text-on-surface-variant">Cadangan FoH, Mic & Jack</span>
+            <span class="text-primary font-bold">19% Hot-Reserve</span>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-surface-lowest rounded-2xl p-5 shadow-sm border border-surface-container flex flex-col justify-between">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-error font-bold">Perhatian & Tertunda</span>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="metricAlert" class="font-headline-md font-bold text-error text-2xl">12</span>
+                <span class="text-xs text-error font-medium">Perlu Tindakan Segera</span>
+              </div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-error-container/40 flex items-center justify-center text-error">
+              <span class="material-symbols-outlined text-[20px]">warning</span>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 flex items-center justify-between border-t border-surface-container text-xs">
+            <span class="text-error truncate">4 HT Low-batt • 2 Kabel Roll</span>
+            <span class="text-error font-bold px-1.5 py-0.5 rounded bg-error-container/40">3% Risk</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. QUICK BARCODE SCANNER HUD -->
+      <div class="bg-surface-lowest rounded-2xl p-4 shadow-sm border border-surface-container flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3 w-full md:w-auto">
+          <div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-on-surface block">Pindai Cepat Barcode / Serial Number</span>
+            <span class="text-[11px] text-on-surface-variant">Ketik kode atau arahkan scanner USB/Bluetooth RFID</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 w-full md:w-auto">
+          <div class="relative flex-1 md:w-80">
+            <input type="text" id="barcodeInput" placeholder="Contoh: AST-AUD-104 atau scan RFID..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-surface-container-low border border-surface-container text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary font-mono uppercase" onkeydown="if(event.key==='Enter') executeBarcodeScan()"/>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-2.5 top-2.5">barcode</span>
+          </div>
+          <button onclick="executeBarcodeScan()" class="px-4 py-2 rounded-xl bg-primary-container text-on-primary text-xs font-semibold hover:opacity-90 shadow-sm transition-opacity shrink-0">
+            Cari / Verifikasi
+          </button>
+        </div>
+
+        <div id="scanStatusBadge" class="px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant flex items-center gap-1.5 shrink-0">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>
+          <span>Siap memindai barcode / laser RFID...</span>
+        </div>
+      </div>
+
+      <!-- 4. ASSETS TABLE & FILTERS -->
+      <div class="bg-surface-lowest rounded-2xl shadow-sm border border-surface-container overflow-hidden">
+        
+        <!-- Category Filter Tabs -->
+        <div class="p-4 border-b border-surface-container flex items-center gap-2 overflow-x-auto">
+          <button onclick="filterCategory('all')" id="tabCatAll" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-primary-container text-on-primary shadow-sm shrink-0">
+            Semua Asset (<span id="countAll">6</span>)
+          </button>
+          <button onclick="filterCategory('Sound & Audio')" id="tabCatSound" class="px-3.5 py-1.5 rounded-xl text-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container shrink-0 transition-colors">
+            Sound & Audio System (<span id="countSound">2</span>)
+          </button>
+          <button onclick="filterCategory('Lighting & Stage')" id="tabCatLighting" class="px-3.5 py-1.5 rounded-xl text-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container shrink-0 transition-colors">
+            Lighting & Visual (<span id="countLighting">2</span>)
+          </button>
+          <button onclick="filterCategory('Rigging & Panggung')" id="tabCatRigging" class="px-3.5 py-1.5 rounded-xl text-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container shrink-0 transition-colors">
+            Rigging & Panggung (<span id="countRigging">1</span>)
+          </button>
+          <button onclick="filterCategory('Komunikasi & HT')" id="tabCatHT" class="px-3.5 py-1.5 rounded-xl text-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container shrink-0 transition-colors">
+            Komunikasi & HT (<span id="countHT">1</span>)
+          </button>
+        </div>
+
+        <!-- Search & Status Row -->
+        <div class="p-4 bg-surface-container-low border-b border-surface-container flex flex-wrap items-center justify-between gap-3">
+          <div class="relative flex-1 min-w-[240px]">
+            <input type="text" id="searchTableInput" onkeyup="handleTableSearch()" placeholder="Cari nama aset, kode, atau serial number..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-surface-lowest border border-surface-container text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"/>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-2.5 top-2.5">search</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-on-surface-variant font-medium">Status:</span>
+            <select id="statusFilterSelect" onchange="handleStatusFilter()" class="p-2 rounded-xl border border-surface-container bg-surface-lowest text-xs text-on-surface focus:outline-none">
+              <option value="all">Semua Status</option>
+              <option value="Digunakan">Sedang Dipakai (In-Use)</option>
+              <option value="Tersedia">Disimpan / Standby</option>
+              <option value="Perhatian">Perlu Perhatian / Rusak</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Table View -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-surface-container-high/50 text-[11px] text-on-surface-variant uppercase font-semibold border-b border-surface-container">
+              <tr>
+                <th class="p-3.5 pl-6">Kode & RFID</th>
+                <th class="p-3.5">Nama Barang & Spesifikasi</th>
+                <th class="p-3.5">Kategori / Vendor</th>
+                <th class="p-3.5">Status</th>
+                <th class="p-3.5">Lokasi Rak Saat Ini</th>
+                <th class="p-3.5">Penanggung Jawab</th>
+                <th class="p-3.5 pr-6 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="assetTableBody" class="divide-y divide-surface-container">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table Footer -->
+        <div class="p-4 border-t border-surface-container flex items-center justify-between text-xs text-on-surface-variant">
+          <span id="tableShowingCount">Menampilkan 6 aset</span>
+          <div class="flex items-center gap-1">
+            <button class="px-2.5 py-1 rounded bg-surface-container hover:bg-surface-highest">Prev</button>
+            <button class="px-2.5 py-1 rounded bg-primary-container text-on-primary font-bold">1</button>
+            <button class="px-2.5 py-1 rounded bg-surface-container hover:bg-surface-highest">Next</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- MODAL: PEMINDAHAN LOKASI RAK PENYIMPANAN ASET -->
+  <div id="modalRelocation" class="fixed inset-0 bg-primary/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-surface-lowest w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden my-auto flex flex-col">
+      <div class="p-5 bg-surface-container-low flex items-start justify-between border-b border-surface-container">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]">sync_alt</span>
+          </div>
+          <div>
+            <span class="text-xs uppercase tracking-wider text-secondary font-bold">Fast Relocation Log</span>
+            <h2 class="font-headline-sm font-bold text-on-surface text-base">Pindahkan Lokasi Rak Penyimpanan</h2>
+          </div>
+        </div>
+        <button onclick="closeModalRelocation()" class="w-8 h-8 rounded-full bg-surface-highest hover:bg-surface-dim text-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="p-3.5 rounded-xl bg-surface-container-low">
+          <div class="flex items-center gap-2 mb-1">
+            <span id="relocAssetCode" class="font-mono text-xs font-bold text-primary-container px-2 py-0.5 rounded bg-primary-fixed/40">#AST-AUD-104</span>
+            <span id="relocRfid" class="font-mono text-[10px] text-on-surface-variant bg-surface-highest px-2 py-0.5 rounded">RFID: 1102K-92</span>
+          </div>
+          <h3 id="relocAssetName" class="text-xs font-bold text-on-surface">d&b Audiotechnik M4 Stage Monitor</h3>
+          <p id="relocCurrentLoc" class="text-[11px] text-on-surface-variant mt-1 flex items-center gap-1">
+            <span class="material-symbols-outlined text-[14px] text-error">location_on</span>
+            <span>Lokasi Saat Ini: <strong>Gudang Utama - Hall B Rak 03</strong></span>
+          </p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-on-surface uppercase mb-1.5">Pilih Titik Lokasi Baru</label>
+          <select id="selectNewLocation" class="w-full p-2.5 rounded-xl border border-surface-container bg-surface-container-low text-xs text-on-surface font-medium focus:ring-2 focus:ring-primary focus:outline-none">
+            <option value="Gudang Utama - Hall B Rak 01 (Audio FoH)">Gudang Utama - Hall B Rak 01 (Audio FoH)</option>
+            <option value="Gudang Utama - Hall B Rak 02 (Lighting & Truss)">Gudang Utama - Hall B Rak 02 (Lighting & Truss)</option>
+            <option value="Gudang Utama - Hall B Rak 03 (Stage Monitors)">Gudang Utama - Hall B Rak 03 (Stage Monitors)</option>
+            <option value="Gudang Utama - Hall B Rak 04 (Kabel & Power Distro)">Gudang Utama - Hall B Rak 04 (Kabel & Power Distro)</option>
+            <option value="Stage Plenary - FoH Sound Console Desk">Stage Plenary - FoH Sound Console Desk</option>
+            <option value="Stage Plenary - Left Rigging Truss 40x40">Stage Plenary - Left Rigging Truss 40x40</option>
+            <option value="Stage B Workshop Pods">Stage B Workshop Pods</option>
+            <option value="VIP Backstage Storage Room">VIP Backstage Storage Room</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Dipindahkan Oleh (PIC)</label>
+            <input type="text" id="relocPicInput" value="Hendra Kusuma" class="w-full p-2.5 rounded-xl border border-surface-container bg-surface-container-low text-xs text-on-surface"/>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Status Penempatan</label>
+            <select id="relocStatusSelect" class="w-full p-2.5 rounded-xl border border-surface-container bg-surface-container-low text-xs text-on-surface">
+              <option value="Tersedia">Disimpan / Standby</option>
+              <option value="Digunakan">Digunakan di Panggung</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-surface-container">
+          <button type="button" onclick="closeModalRelocation()" class="px-4 py-2 rounded-xl bg-surface-container hover:bg-surface-highest text-xs font-semibold text-on-surface">
+            Batal
+          </button>
+          <button type="button" onclick="confirmRelocation()" class="px-5 py-2 rounded-xl bg-primary-container text-on-primary text-xs font-semibold hover:opacity-95 shadow-sm">
+            Konfirmasi Relokasi
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TAMBAH / CHECK-OUT ASET BARU -->
+  <div id="modalAddAsset" class="fixed inset-0 bg-primary/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-surface-lowest w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden my-auto flex flex-col">
+      <div class="p-5 bg-surface-container-low flex items-center justify-between border-b border-surface-container">
+        <div>
+          <span class="text-xs uppercase tracking-wider text-primary font-bold">Inventaris Masuk</span>
+          <h2 class="font-headline-sm font-bold text-on-surface text-base">Tambah / Check-out Aset Perlengkapan</h2>
+        </div>
+        <button onclick="closeModalAddAsset()" class="w-8 h-8 rounded-full bg-surface-highest hover:bg-surface-dim text-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <form onsubmit="handleAddAssetSubmit(event)" class="p-6 space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-on-surface mb-1">Nama Aset / Peralatan</label>
+          <input type="text" id="newAssetName" required placeholder="Contoh: Shure Axient Wireless Beta58" class="w-full p-2.5 rounded-xl border border-surface-container bg-surface-container-low text-xs text-on-surface"/>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Kategori</label>
+            <select id="newAssetCat" class="w-full p-2.5 rounded-xl border border-surface-container bg-surface-container-low text-xs text-on-surface">
+              <option value="Sound & Audio">Sound & Audio</option>
+              <option value="Lighting & Stage">Lighting & Stage</option>
+              <option value="Rigging & Panggung">Rigging & Panggung</option>
+              <option value="Komunikasi & HT">Komunikasi & HT</option>
+              <option value="IT & Jaringan">IT & Jaringan</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Jumlah Unit</label>
+            <input type="number" id="newAssetQty" value="1" min="1" class="w-full p-2.5 rounded-xl border border-surface-container bg-surface-container-low text-xs text-on-surface"/>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">Lokasi Rak / Penyimpanan</label>
+            <input type="text" id="newAssetLoc" value="Gudang Utama - Hall B Rak 01" class="w-full p-2.5 rounded-xl border border-surface-container bg-surface-container-low text-xs text-on-surface"/>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-on-surface mb-1">PIC Penanggung Jawab</label>
+            <input type="text" id="newAssetPic" value="Hendra Kusuma" class="w-full p-2.5 rounded-xl border border-surface-container bg-surface-container-low text-xs text-on-surface"/>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-on-surface mb-1">Catatan Tambahan (Kondisi / BAST)</label>
+          <textarea id="newAssetNotes" rows="2" placeholder="Kondisi baru, kabel lengkap dalam hardcase..." class="w-full p-2.5 rounded-xl border border-surface-container bg-surface-container-low text-xs text-on-surface"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-surface-container">
+          <button type="button" onclick="closeModalAddAsset()" class="px-4 py-2 rounded-xl bg-surface-container hover:bg-surface-highest text-xs font-semibold text-on-surface">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-primary-container text-on-primary text-xs font-semibold hover:opacity-95 shadow-sm">
+            Simpan Aset Baru
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 bg-primary-container text-on-primary px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 transform translate-y-24 transition-transform duration-300 z-50">
+    <span class="material-symbols-outlined text-secondary" id="toastIcon">check_circle</span>
+    <span class="text-xs font-medium" id="toastMessage">Aset berhasil diperbarui!</span>
+  </div>
+
+  <script>
+    const SCRIPT_URL = '<?= ScriptApp.getService().getUrl() ?>';
+
+    // State data
+    let currentCategoryFilter = 'all';
+    let currentStatusFilter = 'all';
+    let selectedAssetIdForReloc = null;
+
+    let assetsData = [
+      {
+        id: 'AST-AUD-104',
+        rfid: '1102K-92',
+        name: 'd&b Audiotechnik M4 Stage Monitor',
+        desc: 'Wedge Speaker 15-inch Coaxial High-End',
+        category: 'Sound & Audio',
+        vendor: 'PT Melodia Rental',
+        status: 'Tersedia',
+        location: 'Gudang Utama - Hall B Rak 03',
+        pic: 'Staf Gudang B',
+        picRole: 'Depot Standby',
+        qty: 4
+      },
+      {
+        id: 'AST-VIS-089',
+        rfid: '7721P-14',
+        name: 'Roland V-160HD Hybrid Switcher',
+        desc: 'Streaming Engine + PTZ Controller 8x SDI',
+        category: 'Lighting & Stage',
+        vendor: 'StageCraft Rental',
+        status: 'Digunakan',
+        location: 'Stage B Workshop Lab Pod 2',
+        pic: 'Aris Munandar',
+        picRole: 'Tech Stage B • 07:00 WIB',
+        qty: 1
+      },
+      {
+        id: 'AST-LGT-210',
+        rfid: '4491X-01',
+        name: 'Robe Robin Point Beam Moving Head 280W',
+        desc: 'Moving Head Stage Lighting Fixture DMX',
+        category: 'Lighting & Stage',
+        vendor: 'Nexus Lighting Ind',
+        status: 'Digunakan',
+        location: 'Stage Plenary - Left Rigging Truss 40x40',
+        pic: 'Denny Setiawan',
+        picRole: 'Master LD Stage 1',
+        qty: 12
+      },
+      {
+        id: 'AST-MIC-042',
+        rfid: '3318Q-88',
+        name: 'Shure Axient Digital AD4Q Quad Receiver',
+        desc: '4-Channel Wireless Mic System + Handhelds',
+        category: 'Sound & Audio',
+        vendor: 'PT Melodia Rental',
+        status: 'Digunakan',
+        location: 'Stage Plenary - FoH Sound Console Desk',
+        pic: 'Rudi Hartono',
+        picRole: 'Lead Sound Engineer',
+        qty: 2
+      },
+      {
+        id: 'AST-COM-015',
+        rfid: '9902M-04',
+        name: 'Motorola CP1660 UHF Walkie Talkie Pack',
+        desc: 'Set 6 Unit HT + Charging Base + Headsets',
+        category: 'Komunikasi & HT',
+        vendor: 'Aset Internal EventFlow',
+        status: 'Perhatian',
+        location: 'Posko Medis & Keamanan North Gate',
+        pic: 'Bambang Irawan',
+        picRole: 'Security Coordinator',
+        qty: 6
+      },
+      {
+        id: 'AST-RIG-008',
+        rfid: '5561T-29',
+        name: 'Heavy Duty Box Truss 40x40cm Black 3m',
+        desc: 'Aluminum Modular Truss Structural Beam',
+        category: 'Rigging & Panggung',
+        vendor: 'PT Kreasi Visual',
+        status: 'Digunakan',
+        location: 'Panggung Utama Keynote Stage',
+        pic: 'Hendra Kusuma',
+        picRole: 'Rigging Lead',
+        qty: 24
+      }
+    ];
+
+    function renderAssetsTable() {
+      const tbody = document.getElementById('assetTableBody');
+      tbody.innerHTML = '';
+
+      const query = (document.getElementById('searchTableInput')?.value || '').toLowerCase();
+
+      const filtered = assetsData.filter(item => {
+        const matchCat = (currentCategoryFilter === 'all') || (item.category === currentCategoryFilter);
+        const matchStat = (currentStatusFilter === 'all') || (item.status === currentStatusFilter);
+        const matchSearch = item.name.toLowerCase().includes(query) ||
+                            item.id.toLowerCase().includes(query) ||
+                            item.location.toLowerCase().includes(query) ||
+                            item.pic.toLowerCase().includes(query);
+        return matchCat && matchStat && matchSearch;
+      });
+
+      document.getElementById('tableShowingCount').textContent = `Menampilkan ${filtered.length} dari ${assetsData.length} aset`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="p-8 text-center text-on-surface-variant">
+              <span class="material-symbols-outlined text-[32px] text-outline mb-1 block">inventory_2</span>
+              Tidak ada aset yang cocok dengan filter atau pencarian Anda.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      filtered.forEach(item => {
+        let statusBadge = '';
+        if (item.status === 'Digunakan') {
+          statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-secondary-container/40 text-on-secondary-container flex items-center gap-1 w-fit"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>SEDANG DIPAKAI</span>`;
+        } else if (item.status === 'Tersedia') {
+          statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-surface-container-high text-on-surface-variant flex items-center gap-1 w-fit"><span class="w-1.5 h-1.5 rounded-full bg-outline"></span>DISIMPAN / STANDBY</span>`;
+        } else {
+          statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-error-container text-on-error-container flex items-center gap-1 w-fit"><span class="w-1.5 h-1.5 rounded-full bg-error"></span>PERLU PERHATIAN</span>`;
+        }
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-surface-container-low/50 transition-colors';
+        tr.innerHTML = `
+          <td class="p-3.5 pl-6 align-top">
+            <span class="font-mono font-bold text-on-surface block">${item.id}</span>
+            <span class="text-[10px] text-on-surface-variant flex items-center gap-0.5 mt-0.5 font-mono">
+              <span class="material-symbols-outlined text-[12px]">qr_code</span> RFID: ${item.rfid}
+            </span>
+          </td>
+          <td class="p-3.5 align-top">
+            <span class="font-semibold text-on-surface block leading-tight">${item.name}</span>
+            <span class="text-[11px] text-on-surface-variant mt-0.5 block">${item.desc}</span>
+          </td>
+          <td class="p-3.5 align-top">
+            <span class="font-medium text-on-surface block">${item.category}</span>
+            <span class="text-[11px] text-on-surface-variant">${item.vendor}</span>
+          </td>
+          <td class="p-3.5 align-top">
+            ${statusBadge}
+          </td>
+          <td class="p-3.5 align-top">
+            <div class="flex items-center gap-1 font-medium text-on-surface">
+              <span class="material-symbols-outlined text-[15px] text-secondary">location_on</span>
+              <span>${item.location}</span>
+            </div>
+            <span class="text-[10px] text-on-surface-variant block mt-0.5">${item.qty} Unit Terdaftar</span>
+          </td>
+          <td class="p-3.5 align-top">
+            <span class="font-medium text-on-surface block">${item.pic}</span>
+            <span class="text-[10px] text-on-surface-variant">${item.picRole}</span>
+          </td>
+          <td class="p-3.5 pr-6 align-top text-right whitespace-nowrap">
+            <div class="inline-flex items-center gap-1">
+              <button onclick="openModalRelocation('${item.id}')" class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-highest text-on-surface text-[11px] font-semibold transition-colors flex items-center gap-1">
+                <span class="material-symbols-outlined text-[14px]">sync_alt</span>
+                <span>Relokasi</span>
+              </button>
+              <button onclick="toggleDeploy('${item.id}')" class="px-2.5 py-1 rounded-lg ${item.status === 'Digunakan' ? 'bg-surface-container-high text-on-surface' : 'bg-primary-container text-on-primary'} text-[11px] font-semibold transition-colors">
+                ${item.status === 'Digunakan' ? 'Kembalikan' : 'Deploy'}
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filterCategory(cat) {
+      currentCategoryFilter = cat;
+      const tabs = ['All', 'Sound', 'Lighting', 'Rigging', 'HT'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tabCat${t}`);
+        if (btn) {
+          btn.className = 'px-3.5 py-1.5 rounded-xl text-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container shrink-0 transition-colors';
+        }
+      });
+      if (cat === 'all') document.getElementById('tabCatAll').className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-primary-container text-on-primary shadow-sm shrink-0';
+      if (cat === 'Sound & Audio') document.getElementById('tabCatSound').className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-primary-container text-on-primary shadow-sm shrink-0';
+      if (cat === 'Lighting & Stage') document.getElementById('tabCatLighting').className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-primary-container text-on-primary shadow-sm shrink-0';
+      if (cat === 'Rigging & Panggung') document.getElementById('tabCatRigging').className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-primary-container text-on-primary shadow-sm shrink-0';
+      if (cat === 'Komunikasi & HT') document.getElementById('tabCatHT').className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-primary-container text-on-primary shadow-sm shrink-0';
+      renderAssetsTable();
+    }
+
+    function handleTableSearch() {
+      renderAssetsTable();
+    }
+
+    function handleStatusFilter() {
+      currentStatusFilter = document.getElementById('statusFilterSelect').value;
+      renderAssetsTable();
+    }
+
+    function toggleDeploy(id) {
+      const item = assetsData.find(a => a.id === id);
+      if (item) {
+        if (item.status === 'Digunakan') {
+          item.status = 'Tersedia';
+          item.location = 'Gudang Utama - Hall B Rak 01';
+          item.picRole = 'Depot Standby';
+          showToast(`${item.name} berhasil dikembalikan ke Gudang Utama.`);
+        } else {
+          item.status = 'Digunakan';
+          item.location = 'Stage Plenary FoH Desk';
+          item.picRole = 'Live Operation';
+          showToast(`${item.name} dideploy ke Stage Plenary.`);
+        }
+        renderAssetsTable();
+      }
+    }
+
+    // Barcode Scanner Handlers
+    function executeBarcodeScan() {
+      const input = document.getElementById('barcodeInput');
+      const val = (input.value || '').trim().toUpperCase();
+      const badge = document.getElementById('scanStatusBadge');
+
+      if (!val) {
+        showToast('Masukkan kode aset atau scan RFID.');
+        return;
+      }
+
+      const match = assetsData.find(a => a.id.toUpperCase() === val || a.rfid.toUpperCase() === val || a.id.toUpperCase().includes(val));
+      if (match) {
+        badge.innerHTML = `<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span> Terverifikasi: ${match.id} (${match.name})`;
+        badge.className = 'px-3 py-1.5 rounded-full text-xs font-semibold bg-secondary-container text-on-secondary-container flex items-center gap-1.5 shrink-0';
+        openModalRelocation(match.id);
+        input.value = '';
+      } else {
+        badge.innerHTML = `<span class="material-symbols-outlined text-[16px] text-error">error</span> Kode ${val} tidak ditemukan!`;
+        badge.className = 'px-3 py-1.5 rounded-full text-xs font-semibold bg-error-container text-on-error-container flex items-center gap-1.5 shrink-0';
+      }
+
+      setTimeout(() => {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-secondary"></span> Siap memindai barcode / laser RFID...`;
+        badge.className = 'px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant flex items-center gap-1.5 shrink-0';
+      }, 3500);
+    }
+
+    function triggerBarcodeScan() {
+      document.getElementById('barcodeInput').focus();
+      showToast('Arahkan scanner atau ketikkan kode aset pada kolom input.');
+    }
+
+    // Modals
+    function openModalRelocation(id) {
+      selectedAssetIdForReloc = id;
+      const item = assetsData.find(a => a.id === id);
+      if (item) {
+        document.getElementById('relocAssetCode').textContent = item.id;
+        document.getElementById('relocRfid').textContent = `RFID: ${item.rfid}`;
+        document.getElementById('relocAssetName').textContent = item.name;
+        document.getElementById('relocCurrentLoc').innerHTML = `<span class="material-symbols-outlined text-[14px] text-error">location_on</span> Lokasi Saat Ini: <strong>${item.location}</strong>`;
+        document.getElementById('selectNewLocation').value = item.location;
+        document.getElementById('modalRelocation').classList.remove('hidden');
+      }
+    }
+
+    function closeModalRelocation() {
+      document.getElementById('modalRelocation').classList.add('hidden');
+    }
+
+    function confirmRelocation() {
+      const item = assetsData.find(a => a.id === selectedAssetIdForReloc);
+      if (item) {
+        const newLoc = document.getElementById('selectNewLocation').value;
+        const pic = document.getElementById('relocPicInput').value;
+        const newStat = document.getElementById('relocStatusSelect').value;
+
+        item.location = newLoc;
+        item.pic = pic;
+        item.status = newStat;
+        renderAssetsTable();
+        showToast(`Lokasi ${item.name} berhasil diperbarui ke: ${newLoc}`);
+      }
+      closeModalRelocation();
+    }
+
+    function openModalAddAsset() {
+      document.getElementById('modalAddAsset').classList.remove('hidden');
+    }
+
+    function closeModalAddAsset() {
+      document.getElementById('modalAddAsset').classList.add('hidden');
+    }
+
+    function handleAddAssetSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('newAssetName').value;
+      const cat = document.getElementById('newAssetCat').value;
+      const qty = parseInt(document.getElementById('newAssetQty').value) || 1;
+      const loc = document.getElementById('newAssetLoc').value;
+      const pic = document.getElementById('newAssetPic').value;
+      const notes = document.getElementById('newAssetNotes').value;
+
+      const newId = `AST-${cat.substring(0,3).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`;
+      const newRfid = `${Math.floor(1000 + Math.random() * 9000)}X-${Math.floor(10 + Math.random() * 90)}`;
+
+      const newAsset = {
+        id: newId,
+        rfid: newRfid,
+        name: name,
+        desc: notes || 'Peralatan operasional panggung',
+        category: cat,
+        vendor: 'Aset Ditambahkan',
+        status: 'Tersedia',
+        location: loc,
+        pic: pic,
+        picRole: 'Depot Standby',
+        qty: qty
+      };
+
+      assetsData.unshift(newAsset);
+      renderAssetsTable();
+      closeModalAddAsset();
+      showToast(`Aset baru ${name} (${newId}) berhasil didaftarkan ke inventaris.`);
+
+      // Sync with Google Sheets backend if connected
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(() => console.log('Asset saved to Sheet'))
+          .handleCreateAsset({
+            event_id: 'EVT-2025-001',
+            name: name,
+            category: cat,
+            quantity: qty,
+            location: loc,
+            notes: notes
+          });
+      }
+    }
+
+    function exportBAST() {
+      showToast('Mengunduh Berita Acara Serah Terima (BAST) PDF...');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-24');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24');
+      }, 3500);
+    }
+
+    // Dynamic GSheet Loader
+    function loadDynamicLogistics() {
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res && res.assets && res.assets.length > 0) {
+              assetsData = res.assets.map(a => ({
+                id: a.asset_id || `AST-${a.category.substring(0,3).toUpperCase()}-001`,
+                rfid: 'RFID-SYNC',
+                name: a.name,
+                desc: a.notes || 'Aset Inventaris Google Sheet',
+                category: a.category,
+                vendor: 'Vendor Terdaftar',
+                status: a.status || 'Tersedia',
+                location: a.location || 'Gudang Utama Hall B',
+                pic: a.assigned_to || 'Panitia Logistik',
+                picRole: 'Staff',
+                qty: parseInt(a.quantity) || 1
+              }));
+              renderAssetsTable();
+              console.log('Loaded logistics from Google Sheet:', res.assets.length);
+            }
+          })
+          .withFailureHandler((err) => {
+            console.warn('GSheet logistics fetch warning, using default dataset:', err);
+          })
+          .handleGetLogistics({ event_id: 'EVT-2025-001' });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAssetsTable();
+      loadDynamicLogistics();
+    });
+  </script>
+</body>
+</html>

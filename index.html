@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventFlow Pro — Portal Resmi</title>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const page = params.get('page');
+    if (page) {
+      const clean = page.replace(/_/g, '-');
+      window.location.replace('eventflow/' + clean + '.html' + window.location.search);
+    } else {
+      window.location.replace('eventflow/public-event.html');
+    }
+  </script>
+</head>
+<body style="font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#fbf9f8;color:#001b44;">
+  <p>Mengalihkan ke <strong>EventFlow Pro</strong>... <a href="eventflow/public-event.html">Klik di sini jika tidak otomatis</a></p>
+</body>
+</html>

@@ -3,19 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EventFlow Pro — Portal Resmi</title>
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const page = params.get('page');
-    if (page) {
-      const clean = page.replace(/_/g, '-');
-      window.location.replace('eventflow/' + clean + '.html' + window.location.search);
-    } else {
-      window.location.replace('eventflow/public-event.html');
-    }
-  </script>
+  <title>EventFlow Pro — Sistem Manajemen Event Terpadu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: 'Inter', sans-serif; }
+    iframe { width: 100%; height: 100%; border: none; display: block; }
+  </style>
 </head>
-<body style="font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#fbf9f8;color:#001b44;">
-  <p>Mengalihkan ke <strong>EventFlow Pro</strong>... <a href="eventflow/public-event.html">Klik di sini jika tidak otomatis</a></p>
+<body class="bg-[#fbf9f8] flex flex-col h-screen">
+
+  <!-- Unified Top Navigation Bar (Single Link Shell) -->
+  <header class="bg-[#001b44] text-white px-4 py-2 flex items-center justify-between gap-3 shrink-0 shadow-md z-50">
+    <div class="flex items-center gap-2.5 shrink-0">
+      <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
+        <span class="material-symbols-outlined text-[#99f2bd] text-[18px]">hub</span>
+      </div>
+      <div class="hidden sm:block">
+        <span class="font-bold text-sm tracking-tight">EventFlow<span class="text-[#99f2bd]">.</span></span>
+        <span class="text-[10px] text-blue-200 block leading-none">Single-Link Portal</span>
+      </div>
+    </div>
+
+    <!-- Module Switcher -->
+    <div class="flex items-center gap-1.5 overflow-x-auto py-1 no-scrollbar">
+      <button onclick="openModule('public-event', this)" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-[#006d43] text-white transition-all">Landing Page</button>
+      <button onclick="openModule('login', this)" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-white/10 hover:bg-white/20 text-white transition-all">Login Panitia</button>
+      <button onclick="openModule('dashboard', this)" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-white/10 hover:bg-white/20 text-white transition-all">Dashboard</button>
+      <button onclick="openModule('public-register', this)" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-white/10 hover:bg-white/20 text-white transition-all">Registrasi</button>
+      <button onclick="openModule('public-survey', this)" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-white/10 hover:bg-white/20 text-white transition-all">Survei &amp; Sertifikat</button>
+      <button onclick="openModule('expo-map', this)" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-white/10 hover:bg-white/20 text-white transition-all">Denah Expo</button>
+      <button onclick="openModule('checkin', this)" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-white/10 hover:bg-white/20 text-white transition-all">Check-In QR</button>
+      <button onclick="openModule('keuangan', this)" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-white/10 hover:bg-white/20 text-white transition-all">Keuangan</button>
+      <button onclick="openModule('logistik', this)" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-white/10 hover:bg-white/20 text-white transition-all">Logistik</button>
+      <select onchange="if(this.value) openModule(this.value, null)" class="bg-white/10 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg outline-none cursor-pointer">
+        <option value="" class="text-black">Modul Lainnya...</option>
+        <option value="buat-event" class="text-black">Buat Event (Wizard)</option>
+        <option value="tiket" class="text-black">Manajemen Tiket</option>
+        <option value="panitia" class="text-black">Panitia &amp; Role</option>
+        <option value="job-desk" class="text-black">Job Desk &amp; Kanban</option>
+        <option value="rundown" class="text-black">Rundown Hari-H</option>
+        <option value="volunteer" class="text-black">Volunteer</option>
+        <option value="vendor-sponsor" class="text-black">Vendor &amp; Sponsor</option>
+        <option value="broadcast" class="text-black">Broadcast WA</option>
+        <option value="id-card" class="text-black">ID Card Generator</option>
+        <option value="feedback" class="text-black">NPS Hub Feedback</option>
+        <option value="galeri" class="text-black">Galeri Wall of Fame</option>
+        <option value="lpj" class="text-black">Pusat Dokumen LPJ</option>
+        <option value="settings" class="text-black">Pengaturan &amp; RBAC</option>
+        <option value="public-verify" class="text-black">Verifikasi Sertifikat</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Content Frame -->
+  <main class="flex-1 w-full overflow-hidden">
+    <iframe id="appFrame" src="eventflow/public-event.html" title="EventFlow Pro"></iframe>
+  </main>
+
+  <script>
+    function openModule(page, btn) {
+      const clean = page.replace(/_/g, '-');
+      document.getElementById('appFrame').src = 'eventflow/' + clean + '.html';
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.remove('bg-[#006d43]');
+        b.classList.add('bg-white/10');
+      });
+      if (btn) {
+        btn.classList.remove('bg-white/10');
+        btn.classList.add('bg-[#006d43]');
+      }
+    }
+
+    // Support ?page= if passed directly
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      const p = params.get('page');
+      if (p) openModule(p, null);
+    })();
+  </script>
 </body>
 </html>
